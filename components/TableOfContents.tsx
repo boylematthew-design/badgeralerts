@@ -1,12 +1,14 @@
 interface TipData {
   id: string;
   title: string;
+  anchor: string;
   section_id: string | null;
 }
 
 interface SectionData {
   id: string;
   title: string;
+  anchor: string;
 }
 
 export default function TableOfContents({
@@ -46,7 +48,7 @@ export default function TableOfContents({
           return (
             <li key={tip.id}>
               <a
-                href={`#tip-${globalIndex}`}
+                href={`#${tip.anchor}`}
                 className="text-[14px] text-mid hover:text-accent-dark transition-colors leading-snug"
               >
                 <span className="text-muted mr-1.5">{globalIndex}.</span>
@@ -59,7 +61,7 @@ export default function TableOfContents({
         {sectionGroups.map((group) => (
           <li key={group.id}>
             <a
-              href={`#section-${group.id}`}
+              href={`#${group.anchor}`}
               className="text-[14px] font-medium text-ink hover:text-accent-dark transition-colors leading-snug"
             >
               {group.title}
@@ -70,7 +72,7 @@ export default function TableOfContents({
                 return (
                   <li key={tip.id}>
                     <a
-                      href={`#tip-${globalIndex}`}
+                      href={`#${tip.anchor}`}
                       className="text-[14px] text-mid hover:text-accent-dark transition-colors leading-snug"
                     >
                       <span className="text-muted mr-1.5">{globalIndex}.</span>

@@ -24,6 +24,7 @@ export interface TipLink {
 export interface TipData {
   id: string;
   title: string;
+  anchor: string; // readable #anchor on the guide page, resolved by fetchGuideTips (lib/anchors.ts)
   content: string | null;
   image_url: string | null;
   image_alt: string | null;
@@ -297,6 +298,7 @@ function TipCaseStudyBox({ studies, notes }: { studies: CaseStudy[]; notes: Reco
 export interface SectionData {
   id: string;
   title: string;
+  anchor: string; // readable #anchor on the guide page, resolved by fetchGuideTips (lib/anchors.ts)
   description: string | null;
   sort_order: number;
 }
@@ -322,7 +324,9 @@ export function TipCard({ tip, tipNumber, level = 3 }: {
   const images = tipImagesOf(tip);
   const caseStudies = getCaseStudiesByIds(tip.case_studies);
   return (
-    <div id={`tip-${tipNumber}`} className="py-8 first:pt-0 last:pb-0 scroll-mt-[96px]">
+    <div id={tip.anchor} className="py-8 first:pt-0 last:pb-0 scroll-mt-[96px]">
+      {/* Old-style #tip-3 link, kept so links shared before readable anchors still land here. */}
+      <span id={`tip-${tipNumber}`} aria-hidden="true" className="block scroll-mt-[96px]" />
       <div className="text-[11px] font-medium tracking-[0.08em] text-accent-dark uppercase mb-2">
         Tip {tipNumber}
       </div>
@@ -446,7 +450,9 @@ export function TipList({ tips, sections }: {
 
       {sectionGroups.map((group) => (
         <div key={group.id} className="mt-12 first:mt-0">
-          <div id={`section-${group.id}`} className="mb-6 scroll-mt-[96px]">
+          <div id={group.anchor} className="mb-6 scroll-mt-[96px]">
+            {/* Old-style #section-<id> link, kept so links shared before still land here. */}
+            <span id={`section-${group.id}`} aria-hidden="true" className="block scroll-mt-[96px]" />
             <div className="text-[11px] font-medium tracking-[0.08em] text-muted uppercase mb-1">
               Section
             </div>

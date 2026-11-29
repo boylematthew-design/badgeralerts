@@ -1,5 +1,6 @@
 import type { SupabaseClient } from "@supabase/supabase-js";
 import type { TipData, SectionData } from "@/components/GuideTips";
+import { resolveAnchors } from "@/lib/anchors";
 
 // Shared by the public blog page and anywhere else that needs to render a
 // guide's tips (e.g. an experimental landing page). Keeping this in one
@@ -11,7 +12,7 @@ export async function fetchGuideTips(
 ): Promise<{ tips: TipData[]; sections: SectionData[] }> {
   let tipsQuery = supabase
     .from("tips")
-    .select("id, title, content, images, image_url, image_alt, image_caption, section_id, news_date, news_headline, news_url, stats, tools, case_studies, case_study_notes")
+    .select("id, title, content, images, image_url, image_alt, image_caption, section_id, anchor, news_date, news_headline, news_url, stats, tools, case_studies, case_study_notes")
     .eq("guide_id", guideId)
     .order("sort_order", { ascending: true });
 
@@ -23,7 +24,7 @@ export async function fetchGuideTips(
     tipsQuery,
     supabase
       .from("tip_sections")
-      .select("id, title, description, sort_order")
+      .select("id, title, description, sort_order, anchor")
       .eq("guide_id", guideId)
       .order("sort_order", { ascending: true }),
   ]);
@@ -38,10 +39,12 @@ export async function fetchGuideTips(
           .order("sort_order", { ascending: true })
       : { data: [] };
 
-  const tips: TipData[] = (tipsRaw ?? []).map((tip) => ({
+  const withLinks = (tipsRaw ?? []).map((tip) => ({
     ...tip,
     tip_links: (allTipLinks ?? []).filter((l) => l.tip_id === tip.id),
   }));
 
-  return { tips, sections: sections ?? [] };
+  // Every tip and section gets a readable, unique #anchor for the page (see lib/anchors.ts).
+  const resolved = resolveAnchors(sections ?? [], withLinks);
+  return { tips: resolved.tips as TipData[], sections: resolved.sections as SectionData[] };
 }

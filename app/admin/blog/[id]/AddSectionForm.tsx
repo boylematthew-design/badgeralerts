@@ -2,6 +2,7 @@
 
 import { useFormStatus } from "react-dom";
 import { createSection } from "./actions";
+import AnchorField from "../AnchorField";
 
 function SubmitBtn() {
   const { pending } = useFormStatus();
@@ -34,6 +35,7 @@ export default function AddSectionForm({ guideId }: { guideId: string }) {
         placeholder="Optional subheading shown below the section title on the guide"
         className="w-full border border-slate-200 rounded-xl px-4 py-2 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500"
       />
+      <AnchorField id="new-section-anchor" compact />
     </form>
   );
 }

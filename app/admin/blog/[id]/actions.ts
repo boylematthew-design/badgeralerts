@@ -7,6 +7,7 @@ import { redirect } from "next/navigation";
 import { revalidatePath } from "next/cache";
 import { SITES } from "@/lib/sites";
 import { guideUrls, queueGuideChanged, queueIndexNow } from "@/lib/indexnow";
+import { chooseAnchor } from "@/lib/anchors-server";
 
 async function getAdminSupabase() {
   const cookieStore = await cookies();
@@ -103,6 +104,7 @@ export async function duplicateGuideToSite(formData: FormData) {
         title: section.title,
         description: section.description,
         sort_order: section.sort_order,
+        anchor: section.anchor ?? null,
       })
       .select("id")
       .single();
@@ -116,6 +118,7 @@ export async function duplicateGuideToSite(formData: FormData) {
       .insert({
         guide_id: newGuide.id,
         title: tip.title,
+        anchor: tip.anchor ?? null,
         content: tip.content,
         sort_order: tip.sort_order,
         published: tip.published,
@@ -204,12 +207,14 @@ export async function createSection(formData: FormData) {
   const nextOrder = (maxSection?.sort_order ?? 0) + 1;
 
   const description = (formData.get("description") as string)?.trim() || null;
+  const anchor = await chooseAnchor(admin, { guideId, title, requested: formData.get("anchor") });
 
   await admin.from("tip_sections").insert({
     guide_id: guideId,
     title,
     description,
     sort_order: nextOrder,
+    anchor,
   });
 
   revalidatePath(`/admin/blog/${guideId}`);
@@ -227,8 +232,21 @@ export async function updateSection(formData: FormData) {
   if (!admin) return;
 
   const description = (formData.get("description") as string)?.trim() || null;
+  // The anchor only changes when it's sent, so renaming a section keeps its existing link working.
+  const anchor = formData.has("anchor")
+    ? await chooseAnchor(admin, {
+        guideId,
+        title,
+        requested: formData.get("anchor"),
+        self: { table: "tip_sections", id: sectionId },
+      })
+    : undefined;
 
-  await admin.from("tip_sections").update({ title, description }).eq("id", sectionId);
+  await admin
+    .from("tip_sections")
+    .update({ title, description, ...(anchor ? { anchor } : {}) })
+    .eq("id", sectionId)
+    .eq("guide_id", guideId);
 
   revalidatePath(`/admin/blog/${guideId}`);
   revalidatePath("/blog", "layout");

@@ -43,6 +43,7 @@ interface SectionItem {
   id: string;
   title: string;
   description: string | null;
+  anchor: string | null;
   sort_order: number;
 }
 
@@ -207,6 +208,7 @@ function SectionBlock({
             guideId={guideId}
             currentTitle={section.title}
             currentDescription={section.description}
+            currentAnchor={section.anchor}
           />
           <span className="text-xs text-slate-400">({tips.length})</span>
         </div>

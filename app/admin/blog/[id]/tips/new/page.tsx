@@ -19,6 +19,8 @@ import TipLinksFields from "../TipLinksFields";
 import { parseTipLinks, saveTipLinks } from "@/lib/tip-links";
 import TipImagesField from "../TipImagesField";
 import { queueGuideChanged } from "@/lib/indexnow";
+import { chooseAnchor } from "@/lib/anchors-server";
+import AnchorField from "@/app/admin/blog/AnchorField";
 
 const supabaseAdmin = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -94,9 +96,12 @@ export default async function NewTipPage({
 
     const nextOrder = (maxTip?.sort_order ?? 0) + 1;
 
+    const anchor = await chooseAnchor(admin, { guideId: id, title, requested: formData.get("anchor") });
+
     const { data: newTip } = await admin.from("tips").insert({
       guide_id: id,
       title,
+      anchor,
       content: content || null,
       images,
       sort_order: nextOrder,
@@ -150,6 +155,8 @@ export default async function NewTipPage({
             className="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500"
           />
         </div>
+
+        <AnchorField />
 
         {sections && sections.length > 0 && (
           <div>
