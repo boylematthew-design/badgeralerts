@@ -10,6 +10,7 @@ export const metadata = {
   title: "Digital marketing expert, agency & consultant services | Compounding Wins",
   description:
     "Hire a digital marketing expert and consultant. Agency-quality services from Matthew Boyle covering Google Maps marketing, local SEO, technical SEO, AI search, Reddit and more.",
+  alternates: { canonical: "/services" },
 };
 
 const supabase = createClient(

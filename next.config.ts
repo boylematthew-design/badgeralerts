@@ -24,6 +24,15 @@ const nextConfig: NextConfig = {
     const key = process.env.INDEXNOW_KEY;
     return key && /^[a-f0-9]{32}$/.test(key) ? [{ source: `/${key}.txt`, destination: "/api/indexnow-key" }] : [];
   },
+  // Tips link to /contact?subject=Tool%20listing&tip=… to pre-fill the form. Those are the same
+  // page as /contact (which has the canonical), so keep every pre-filled version out of Google.
+  async headers() {
+    return ["subject", "tip"].map((key) => ({
+      source: "/contact",
+      has: [{ type: "query" as const, key }],
+      headers: [{ key: "X-Robots-Tag", value: "noindex, follow" }],
+    }));
+  },
   async redirects() {
     return [
       ...["badgeralerts.live", "www.badgeralerts.live"].map((host) => ({

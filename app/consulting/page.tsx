@@ -8,6 +8,7 @@ export const metadata = {
   title: "Consulting | Compounding Wins",
   description:
     "One-to-one digital marketing consulting with Matthew Boyle — strategy sessions and ongoing support for ambitious business owners.",
+  alternates: { canonical: "/consulting" },
 };
 
 export default function ConsultingPage() {

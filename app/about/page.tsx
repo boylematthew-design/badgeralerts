@@ -10,6 +10,7 @@ export const metadata = {
   title: "About Matthew Boyle and Compounding Wins",
   description:
     "Compounding Wins is a London digital marketing agency run by Matthew Boyle, with over 20 years' experience in SEO, local SEO, AI search and paid media.",
+  alternates: { canonical: "/about" },
 };
 
 const specialisms = [

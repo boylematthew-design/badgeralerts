@@ -8,6 +8,7 @@ export const metadata = {
   title: "ELI5 my robots.txt | Free tool | Compounding Wins",
   description:
     "Upload or paste your robots.txt and get a plain-English explanation of what it's telling search engines and AI bots. Runs entirely in your browser — nothing is uploaded.",
+  alternates: { canonical: "/tools/eli5-robots" },
 };
 
 export default function Eli5RobotsPage() {

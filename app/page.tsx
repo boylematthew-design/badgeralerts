@@ -14,6 +14,7 @@ export const metadata = {
   title: "Digital marketing consultant in London | Compounding Wins",
   description:
     "Matthew Boyle is a London digital marketing consultant with over 20 years' experience in SEO, paid media and AI search, plus free guides and tools.",
+  alternates: { canonical: "/" },
 };
 
 const LINKEDIN_URL = "https://www.linkedin.com/in/mattboyle3/";

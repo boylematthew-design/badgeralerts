@@ -67,6 +67,7 @@ export async function generateMetadata({
   return {
     title: `${name} expert, agency & consultant services | Compounding Wins`,
     description: `Hire a ${service.name} expert and consultant. Agency-quality ${service.name} services from Matthew Boyle: a one-off audit for ${GUIDE_PRICES.audit} or hands-on monthly support for ${GUIDE_PRICES.monthly}.`,
+    alternates: { canonical: `/services/${slug}` },
   };
 }
 

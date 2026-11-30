@@ -9,6 +9,7 @@ export const metadata = {
   title: "Marketing guides | Compounding Wins",
   description:
     "Free, regularly updated digital marketing guides covering Google Maps, Reddit, SEO, and more — packed with practical tips.",
+  alternates: { canonical: "/blog" },
 };
 
 const supabase = createClient(

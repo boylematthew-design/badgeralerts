@@ -8,6 +8,7 @@ export const metadata = {
   title: "Free marketing & SEO tools | Compounding Wins",
   description:
     "Free digital marketing and SEO tools from Matthew Boyle. Simple, single-purpose tools that run in your browser, with no sign-up needed.",
+  alternates: { canonical: "/tools" },
 };
 
 export default function ToolsPage() {

@@ -227,7 +227,7 @@ function TipToolsBox({ tools, tipTitle }: { tools: TipTool[]; tipTitle: string }
         </ul>
         <p className="mt-3 pt-2.5 border-t border-accent/20 text-[12px] text-muted leading-[1.45]">
           Make or work on a tool that belongs here?{" "}
-          <a href={listingHref} className="font-semibold text-accent-dark underline underline-offset-2 hover:opacity-80">
+          <a href={listingHref} rel="nofollow" className="font-semibold text-accent-dark underline underline-offset-2 hover:opacity-80">
             Get it listed
           </a>
         </p>
