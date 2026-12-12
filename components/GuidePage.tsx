@@ -14,7 +14,6 @@ import { getGuideVideo } from "@/lib/guide-videos";
 import { fetchGuideTips } from "@/lib/fetch-guide-tips";
 import { getGuideHeadings } from "@/lib/guide-headings";
 import { getServiceForGuide } from "@/lib/services";
-import { getGuideMeta } from "@/lib/guide-meta";
 import { fetchPublishedGuides, findGuideBySlug, guidePath, tipCount } from "@/lib/blog-guides";
 import { BASE_URL, guideSchema, jsonLd } from "@/lib/business-schema";
 
@@ -36,14 +35,19 @@ async function resolveGuide(slug: string) {
   return { guide, guides, parent, children, path: guidePath(guide, guides) };
 }
 
-// The meta title and description. Shared by the page's <head> and its Article schema, so the two match.
-function guideMeta(guide: { slug: string; title: string; description: string | null }) {
-  return (
-    getGuideMeta(guide.slug) ?? {
-      title: guide.title,
-      description: guide.description || undefined,
-    }
-  );
+// The meta title and description, edited per guide in /admin/blog/<id>/edit. Left blank, they fall
+// back to the guide's title and description. Shared by the page's <head> and its Article schema,
+// so the two match.
+function guideMeta(guide: {
+  title: string;
+  description: string | null;
+  meta_title?: string | null;
+  meta_description?: string | null;
+}) {
+  return {
+    title: guide.meta_title || guide.title,
+    description: guide.meta_description || guide.description || undefined,
+  };
 }
 
 export async function guideMetadata(slug: string): Promise<Metadata> {

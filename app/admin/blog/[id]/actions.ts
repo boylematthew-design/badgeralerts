@@ -81,6 +81,8 @@ export async function duplicateGuideToSite(formData: FormData) {
       title: sourceGuide.title,
       slug: sourceGuide.slug,
       description: sourceGuide.description,
+      meta_title: sourceGuide.meta_title ?? null,
+      meta_description: sourceGuide.meta_description ?? null,
       topic_name: sourceGuide.topic_name,
       site: targetSite,
       published: false,

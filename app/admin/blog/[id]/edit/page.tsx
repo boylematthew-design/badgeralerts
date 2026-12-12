@@ -7,6 +7,9 @@ import SubmitButton from "./SubmitButton";
 import { SITES, DEFAULT_SITE } from "@/lib/sites";
 import { fetchParentOptions, validateParent, ParentGuideSelect } from "../../guide-parent";
 import { guideUrls, queueGuideChanged } from "@/lib/indexnow";
+import { META_TITLE_MAX, META_DESCRIPTION_MAX } from "@/lib/guide-meta";
+import { BASE_URL } from "@/lib/business-schema";
+import GuideMetaFields from "./GuideMetaFields";
 
 const supabaseAdmin = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -26,6 +29,12 @@ export default async function EditGuidePage({
     supabaseAdmin.from("guides").select("id", { count: "exact", head: true }).eq("parent_id", id),
   ]);
   if (!guide) redirect("/admin/blog");
+
+  // The guide's public address, for the Google preview.
+  const { data: parent } = guide.parent_id
+    ? await supabaseAdmin.from("guides").select("slug").eq("id", guide.parent_id).single()
+    : { data: null };
+  const publicUrl = `${BASE_URL}/blog/${parent ? `${parent.slug}/` : ""}${guide.slug}`;
 
   async function updateGuide(formData: FormData) {
     "use server";
@@ -56,6 +65,11 @@ export default async function EditGuidePage({
       .replace(/^-+|-+$/g, "");
 
     if (!title || !slug || !topicName) return;
+
+    // Optional meta tags. Blank means "use the guide title / description" (stored as null).
+    const metaTitle = ((formData.get("meta_title") as string) ?? "").trim();
+    const metaDescription = ((formData.get("meta_description") as string) ?? "").trim();
+    if (metaTitle.length > META_TITLE_MAX || metaDescription.length > META_DESCRIPTION_MAX) return;
     if (!SITES.some((s) => s.value === site)) return;
 
     // Optional "Published date" (YYYY-MM-DD). Blank leaves it to the database, which records the
@@ -91,6 +105,8 @@ export default async function EditGuidePage({
         previous_slugs: previousSlugs,
         topic_name: topicName,
         description: description || null,
+        meta_title: metaTitle || null,
+        meta_description: metaDescription || null,
         published,
         site,
         // Only when the day was actually changed, so the exact time recorded at publish is kept.
@@ -189,6 +205,14 @@ export default async function EditGuidePage({
             className="w-full border border-slate-200 rounded-xl px-4 py-3 text-sm text-slate-900 placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-emerald-500 resize-none"
           />
         </div>
+
+        <GuideMetaFields
+          metaTitle={guide.meta_title ?? ""}
+          metaDescription={guide.meta_description ?? ""}
+          fallbackTitle={guide.title}
+          fallbackDescription={guide.description ?? ""}
+          url={publicUrl}
+        />
 
         <div className="flex items-center gap-3">
           <input
