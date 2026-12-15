@@ -17,9 +17,9 @@ The full original project plan is saved at `prototype/projectplan.pdf` (describe
   - A tool (`app/tools/<slug>`, `components/tools/<slug>`) → that tool's `updated` in `lib/tools.ts`. A new tool gets today's date.
   - Matthew's profile (`lib/team.ts` intro, bios, experience) → `updated` on that person in `lib/team.ts`.
   - Homepage, about, contact, services, tools, consulting, FAQ or blog index → the matching key in `PAGE_UPDATED` in `app/sitemap.ts`.
-  - Shared copy on every `/services/[slug]` page (`lib/service-process.ts`, `lib/guide-faqs.ts`, `components/ServiceProcess.tsx`, `WhoWeAre.tsx`, `GuidePricing.tsx`, `BookACall.tsx`) → `PAGE_UPDATED.servicePageTemplate`.
   - Copy that appears on many pages (e.g. a site-wide wording change) → bump every affected date.
   - **Don't bump** for invisible changes (code comments, refactors, styling-only tweaks, bug fixes with no visible change). Google only trusts lastmod when it's accurate, so a false date does more harm than none. Never use `new Date()` in the sitemap.
+  - Service pages (`/services/[slug]`) need nothing: their content lives in the `service_pages` table (edited in `/admin/services`) and a database trigger (`supabase/migrations/021_service_pages.sql`) sets `updated_at` when visible content changes. Bump `PAGE_UPDATED.services` only when the `/services` list page's own copy changes.
   - Blog guides need nothing: database triggers (`supabase/migrations/016_guide_updated_at_triggers.sql`) set `guides.updated_at` whenever the guide, a published tip, a section or a tip's links really change. Never set `updated_at` by hand in app code: it would make unchanged saves look like edits.
   - Mention which dates were bumped in the summary to the user.
 

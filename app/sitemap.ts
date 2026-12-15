@@ -1,7 +1,6 @@
 import { MetadataRoute } from "next";
 import { createClient } from "@supabase/supabase-js";
 import { TEAM } from "@/lib/team";
-import { getServiceForGuide } from "@/lib/services";
 import { TOOLS } from "@/lib/tools";
 import { guidePath } from "@/lib/blog-guides";
 
@@ -23,13 +22,11 @@ const PAGE_UPDATED = {
   home: "2026-11-25",
   about: "2026-11-28",
   contact: "2026-11-28",
-  services: "2026-11-28",
+  services: "2026-12-15",
   tools: "2026-10-30",
   consulting: "2026-11-25",
   faq: "2026-11-28",
   blog: "2026-11-25",
-  // Shared copy on every /services/[slug] page: what I do, how I work, pricing, FAQs, who I am.
-  servicePageTemplate: "2026-11-25",
 };
 
 const supabase = createClient(
@@ -46,12 +43,17 @@ function latest(...dates: (string | Date | null | undefined)[]): Date {
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const { data } = await supabase
-    .from("guides")
-    .select("id, slug, parent_id, title, topic_name, updated_at")
-    .eq("site", "badgeralerts")
-    .eq("published", true);
+  const [{ data }, { data: servicePageRows }] = await Promise.all([
+    supabase
+      .from("guides")
+      .select("id, slug, parent_id, title, topic_name, updated_at")
+      .eq("site", "badgeralerts")
+      .eq("published", true),
+    // Published service pages only (RLS hides drafts from this public client).
+    supabase.from("service_pages").select("slug, updated_at"),
+  ]);
   const guides = data ?? [];
+  const servicePagesData = servicePageRows ?? [];
 
   const newestGuide = latest(...guides.map((g) => g.updated_at));
   const newestTool = latest(...TOOLS.map((t) => t.updated));
@@ -60,7 +62,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     { url: BASE_URL, lastModified: latest(PAGE_UPDATED.home, newestGuide, newestTool), changeFrequency: "weekly", priority: 1 },
     { url: `${BASE_URL}/about`, lastModified: latest(PAGE_UPDATED.about), changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE_URL}/contact`, lastModified: latest(PAGE_UPDATED.contact), changeFrequency: "monthly", priority: 0.7 },
-    { url: `${BASE_URL}/services`, lastModified: latest(PAGE_UPDATED.services, newestGuide), changeFrequency: "monthly", priority: 0.8 },
+    { url: `${BASE_URL}/services`, lastModified: latest(PAGE_UPDATED.services, ...servicePagesData.map((p) => p.updated_at)), changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE_URL}/tools`, lastModified: latest(PAGE_UPDATED.tools, newestTool), changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE_URL}/consulting`, lastModified: latest(PAGE_UPDATED.consulting), changeFrequency: "monthly", priority: 0.8 },
     { url: `${BASE_URL}/faq`, lastModified: latest(PAGE_UPDATED.faq), changeFrequency: "monthly", priority: 0.7 },
@@ -74,16 +76,11 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.8,
   }));
 
-  // A services page is built from its guide's data plus the shared template copy, so it changed
-  // whenever either did. Keyed by URL so a service is only listed once even if two guides share it.
-  const services = new Map<string, Date>();
-  for (const guide of guides) {
-    const url = `${BASE_URL}/services/${getServiceForGuide(guide).slug}`;
-    services.set(url, latest(services.get(url), guide.updated_at, PAGE_UPDATED.servicePageTemplate));
-  }
-  const servicePages: MetadataRoute.Sitemap = [...services].map(([url, lastModified]) => ({
-    url,
-    lastModified,
+  // Each service page's updated_at is set by the database whenever its visible content changes
+  // (migration 021), and the shared parts of the page (layout, graphics) rarely change.
+  const servicePages: MetadataRoute.Sitemap = servicePagesData.map((page) => ({
+    url: `${BASE_URL}/services/${page.slug}`,
+    lastModified: new Date(page.updated_at),
     changeFrequency: "monthly" as const,
     priority: 0.8,
   }));

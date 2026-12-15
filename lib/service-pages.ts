@@ -1,0 +1,241 @@
+// Service pages (/services/[slug]) live in the service_pages table (migration 021) and every word
+// is edited in /admin/services. This file holds the shape of a page, the length limits (matching
+// the database check constraints) and cleanServicePage(), which re-checks everything the admin
+// form sends before it's saved.
+
+import type { SupabaseClient } from "@supabase/supabase-js";
+
+export interface ServiceItem {
+  anchor: string; // #link to this service on the page, e.g. "monthly-reporting"
+  title: string;
+  summary: string;
+  bullets: string[];
+  graphic: string; // a key from SERVICE_GRAPHICS
+}
+
+export interface PricingFeature {
+  label: string;
+  audit: boolean;
+  monthly: boolean;
+}
+
+export interface ServicePage {
+  id: string;
+  slug: string;
+  guide_id: string | null;
+  published: boolean;
+  service_name: string;
+  summary: string | null;
+  meta_title: string | null;
+  meta_description: string | null;
+  hero_title: string;
+  hero_intro: string | null;
+  intro_text: string | null;
+  services_heading: string | null;
+  services_intro: string | null;
+  services: ServiceItem[];
+  note_title: string | null;
+  note_text: string | null;
+  pricing_heading: string | null;
+  pricing_intro: string | null;
+  audit_price: string | null;
+  monthly_price: string | null;
+  pricing_features: PricingFeature[];
+  created_at: string;
+  updated_at: string;
+}
+
+// The graphics an admin can pick for a service (drawn in components/ServiceGraphic.tsx).
+export const SERVICE_GRAPHICS = [
+  { value: "performance-report", label: "Performance report (chart)" },
+  { value: "profile-checklist", label: "Profile checklist" },
+  { value: "photo-grid", label: "Photo grid" },
+  { value: "review-stars", label: "Review stars" },
+  { value: "review-reply", label: "Review & reply" },
+  { value: "posts-calendar", label: "Posts calendar" },
+  { value: "menu-card", label: "Menu card" },
+  { value: "map-apps", label: "Map apps & directories" },
+  { value: "sponsored-pin", label: "Sponsored map pin" },
+  { value: "rank-grid", label: "Ranking grid" },
+] as const;
+
+export const LIMITS = {
+  slug: 80,
+  serviceName: 80,
+  summary: 400,
+  metaTitle: 120,
+  metaDescription: 320,
+  heroTitle: 200,
+  longText: 3000, // hero intro, intro text
+  mediumText: 1500, // services intro, note, pricing intro
+  heading: 200,
+  price: 30,
+  services: 30,
+  serviceTitle: 150,
+  serviceSummary: 600,
+  bullets: 10,
+  bullet: 300,
+  anchor: 60,
+  features: 20,
+  featureLabel: 150,
+};
+
+// Roughly what Google shows before cutting text off (shown as counters in the admin).
+export const META_TITLE_IDEAL = 60;
+export const META_DESCRIPTION_IDEAL = 155;
+
+const SLUG_RE = /^[a-z0-9]+(-[a-z0-9]+)*$/;
+
+export function toSlug(value: string): string {
+  return value
+    .trim()
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+export function isValidSlug(value: string, max = LIMITS.slug): boolean {
+  return SLUG_RE.test(value) && value.length <= max;
+}
+
+// Turns the admin form into a row to save, or an error message to show. Nothing from the browser is
+// trusted: every field is trimmed and length-checked, the lists are rebuilt field by field, and the
+// graphic must be one we know.
+export function cleanServicePage(
+  formData: FormData
+): { error: string } | { row: Omit<ServicePage, "id" | "created_at" | "updated_at" | "guide_id"> & { guide_id: string | null } } {
+  const text = (name: string) => ((formData.get(name) as string | null) ?? "").replace(/\r\n/g, "\n").trim();
+  const tooLong = (value: string, max: number) => value.length > max;
+
+  const slug = toSlug(text("slug"));
+  if (!isValidSlug(slug)) return { error: "The URL slug needs letters or numbers (80 characters at most)." };
+
+  const fields = {
+    service_name: [text("service_name"), LIMITS.serviceName, "Service name"],
+    summary: [text("summary"), LIMITS.summary, "Summary"],
+    meta_title: [text("meta_title"), LIMITS.metaTitle, "Meta title"],
+    meta_description: [text("meta_description"), LIMITS.metaDescription, "Meta description"],
+    hero_title: [text("hero_title"), LIMITS.heroTitle, "Page title"],
+    hero_intro: [text("hero_intro"), LIMITS.longText, "Header intro"],
+    intro_text: [text("intro_text"), LIMITS.longText, "Intro text"],
+    services_heading: [text("services_heading"), LIMITS.heading, "Services heading"],
+    services_intro: [text("services_intro"), LIMITS.mediumText, "Services intro"],
+    note_title: [text("note_title"), LIMITS.heading, "Note heading"],
+    note_text: [text("note_text"), LIMITS.mediumText, "Note text"],
+    pricing_heading: [text("pricing_heading"), LIMITS.heading, "Pricing heading"],
+    pricing_intro: [text("pricing_intro"), LIMITS.mediumText, "Pricing intro"],
+    audit_price: [text("audit_price"), LIMITS.price, "Audit price"],
+    monthly_price: [text("monthly_price"), LIMITS.price, "Monthly price"],
+  } as const;
+  for (const [value, max, label] of Object.values(fields)) {
+    if (tooLong(value, max)) return { error: `${label} is too long (${max} characters at most).` };
+  }
+  if (!fields.service_name[0]) return { error: "The service name is required." };
+  if (!fields.hero_title[0]) return { error: "The page title is required." };
+
+  const services = parseServices(text("services"));
+  if ("error" in services) return services;
+  const features = parseFeatures(text("pricing_features"));
+  if ("error" in features) return features;
+
+  const guideId = text("guide_id");
+  if (guideId && !/^[0-9a-f-]{36}$/i.test(guideId)) return { error: "That guide doesn't exist." };
+
+  const orNull = (key: keyof typeof fields) => fields[key][0] || null;
+  return {
+    row: {
+      slug,
+      guide_id: guideId || null,
+      published: formData.get("published") === "on",
+      service_name: fields.service_name[0],
+      summary: orNull("summary"),
+      meta_title: orNull("meta_title"),
+      meta_description: orNull("meta_description"),
+      hero_title: fields.hero_title[0],
+      hero_intro: orNull("hero_intro"),
+      intro_text: orNull("intro_text"),
+      services_heading: orNull("services_heading"),
+      services_intro: orNull("services_intro"),
+      services: services.items,
+      note_title: orNull("note_title"),
+      note_text: orNull("note_text"),
+      pricing_heading: orNull("pricing_heading"),
+      pricing_intro: orNull("pricing_intro"),
+      audit_price: orNull("audit_price"),
+      monthly_price: orNull("monthly_price"),
+      pricing_features: features.items,
+    },
+  };
+}
+
+function parseJsonArray(raw: string): unknown[] | null {
+  try {
+    const value = JSON.parse(raw || "[]");
+    return Array.isArray(value) ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+const str = (v: unknown) => (typeof v === "string" ? v.trim() : "");
+
+function parseServices(raw: string): { error: string } | { items: ServiceItem[] } {
+  const list = parseJsonArray(raw);
+  if (!list) return { error: "The services list couldn't be read. Reload the page and try again." };
+  if (list.length > LIMITS.services) return { error: `${LIMITS.services} services at most.` };
+
+  const graphics = new Set<string>(SERVICE_GRAPHICS.map((g) => g.value));
+  const anchors = new Set<string>();
+  const items: ServiceItem[] = [];
+  for (const [i, entry] of list.entries()) {
+    const e = (entry ?? {}) as Record<string, unknown>;
+    const title = str(e.title);
+    const summary = str(e.summary);
+    const n = i + 1;
+    if (!title) return { error: `Service ${n} needs a title.` };
+    if (title.length > LIMITS.serviceTitle) return { error: `Service ${n}'s title is too long.` };
+    if (summary.length > LIMITS.serviceSummary) return { error: `Service ${n}'s description is too long.` };
+
+    const bullets = (Array.isArray(e.bullets) ? e.bullets : []).map(str).filter(Boolean);
+    if (bullets.length > LIMITS.bullets) return { error: `Service ${n} has too many bullets (${LIMITS.bullets} at most).` };
+    if (bullets.some((b) => b.length > LIMITS.bullet)) return { error: `A bullet in service ${n} is too long.` };
+
+    // An anchor made from the title if none was given; numbered if two services share one.
+    let anchor = toSlug(str(e.anchor) || title).slice(0, LIMITS.anchor).replace(/-+$/, "");
+    if (!anchor) anchor = `service-${n}`;
+    for (let k = 2; anchors.has(anchor); k++) anchor = `${anchor.replace(/-\d+$/, "")}-${k}`;
+    anchors.add(anchor);
+
+    const graphic = str(e.graphic);
+    items.push({ anchor, title, summary, bullets, graphic: graphics.has(graphic) ? graphic : "" });
+  }
+  return { items };
+}
+
+function parseFeatures(raw: string): { error: string } | { items: PricingFeature[] } {
+  const list = parseJsonArray(raw);
+  if (!list) return { error: "The pricing list couldn't be read. Reload the page and try again." };
+  if (list.length > LIMITS.features) return { error: `${LIMITS.features} pricing rows at most.` };
+  const items: PricingFeature[] = [];
+  for (const entry of list) {
+    const e = (entry ?? {}) as Record<string, unknown>;
+    const label = str(e.label);
+    if (!label) continue;
+    if (label.length > LIMITS.featureLabel) return { error: "A pricing row is too long." };
+    items.push({ label, audit: e.audit === true, monthly: e.monthly === true });
+  }
+  return { items };
+}
+
+// The published service page for a guide, if there is one (used to link a guide to its service page).
+export async function fetchServicePageForGuide(supabase: SupabaseClient, guideId: string) {
+  const { data } = await supabase
+    .from("service_pages")
+    .select("slug, service_name")
+    .eq("guide_id", guideId)
+    .eq("published", true)
+    .order("created_at", { ascending: true })
+    .limit(1)
+    .maybeSingle();
+  return data as { slug: string; service_name: string } | null;
+}

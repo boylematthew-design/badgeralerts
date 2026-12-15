@@ -1,5 +1,9 @@
 import Link from "next/link";
-import { GUIDE_PRICES, getGuidePricingFeatures } from "@/lib/guide-pricing";
+import RichText from "@/components/RichText";
+import type { PricingFeature } from "@/lib/service-pages";
+
+// Pricing table on a service page. Everything here (heading, intro, prices, rows) is edited per
+// page in /admin/services.
 
 // Ticks and dashes are real text characters (not SVG icons), each paired with a hidden
 // "Included" / "Not included" word, so search engines, AI tools, screen readers and
@@ -20,32 +24,29 @@ function Cross() {
   );
 }
 
-export default function GuidePricing({
-  slug,
+export default function ServicePricing({
   topicName,
   heading,
+  intro,
+  auditPrice,
+  monthlyPrice,
+  features,
 }: {
-  slug: string;
   topicName: string;
   heading: string;
+  intro: string | null;
+  auditPrice: string;
+  monthlyPrice: string;
+  features: PricingFeature[];
 }) {
-  const features = getGuidePricingFeatures(slug);
-  const article = /^[aeiou]/i.test(topicName) ? "an" : "a";
-
   return (
-    <section className="mb-12">
+    <section id="pricing" className="mb-12 scroll-mt-[96px]">
       <h2 className="font-heading font-bold tracking-[-0.03em] text-[22px] md:text-[26px] text-ink mb-3">
         {heading}
       </h2>
-      <p className="text-[14px] md:text-[15px] text-mid leading-[1.6] mb-6">
-        The cost of {article} {topicName} expert who provides consultancy and agency services can
-        depend on the scope of the project and what exactly is needed. Below I have listed the
-        prices I charge for the service. If you wish to have more information then{" "}
-        <Link href="/contact" className="text-accent-dark underline underline-offset-2 hover:opacity-80">
-          contact me
-        </Link>
-        .
-      </p>
+      <div className="mb-6">
+        <RichText text={intro} className="text-[14px] md:text-[15px] text-mid leading-[1.6] mb-3 last:mb-0" />
+      </div>
 
       <div className="border border-border rounded-[20px] overflow-hidden">
         <table className="w-full text-left">
@@ -56,11 +57,11 @@ export default function GuidePricing({
               </th>
               <th scope="col" className="px-2 md:px-6 py-4 text-center align-bottom w-[90px] md:w-[150px]">
                 <span className="block text-[12px] md:text-[13px] font-medium text-ink">One-off audit</span>
-                <span className="block font-heading font-bold tracking-[-0.03em] text-[20px] md:text-[26px] text-ink mt-1">{GUIDE_PRICES.audit}</span>
+                <span className="block font-heading font-bold tracking-[-0.03em] text-[20px] md:text-[26px] text-ink mt-1">{auditPrice}</span>
               </th>
               <th scope="col" className="px-2 md:px-6 py-4 text-center align-bottom w-[90px] md:w-[150px]">
                 <span className="block text-[12px] md:text-[13px] font-medium text-ink">Monthly service</span>
-                <span className="block font-heading font-bold tracking-[-0.03em] text-[20px] md:text-[26px] text-ink mt-1">{GUIDE_PRICES.monthly}</span>
+                <span className="block font-heading font-bold tracking-[-0.03em] text-[20px] md:text-[26px] text-ink mt-1">{monthlyPrice}</span>
                 <span className="block text-[11px] text-muted">per month</span>
               </th>
             </tr>

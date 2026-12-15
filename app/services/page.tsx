@@ -4,12 +4,11 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
 import CtaBand from "@/components/CtaBand";
-import { getServiceForGuide } from "@/lib/services";
 
 export const metadata = {
   title: "Digital marketing expert, agency & consultant services | Compounding Wins",
   description:
-    "Hire a digital marketing expert and consultant. Agency-quality services from Matthew Boyle covering Google Maps marketing, local SEO, technical SEO, AI search, Reddit and more.",
+    "Hire a digital marketing expert & consultant. Strategy, advice & reporting from Matthew Boyle, from Google Maps marketing to a free 30-minute consultation.",
   alternates: { canonical: "/services" },
 };
 
@@ -19,13 +18,12 @@ const supabase = createClient(
 );
 
 export default async function ServicesPage() {
-  // One service per published blog guide, in the same order as /blog.
-  const { data: guides } = await supabase
-    .from("guides")
-    .select("id, slug, title, topic_name")
-    .eq("site", "badgeralerts")
-    .eq("published", true)
-    .order("created_at", { ascending: false });
+  // Published service pages (RLS hides drafts from this public client), oldest first. Pages are
+  // edited in /admin/services.
+  const { data: pages } = await supabase
+    .from("service_pages")
+    .select("id, slug, service_name, summary")
+    .order("created_at", { ascending: true });
 
   return (
     <div className="bg-paper text-ink">
@@ -62,28 +60,29 @@ export default async function ServicesPage() {
           </a>
         </section>
 
-        {!guides || guides.length === 0 ? (
+        {!pages || pages.length === 0 ? (
           <div className="border border-border rounded-[20px] px-8 py-12 text-center mb-16 md:mb-20">
             <p className="text-[15px] text-mid">
-              Services are being added. Check back soon.
+              New service pages are on the way. In the meantime, book a free call above or get in touch.
             </p>
           </div>
         ) : (
           <div className="space-y-4 mb-16 md:mb-20">
-            {guides.map((guide) => {
-              const service = getServiceForGuide(guide);
+            {pages.map((page) => {
               return (
                 <Link
-                  key={guide.id}
-                  href={`/services/${service.slug}`}
+                  key={page.id}
+                  href={`/services/${page.slug}`}
                   className="group block border border-border rounded-[20px] px-7 md:px-8 py-6 hover:border-accent-dark/40 transition-colors"
                 >
                   <h2 className="font-heading font-bold tracking-[-0.03em] text-[20px] md:text-[24px] text-ink group-hover:text-accent-dark transition-colors">
-                    {service.title} services
+                    {page.service_name.charAt(0).toUpperCase() + page.service_name.slice(1)} services
                   </h2>
-                  <p className="text-[14px] md:text-[15px] text-mid leading-[1.6] mt-2 max-w-[560px]">
-                    {service.pitch}
-                  </p>
+                  {page.summary && (
+                    <p className="text-[14px] md:text-[15px] text-mid leading-[1.6] mt-2 max-w-[560px]">
+                      {page.summary}
+                    </p>
+                  )}
                 </Link>
               );
             })}

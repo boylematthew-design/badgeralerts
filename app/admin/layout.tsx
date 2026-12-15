@@ -32,7 +32,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           <span className="text-slate-700 text-lg">|</span>
           <span className="text-slate-400 text-sm font-semibold">Admin</span>
         </div>
-        <div className="flex items-center gap-1">
+        <div className="flex items-center gap-1 overflow-x-auto min-w-0 ml-3">
           <Link href="/admin" className="text-sm text-slate-400 hover:text-white px-3 py-1.5 rounded-lg hover:bg-white/5 transition font-medium">
             Alerts
           </Link>
@@ -44,6 +44,9 @@ export default async function AdminLayout({ children }: { children: React.ReactN
           </Link>
           <Link href="/admin/blog" className="text-sm text-slate-400 hover:text-white px-3 py-1.5 rounded-lg hover:bg-white/5 transition font-medium">
             Blog
+          </Link>
+          <Link href="/admin/services" className="text-sm text-slate-400 hover:text-white px-3 py-1.5 rounded-lg hover:bg-white/5 transition font-medium">
+            Services
           </Link>
           <Link href="/dashboard" className="text-sm text-slate-400 hover:text-white px-3 py-1.5 rounded-lg hover:bg-white/5 transition font-medium">
             Dashboard

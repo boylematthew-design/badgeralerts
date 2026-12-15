@@ -13,7 +13,7 @@ import GuideVideoSection from "@/components/GuideVideoSection";
 import { getGuideVideo } from "@/lib/guide-videos";
 import { fetchGuideTips } from "@/lib/fetch-guide-tips";
 import { getGuideHeadings } from "@/lib/guide-headings";
-import { getServiceForGuide } from "@/lib/services";
+import { fetchServicePageForGuide } from "@/lib/service-pages";
 import { fetchPublishedGuides, findGuideBySlug, guidePath, tipCount } from "@/lib/blog-guides";
 import { BASE_URL, guideSchema, jsonLd } from "@/lib/business-schema";
 
@@ -75,11 +75,13 @@ export default async function GuidePage({ slug, requestedPath }: { slug: string;
   const published = formatDate(publishedAt);
   const lastUpdated = formatDate(updatedAt);
 
-  const { tips, sections } = await fetchGuideTips(supabase, guide.id);
+  const [{ tips, sections }, service] = await Promise.all([
+    fetchGuideTips(supabase, guide.id),
+    fetchServicePageForGuide(supabase, guide.id),
+  ]);
   const topicName = guide.topic_name || guide.title;
   const video = getGuideVideo(guide.slug);
   const headings = getGuideHeadings(guide.slug, topicName);
-  const service = getServiceForGuide(guide);
 
   // Article + breadcrumb structured data. The breadcrumb lets Google show
   // "Guides › Local SEO › Google Maps marketing".
@@ -138,17 +140,20 @@ export default async function GuidePage({ slug, requestedPath }: { slug: string;
         }
       />
       <main className="max-w-[760px] mx-auto px-7 md:px-12 py-14 md:py-20">
-        <p className="bg-accent-light rounded-[14px] px-5 md:px-6 py-4 text-[14px] md:text-[15px] text-mid leading-[1.6] mb-12">
-          If you are looking for a {service.name} expert and services, I have a separate guide on
-          that where you can learn more:{" "}
-          <Link
-            href={`/services/${service.slug}`}
-            className="font-medium text-accent-dark underline underline-offset-2 hover:opacity-80"
-          >
-            {service.name} expert services
-          </Link>
-          .
-        </p>
+        {/* Only guides with a published service page (edited in /admin/services) link to one. */}
+        {service && (
+          <p className="bg-accent-light rounded-[14px] px-5 md:px-6 py-4 text-[14px] md:text-[15px] text-mid leading-[1.6] mb-12">
+            If you are looking for a {service.service_name} expert & services, I have a separate page on
+            that where you can learn more:{" "}
+            <Link
+              href={`/services/${service.slug}`}
+              className="font-medium text-accent-dark underline underline-offset-2 hover:opacity-80"
+            >
+              {service.service_name} expert services
+            </Link>
+            .
+          </p>
+        )}
 
         <h2 className="font-heading font-bold tracking-[-0.03em] text-[22px] md:text-[26px] text-ink mb-5">
           {headings.guide}
