@@ -41,6 +41,13 @@ const nextConfig: NextConfig = {
         destination: "https://www.compoundingwins.com/:path*",
         permanent: true,
       })),
+      // Renamed service page (Dec 2026). An explicit 301, so it keeps working
+      // even if the page's linked guide changes.
+      {
+        source: "/services/google-maps-marketing",
+        destination: "/services/google-business-profile-maps-marketing",
+        statusCode: 301 as const,
+      },
       // compoundingwins.com/book is the booking link used on the Google
       // Business Profile, the contact page and anywhere else. To switch
       // booking tools, change only this destination. The destination is fixed

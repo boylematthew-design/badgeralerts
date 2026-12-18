@@ -35,7 +35,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     shortName: "Gallows Pole",
     summary: "Top of the map pack for “art hanging in London” and ChatGPT’s first recommendation.",
     website: "https://www.gallowspole.co.uk",
-    services: ["google-maps-marketing"],
+    services: ["google-business-profile-maps-marketing"],
     intro: [
       "Gallows Pole is a specialist picture and art hanging business based in London, founded by Cahlain Healy and officially launched in October 2024. It brings museum-standard art hanging and exhibition installation to homes, galleries and businesses across Central and Greater London, from single paintings and mirrors to full gallery walls, feature walls and exhibition builds. I started working with Gallows Pole in 2025, with one goal: make sure that when someone in London needs art hung properly, they find Gallows Pole first.",
     ],

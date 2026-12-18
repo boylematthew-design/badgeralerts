@@ -15,7 +15,7 @@ import { fetchPublishedGuides, guidePath } from "@/lib/blog-guides";
 import { GUIDE_PRICES } from "@/lib/guide-pricing";
 import type { ServicePage } from "@/lib/service-pages";
 
-// A service page, e.g. /services/google-maps-marketing. Every word comes from the service_pages
+// A service page, e.g. /services/google-business-profile-maps-marketing. Every word comes from the service_pages
 // table and is edited in /admin/services. Pages are being rebuilt one at a time, so an address
 // with no page yet sends visitors to the matching blog guide instead (see findService).
 
