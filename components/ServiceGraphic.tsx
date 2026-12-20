@@ -520,6 +520,189 @@ function RepeatSales() {
   );
 }
 
+// --- Organic traffic decline ---
+
+function TrafficDrop() {
+  const weeks = [84, 88, 86, 92, 90, 48, 42, 40];
+  return (
+    <Card>
+      <Label>Organic clicks by week</Label>
+      <div className="flex items-end gap-1.5 h-[90px] mb-2">
+        {weeks.map((h, i) => <div key={i} className={`flex-1 rounded-t-[3px] ${i < 5 ? "bg-accent" : "bg-border-strong"}`} style={{ height: `${h}%` }} />)}
+      </div>
+      <div className="flex justify-between text-[10.5px] text-muted mb-2"><span>Before</span><span>After</span></div>
+      <StatusRows rows={[["Desktop", "No change", true], ["Mobile", "Down 61%", false]]} />
+    </Card>
+  );
+}
+
+function ChangeTimeline() {
+  const rows: [string, string, boolean][] = [
+    ["2 March", "New product pages added", false],
+    ["9 March", "Plugin update", false],
+    ["14 March", "Algorithm update starts", true],
+    ["16 March", "Traffic falls", true],
+  ];
+  return (
+    <div className="space-y-2">
+      {rows.map(([date, event, match]) => (
+        <div key={date} className={`rounded-[12px] px-4 py-3 flex items-center gap-4 text-ink text-[12.5px] ${match ? "bg-lime" : "bg-paper"}`}>
+          <span className={`w-[58px] flex-shrink-0 text-[11px] font-semibold ${match ? "" : "text-muted"}`}>{date}</span>
+          <span className="font-medium">{event}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function DemandTrend() {
+  const rows: [string, number, number][] = [["Garden furniture", 90, 58], ["Patio heaters", 76, 44], ["Your website", 82, 52]];
+  return (
+    <Card>
+      <Label>This year against last year</Label>
+      <ul className="space-y-3">
+        {rows.map(([name, last, now]) => (
+          <li key={name}>
+            <div className="text-[12px] font-medium mb-1.5">{name}</div>
+            <div className="h-2 rounded-full bg-border-strong mb-1" style={{ width: `${last}%` }} />
+            <div className="h-2 rounded-full bg-accent" style={{ width: `${now}%` }} />
+          </li>
+        ))}
+      </ul>
+      <div className="text-[10.5px] text-muted mt-3">Searches are down across the industry</div>
+    </Card>
+  );
+}
+
+function SearchResults() {
+  const rows: [string, string][] = [["AI answer", "bg-lime py-5"], ["Video", "bg-paper py-2.5"], ["Forum thread", "bg-paper py-2.5"]];
+  return (
+    <div className="space-y-2 text-ink text-[12.5px] font-semibold">
+      <div className="rounded-full border border-line-dark px-4 py-2 text-[12px] font-normal text-muted-dark">how to descale a kettle</div>
+      {rows.map(([name, style]) => <div key={name} className={`rounded-[12px] px-4 ${style}`}>{name}</div>)}
+      <div className="rounded-[12px] px-4 py-2.5 bg-accent text-white flex justify-between"><span>Your page</span><span className="text-[11px]">Still number 1</span></div>
+    </div>
+  );
+}
+
+function CompetitorRanks() {
+  return (
+    <Card>
+      <Label>Who ranks now</Label>
+      <StatusRows rows={[["Competitor A", "New ad", false], ["Competitor B", "Up 4 places", false], ["Competitor C", "Up 2 places", false]]} />
+      <div className="mt-1 rounded-[8px] bg-lime px-3 py-2 flex justify-between text-[12.5px] font-semibold"><span>You</span><span className="text-[11px]">Down 3 places</span></div>
+    </Card>
+  );
+}
+
+function CrawlerCheck() {
+  return (
+    <div className="space-y-2.5">
+      <Card>
+        <Label>robots.txt</Label>
+        <div className="text-[12.5px] leading-[1.7]">User-agent: *<br /><span className="font-semibold text-warn">Disallow: /</span></div>
+      </Card>
+      <Card>
+        <StatusRows rows={[["Google", "Blocked", false], ["Bing", "Blocked", false], ["AI crawlers", "Blocked", false]]} />
+      </Card>
+    </div>
+  );
+}
+
+function RedirectMap() {
+  const rows: [string, string, boolean][] = [["/shop/oak-table", "/tables/oak", true], ["/about-us", "/about", true], ["/delivery", "Page not found", false]];
+  return (
+    <Card>
+      <Label>Old page to new page</Label>
+      <ul className="divide-y divide-border">
+        {rows.map(([from, to, ok]) => (
+          <li key={from} className="py-2.5 text-[12.5px]">
+            <div className="text-muted">{from}</div>
+            <div className={`font-semibold ${ok ? "text-accent" : "text-warn"}`}>→ {to}</div>
+          </li>
+        ))}
+      </ul>
+    </Card>
+  );
+}
+
+function DuplicatePages() {
+  return (
+    <div className="space-y-2 text-ink text-[12.5px]">
+      <div className="rounded-[12px] bg-lime px-4 py-3.5 flex justify-between gap-3 font-semibold"><span>/boots</span><span className="text-[11px]">Main version</span></div>
+      {[["/boots?colour=black", "Canonical"], ["/boots?sort=price", "Canonical"], ["/tag/boots", "Noindex"]].map(([url, fix]) => (
+        <div key={url} className="ml-6 rounded-[12px] bg-paper px-4 py-3 flex justify-between gap-3"><span>{url}</span><span className="text-[11px] font-semibold text-muted">{fix}</span></div>
+      ))}
+    </div>
+  );
+}
+
+function ContentReview() {
+  return (
+    <Card>
+      <Label>Page review</Label>
+      <StatusRows rows={[["Pricing page", "Update prices", false], ["Buying guide", "Keep", true], ["AI page, 12 visits", "Add experience", false], ["AI page, 0 visits", "Remove", false], ["Expired offer", "Remove", false]]} />
+    </Card>
+  );
+}
+
+function ManualAction() {
+  return (
+    <div className="space-y-2.5">
+      <Card>
+        <Label>Manual actions</Label>
+        <div className="text-[13px] font-semibold text-warn">1 issue detected</div>
+        <div className="text-[12px] text-mid mt-1">Unnatural links to your site</div>
+      </Card>
+      <Card>
+        <StatusRows rows={[["Cause found", "Done", true], ["Evidence gathered", "Done", true], ["Review requested", "Next", false]]} />
+      </Card>
+    </div>
+  );
+}
+
+function SpamCheck() {
+  return (
+    <Card>
+      <Label>site:yourdomain.com</Label>
+      <StatusRows rows={[["/services", "Yours", true], ["/contact", "Yours", true], ["/cheap-watches-82", "Not yours", false], ["/casino-bonus-17", "Not yours", false]]} />
+      <div className="mt-2 text-[11px] text-muted">2 pages to pass to your developer</div>
+    </Card>
+  );
+}
+
+function AccessCheck() {
+  return (
+    <Card>
+      <Label>Can people reach your site?</Label>
+      <StatusRows rows={[["Chrome, desktop", "Loads", true], ["Safari, iPhone", "Button broken", false], ["Firefox, tablet", "Loads", true], ["From Germany", "Blocked", false], ["SSL certificate", "Expired", false]]} />
+    </Card>
+  );
+}
+
+function HreflangCheck() {
+  return (
+    <Card>
+      <Label>Country versions</Label>
+      <StatusRows rows={[["English, UK", "Links back", true], ["English, US", "Links back", true], ["French, France", "Page missing", false], ["German, Germany", "No link back", false]]} />
+    </Card>
+  );
+}
+
+function PopupCheck() {
+  return (
+    <div className="mx-auto w-[210px] rounded-[20px] bg-paper text-ink p-3 space-y-2 text-[11.5px] font-semibold">
+      <div className="rounded-[8px] bg-border px-3 py-2 text-muted">Allow notifications?</div>
+      <div className="h-2 rounded-full bg-border" />
+      <div className="h-2 w-2/3 rounded-full bg-border" />
+      <div className="rounded-[10px] bg-lime px-3 py-5 text-center">Join our newsletter</div>
+      <div className="h-2 rounded-full bg-border" />
+      <div className="rounded-[8px] bg-accent text-white px-3 py-3">Accept cookies</div>
+      <div className="text-center text-warn">3 things to close first</div>
+    </div>
+  );
+}
+
 const GRAPHICS: Record<string, () => ReactNode> = {
   "performance-report": PerformanceReport,
   "profile-checklist": ProfileChecklist,
@@ -546,6 +729,20 @@ const GRAPHICS: Record<string, () => ReactNode> = {
   "sales-funnel": SalesFunnel,
   "accessibility-check": AccessibilityCheck,
   "repeat-sales": RepeatSales,
+  "traffic-drop": TrafficDrop,
+  "change-timeline": ChangeTimeline,
+  "demand-trend": DemandTrend,
+  "search-results": SearchResults,
+  "competitor-ranks": CompetitorRanks,
+  "crawler-check": CrawlerCheck,
+  "redirect-map": RedirectMap,
+  "duplicate-pages": DuplicatePages,
+  "content-review": ContentReview,
+  "manual-action": ManualAction,
+  "spam-check": SpamCheck,
+  "access-check": AccessCheck,
+  "hreflang-check": HreflangCheck,
+  "popup-check": PopupCheck,
 };
 
 export function hasServiceGraphic(name: string | null | undefined): boolean {

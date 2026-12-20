@@ -72,6 +72,20 @@ export const SERVICE_GRAPHICS = [
   { value: "sales-funnel", label: "Sales funnel" },
   { value: "accessibility-check", label: "Accessibility check" },
   { value: "repeat-sales", label: "Subscription & referral" },
+  { value: "traffic-drop", label: "Traffic drop chart" },
+  { value: "change-timeline", label: "Change timeline" },
+  { value: "demand-trend", label: "Search demand trend" },
+  { value: "search-results", label: "Search results & AI answer" },
+  { value: "competitor-ranks", label: "Competitor rankings" },
+  { value: "crawler-check", label: "Crawler access" },
+  { value: "redirect-map", label: "Redirect map" },
+  { value: "duplicate-pages", label: "Duplicate pages" },
+  { value: "content-review", label: "Content review" },
+  { value: "manual-action", label: "Manual penalty" },
+  { value: "spam-check", label: "Spam page check" },
+  { value: "access-check", label: "Browser & country access" },
+  { value: "hreflang-check", label: "Hreflang check" },
+  { value: "popup-check", label: "Pop-up check" },
 ] as const;
 
 export const LIMITS = {
