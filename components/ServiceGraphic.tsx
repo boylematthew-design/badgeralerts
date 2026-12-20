@@ -261,6 +261,265 @@ function RankGrid() {
   );
 }
 
+// --- Ecommerce SEO ---
+
+// A row with a name on the left and a short status on the right, used by several graphics.
+function StatusRows({ rows }: { rows: [string, string, boolean][] }) {
+  return (
+    <ul className="divide-y divide-border">
+      {rows.map(([name, status, ok]) => (
+        <li key={name} className="flex items-center justify-between gap-3 py-2 text-[12.5px]">
+          <span className="font-medium">{name}</span>
+          <span className={`text-[11px] font-semibold text-right ${ok ? "text-accent" : "text-warn"}`}>{status}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+function SalesReport() {
+  const months: [number, number][] = [[62, 24], [70, 28], [66, 36], [74, 46], [72, 60], [78, 76]];
+  return (
+    <Card>
+      <Label>Organic search</Label>
+      <div className="grid grid-cols-2 gap-2 mb-4">
+        {[["Visits", "+4%", "text-mid"], ["Sales", "+31%", "text-accent"]].map(([k, v, colour]) => (
+          <div key={k}>
+            <div className="text-[10px] text-muted">{k}</div>
+            <div className={`font-heading font-bold text-[20px] tracking-[-0.03em] ${colour}`}>{v}</div>
+          </div>
+        ))}
+      </div>
+      <div className="flex items-end gap-2.5 h-[80px]">
+        {months.map(([visits, sales], i) => (
+          <div key={i} className="flex-1 flex items-end gap-0.5 h-full">
+            <div className="flex-1 rounded-t-[3px] bg-border-strong" style={{ height: `${visits}%` }} />
+            <div className="flex-1 rounded-t-[3px] bg-accent" style={{ height: `${sales}%` }} />
+          </div>
+        ))}
+      </div>
+    </Card>
+  );
+}
+
+function KeywordTargets() {
+  const rows: [string, string, boolean][] = [
+    ["sofas", "Too broad", false],
+    ["leather sofa", "Later", false],
+    ["brown leather recliner sofa", "Target", true],
+    ["2 seater recliner sofa", "Position 8", true],
+  ];
+  return (
+    <div className="space-y-2">
+      {rows.map(([term, tag, win]) => (
+        <div key={term} className={`rounded-[12px] px-4 py-3 flex items-center justify-between gap-3 text-ink ${win ? "bg-lime" : "bg-paper"}`}>
+          <span className="text-[12.5px] font-medium">{term}</span>
+          <span className={`text-[11px] font-semibold whitespace-nowrap ${win ? "" : "text-muted"}`}>{tag}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function CategoryTree() {
+  const rows: [string, string, string][] = [
+    ["Lighting", "", "bg-paper"],
+    ["Outdoor lighting", "ml-6", "bg-paper"],
+    ["Soffit lights", "ml-12", "bg-lime"],
+    ["Wall lights", "ml-12", "bg-paper"],
+    ["Indoor lighting", "ml-6", "bg-paper"],
+  ];
+  return (
+    <div className="space-y-2">
+      <div className="text-[11px] text-muted-dark mb-3">Home › Lighting › Outdoor lighting › <span className="text-lime">Soffit lights</span></div>
+      {rows.map(([name, indent, colour]) => (
+        <div key={name} className={`${indent} ${colour} rounded-[10px] px-3.5 py-2.5 text-[12.5px] font-semibold text-ink`}>{name}</div>
+      ))}
+    </div>
+  );
+}
+
+function ProductPage() {
+  return (
+    <Card>
+      <div className="flex gap-3 mb-3">
+        <div className="w-[72px] h-[72px] rounded-[10px] bg-accent flex-shrink-0" />
+        <div>
+          <div className="text-[13px] font-semibold leading-[1.3]">Women&apos;s waterproof walking boots, wide fit</div>
+          <div className="font-heading font-bold text-[16px] mt-1">£95</div>
+        </div>
+      </div>
+      <StatusRows rows={[["Waterproof rating", "Answered", true], ["Wide fit sizes", "Answered", true], ["Who it's for", "Missing", false], ["Care instructions", "Missing", false]]} />
+    </Card>
+  );
+}
+
+function BuyingGuide() {
+  return (
+    <div className="space-y-2.5">
+      <Card>
+        <Label>Buying guide</Label>
+        <div className="font-heading font-bold text-[16px] tracking-[-0.03em] leading-[1.25] mb-3">How to choose a king-size bed</div>
+        <ul className="space-y-1.5 text-[12px] text-mid">
+          {["What size room do you need?", "Which frame suits you?", "How much should you pay?"].map((q) => <li key={q}>{q}</li>)}
+        </ul>
+      </Card>
+      <div className="text-center text-[13px] text-lime leading-none">↕</div>
+      <div className="bg-lime rounded-[14px] px-4 py-3 text-ink text-[12.5px] font-semibold">Category: King-size beds</div>
+    </div>
+  );
+}
+
+function ProductImages() {
+  return (
+    <div className="space-y-2.5">
+      <div className="grid grid-cols-4 gap-2">
+        {["Front", "Back", "Cuff"].map((v, i) => (
+          <div key={v} className={`aspect-square rounded-[10px] flex items-end p-2 text-[10px] font-semibold ${i === 0 ? "bg-lime text-ink" : "bg-paper text-ink"}`}>{v}</div>
+        ))}
+        <div className="aspect-square rounded-[10px] bg-accent text-white flex items-center justify-center text-[16px]">▶</div>
+      </div>
+      <Card>
+        <Label>File name</Label>
+        <div className="text-[12px] text-muted line-through">IMG_1235.jpg</div>
+        <div className="text-[12px] font-semibold text-accent mb-3">mens-navy-merino-wool-jumper.jpg</div>
+        <Label>Alt text</Label>
+        <div className="text-[12px]">Men&apos;s navy merino wool crew neck jumper, front view</div>
+      </Card>
+    </div>
+  );
+}
+
+function ShoppingFeed() {
+  return (
+    <Card>
+      <Label>Product feed</Label>
+      <StatusRows rows={[["Title, price & image", "Complete", true], ["Stock", "Doesn't match site", false], ["Material & colour", "Missing", false], ["Product highlights", "Missing", false], ["Best seller label", "Added", true]]} />
+    </Card>
+  );
+}
+
+function AiReadiness() {
+  return (
+    <div className="space-y-2.5">
+      <div className="bg-lime rounded-[14px] rounded-br-[4px] ml-8 px-4 py-3 text-ink text-[12.5px] leading-[1.45]">
+        Order me a black lanyard pack under £20, delivered by Friday
+      </div>
+      <Card>
+        <Label>What the AI agent can see</Label>
+        <StatusRows rows={[["Price", "Visible", true], ["Delivery times", "Hidden", false], ["Returns policy", "Visible", true], ["Guest checkout", "Blocked", false]]} />
+      </Card>
+    </div>
+  );
+}
+
+function PromptTracking() {
+  return (
+    <Card>
+      <Label>Prompts tracked</Label>
+      <ul className="space-y-3">
+        {([["Is [your shop] legit?", 80], ["Best waterproof walking boots for wide feet", 45], ["Where to buy sustainable kids' clothes", 15]] as [string, number][]).map(([prompt, share]) => (
+          <li key={prompt}>
+            <div className="flex items-start justify-between gap-3 text-[12px] mb-1.5">
+              <span className="leading-[1.35]">{prompt}</span>
+              <span className="font-semibold">{share}%</span>
+            </div>
+            <div className="h-1.5 rounded-full bg-border"><div className="h-full rounded-full bg-accent" style={{ width: `${share}%` }} /></div>
+          </li>
+        ))}
+      </ul>
+      <div className="text-[10.5px] text-muted mt-3">How often your shop is mentioned</div>
+    </Card>
+  );
+}
+
+function ProductReviews() {
+  return (
+    <Card>
+      <div className="flex items-center justify-between mb-2">
+        <span className="text-[12px] font-semibold">Air fryer</span>
+        <Stars />
+      </div>
+      <p className="text-[12px] text-mid leading-[1.45] mb-3">Chips were crispy in 15 minutes & the basket goes in the dishwasher.</p>
+      <StatusRows rows={[["Arrived on time", "Yes", true], ["Clear instructions", "Yes", true], ["Easy to clean", "Very", true]]} />
+      <div className="mt-2 inline-block rounded-full border border-border-strong px-3 py-1 text-[11px] font-semibold">Sort: Lowest rated</div>
+    </Card>
+  );
+}
+
+function RedditInsights() {
+  return (
+    <div className="space-y-2.5">
+      <Card>
+        <Label>What people like</Label>
+        <div className="flex flex-wrap gap-1.5">
+          {["Comfortable", "Lasts years", "True to size"].map((t) => <span key={t} className="rounded-full bg-accent-light text-accent px-2.5 py-1 text-[11px] font-semibold">{t}</span>)}
+        </div>
+      </Card>
+      <Card>
+        <Label>What they don&apos;t</Label>
+        <div className="flex flex-wrap gap-1.5">
+          {["Slow delivery", "Laces fray"].map((t) => <span key={t} className="rounded-full border border-border-strong text-warn px-2.5 py-1 text-[11px] font-semibold">{t}</span>)}
+        </div>
+      </Card>
+      <div className="bg-lime rounded-[14px] px-4 py-3 text-ink text-[12px] font-semibold">Most compared with: Competitor A</div>
+    </div>
+  );
+}
+
+function PressMentions() {
+  return (
+    <Card>
+      <Label>Brand mentions</Label>
+      <StatusRows rows={[["Christmas gift guide", "Linked", true], ["YouTube review", "Linked", true], ["Lifestyle blog", "Ask for a link", false], ["Forum thread", "Wrong price", false]]} />
+    </Card>
+  );
+}
+
+function SalesFunnel() {
+  const steps: [string, number][] = [["Product page", 100], ["Basket", 62], ["Checkout", 48], ["Purchase", 19]];
+  return (
+    <Card>
+      <Label>Where shoppers leave</Label>
+      <ul className="space-y-2.5">
+        {steps.map(([name, width], i) => (
+          <li key={name}>
+            <div className="flex justify-between text-[12px] mb-1">
+              <span className="font-medium">{name}</span>
+              {i === steps.length - 1 && <span className="text-[11px] font-semibold text-warn">Biggest drop</span>}
+            </div>
+            <div className={`h-4 rounded-[5px] ${i === steps.length - 1 ? "bg-lime" : "bg-accent"}`} style={{ width: `${width}%` }} />
+          </li>
+        ))}
+      </ul>
+    </Card>
+  );
+}
+
+function AccessibilityCheck() {
+  return (
+    <Card>
+      <Label>Checkout check</Label>
+      <div className="text-[11px] font-semibold mb-1">Postcode</div>
+      <div className="rounded-[8px] border-2 border-accent px-3 py-2 text-[12px] mb-3">CF10 1AA</div>
+      <StatusRows rows={[["Text contrast", "Pass", true], ["Form labels", "Pass", true], ["Basket icon name", "To fix", false], ["Keyboard only", "To fix", false]]} />
+    </Card>
+  );
+}
+
+function RepeatSales() {
+  return (
+    <div className="space-y-2.5">
+      <Card>
+        <Label>Coffee beans, 1kg</Label>
+        <div className="rounded-[10px] border border-border px-3 py-2.5 flex justify-between text-[12.5px] mb-2"><span>One-off</span><span className="font-semibold">£20</span></div>
+        <div className="rounded-[10px] border-2 border-accent px-3 py-2.5 flex justify-between text-[12.5px]"><span className="font-semibold">Every 4 weeks</span><span className="font-semibold">£18</span></div>
+      </Card>
+      <div className="bg-lime rounded-[14px] px-4 py-3 text-ink text-[12.5px]"><span className="font-semibold">Refer a friend:</span> £5 off for them, £5 credit for you</div>
+    </div>
+  );
+}
+
 const GRAPHICS: Record<string, () => ReactNode> = {
   "performance-report": PerformanceReport,
   "profile-checklist": ProfileChecklist,
@@ -272,6 +531,21 @@ const GRAPHICS: Record<string, () => ReactNode> = {
   "map-apps": MapApps,
   "sponsored-pin": SponsoredPin,
   "rank-grid": RankGrid,
+  "sales-report": SalesReport,
+  "keyword-targets": KeywordTargets,
+  "category-tree": CategoryTree,
+  "product-page": ProductPage,
+  "buying-guide": BuyingGuide,
+  "product-images": ProductImages,
+  "shopping-feed": ShoppingFeed,
+  "ai-readiness": AiReadiness,
+  "prompt-tracking": PromptTracking,
+  "product-reviews": ProductReviews,
+  "reddit-insights": RedditInsights,
+  "press-mentions": PressMentions,
+  "sales-funnel": SalesFunnel,
+  "accessibility-check": AccessibilityCheck,
+  "repeat-sales": RepeatSales,
 };
 
 export function hasServiceGraphic(name: string | null | undefined): boolean {

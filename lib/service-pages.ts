@@ -57,6 +57,21 @@ export const SERVICE_GRAPHICS = [
   { value: "map-apps", label: "Map apps & directories" },
   { value: "sponsored-pin", label: "Sponsored map pin" },
   { value: "rank-grid", label: "Ranking grid" },
+  { value: "sales-report", label: "Sales report" },
+  { value: "keyword-targets", label: "Keyword targets" },
+  { value: "category-tree", label: "Category structure" },
+  { value: "product-page", label: "Product page check" },
+  { value: "buying-guide", label: "Buying guide & category" },
+  { value: "product-images", label: "Product images & alt text" },
+  { value: "shopping-feed", label: "Product feed check" },
+  { value: "ai-readiness", label: "AI shopping agent" },
+  { value: "prompt-tracking", label: "AI prompt tracking" },
+  { value: "product-reviews", label: "Product review" },
+  { value: "reddit-insights", label: "Likes & dislikes" },
+  { value: "press-mentions", label: "Brand mentions" },
+  { value: "sales-funnel", label: "Sales funnel" },
+  { value: "accessibility-check", label: "Accessibility check" },
+  { value: "repeat-sales", label: "Subscription & referral" },
 ] as const;
 
 export const LIMITS = {
