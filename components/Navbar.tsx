@@ -25,7 +25,7 @@ export default function Navbar() {
 
   return (
     <nav className="sticky top-0 z-50 border-b border-border bg-paper/[0.92] backdrop-blur-[12px]">
-      <div className="flex items-center justify-between px-7 md:px-12 h-[68px]">
+      <div className="flex items-center justify-between px-7 lg:px-12 h-[68px]">
         <Link href="/" aria-label="Compounding Wins home" className="flex items-center" onClick={() => setOpen(false)}>
           <Logo />
         </Link>
@@ -36,7 +36,7 @@ export default function Navbar() {
             <Link
               key={link.href}
               href={link.href}
-              className="text-[14px] text-mid px-3 py-2 hover:text-ink transition-colors"
+              className="text-[14px] text-mid px-2 lg:px-3 py-2 hover:text-ink transition-colors"
             >
               {link.label}
             </Link>
@@ -44,7 +44,7 @@ export default function Navbar() {
         </div>
 
         {/* Desktop right actions */}
-        <div className="hidden md:flex items-center gap-3">
+        <div className="hidden md:flex items-center gap-3 flex-shrink-0">
           <a
             href={LINKEDIN_URL}
             target="_blank"
@@ -60,7 +60,7 @@ export default function Navbar() {
           </a>
           <Link
             href="/contact"
-            className="btn-light text-[14px] px-5 py-2.5 active:translate-y-px"
+            className="btn-light whitespace-nowrap text-[14px] px-5 py-2.5 active:translate-y-px"
           >
             Work with me
           </Link>

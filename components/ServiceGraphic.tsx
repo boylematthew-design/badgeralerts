@@ -9,7 +9,7 @@ function Panel({ children }: { children: ReactNode }) {
   return (
     <div
       aria-hidden="true"
-      className="bg-ink rounded-[20px] p-5 sm:p-7 aspect-[4/3] flex items-center justify-center select-none overflow-hidden"
+      className="bg-ink rounded-[20px] p-5 sm:p-7 aspect-[4/3] flex items-center justify-center select-none"
     >
       <div className="w-full max-w-[340px]">{children}</div>
     </div>
