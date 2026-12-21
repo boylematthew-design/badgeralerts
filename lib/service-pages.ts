@@ -86,6 +86,18 @@ export const SERVICE_GRAPHICS = [
   { value: "access-check", label: "Browser & country access" },
   { value: "hreflang-check", label: "Hreflang check" },
   { value: "popup-check", label: "Pop-up check" },
+  { value: "hidden-text", label: "Hidden text & tricks" },
+  { value: "local-checkout", label: "Local checkout" },
+  { value: "language-switcher", label: "Language check" },
+  { value: "country-device", label: "Country & device" },
+  { value: "page-speed", label: "Page speed" },
+  { value: "seo-settings", label: "SEO settings comparison" },
+  { value: "page-source", label: "Page source check" },
+  { value: "indexing-report", label: "Indexing report" },
+  { value: "link-updates", label: "Link updates" },
+  { value: "sitemap", label: "Sitemap" },
+  { value: "crawl-logs", label: "Crawl logs" },
+  { value: "heading-outline", label: "Heading structure" },
 ] as const;
 
 export const LIMITS = {

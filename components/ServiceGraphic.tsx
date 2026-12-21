@@ -703,6 +703,196 @@ function PopupCheck() {
   );
 }
 
+// --- Penalty, international, migration & technical SEO ---
+
+function HiddenText() {
+  return (
+    <div className="space-y-2.5">
+      <Card>
+        <Label>What visitors see</Label>
+        <div className="text-[12.5px] font-semibold mb-1">Boiler repair in Leeds</div>
+        <div className="h-2 rounded-full bg-border mb-1.5" />
+        <div className="h-2 w-3/4 rounded-full bg-border mb-3" />
+        <div className="rounded-[8px] border-2 border-dashed border-border-strong px-3 py-2 text-[11.5px] text-muted">
+          Hidden text: <span className="text-warn font-semibold">cheap boilers cheap boilers cheap boilers</span>
+        </div>
+      </Card>
+      <Card>
+        <StatusRows rows={[["Back button", "Hijacked", false], ["Redirects", "Unexpected", false], ["Plugin found", "Ad script", false]]} />
+      </Card>
+    </div>
+  );
+}
+
+function LocalCheckout() {
+  return (
+    <div className="space-y-2.5">
+      <Card>
+        <Label>Checkout, Netherlands</Label>
+        <StatusRows rows={[["iDEAL", "Expected", false], ["Card", "Offered", true], ["Prices in euros", "Offered", true], ["Local returns address", "Missing", false]]} />
+      </Card>
+      <div className="bg-lime rounded-[14px] px-4 py-3 text-ink text-[12.5px] font-semibold">December is summer in Australia</div>
+    </div>
+  );
+}
+
+function LanguageSwitcher() {
+  return (
+    <div className="space-y-2.5">
+      <div className="grid grid-cols-2 gap-2">
+        <div className="bg-paper rounded-[12px] px-3 py-2.5 text-ink"><div className="text-[10px] text-muted">Country</div><div className="text-[12.5px] font-semibold">Switzerland</div></div>
+        <div className="bg-paper rounded-[12px] px-3 py-2.5 text-ink"><div className="text-[10px] text-muted">Language</div><div className="text-[12.5px] font-semibold">Français</div></div>
+      </div>
+      <Card>
+        <Label>Page check, French</Label>
+        <StatusRows rows={[["Product details", "French", true], ["Reviews", "English", false], ["Basket button", "French", true], ["Order email", "English", false]]} />
+      </Card>
+    </div>
+  );
+}
+
+function CountryDevice() {
+  const rows: [string, number, number][] = [["UK", 62, 58], ["Germany", 70, 64], ["India", 92, 18]];
+  return (
+    <Card>
+      <Label>Mobile share by country</Label>
+      <ul className="space-y-3">
+        {rows.map(([name, visits, sales]) => (
+          <li key={name}>
+            <div className="flex justify-between text-[12px] mb-1"><span className="font-medium">{name}</span>{sales < 30 && <span className="text-[11px] font-semibold text-warn">Gap</span>}</div>
+            <div className="h-2 rounded-full bg-border-strong mb-1" style={{ width: `${visits}%` }} />
+            <div className="h-2 rounded-full bg-accent" style={{ width: `${sales}%` }} />
+          </li>
+        ))}
+      </ul>
+      <div className="flex gap-4 text-[10.5px] text-muted mt-3"><span>Grey: visits</span><span>Green: sales</span></div>
+    </Card>
+  );
+}
+
+function PageSpeed() {
+  return (
+    <Card>
+      <Label>Load time on slow 4G</Label>
+      <ul className="space-y-2.5 mb-3">
+        {([["London", 30, "1.2s"], ["Sydney", 70, "3.9s"], ["Lagos", 95, "6.1s"]] as [string, number, string][]).map(([city, w, t]) => (
+          <li key={city}>
+            <div className="flex justify-between text-[12px] mb-1"><span className="font-medium">{city}</span><span className="font-semibold">{t}</span></div>
+            <div className="h-2 rounded-full bg-border"><div className={`h-full rounded-full ${w > 60 ? "bg-lime" : "bg-accent"}`} style={{ width: `${w}%` }} /></div>
+          </li>
+        ))}
+      </ul>
+      <StatusRows rows={[["hero-photo.png", "4.8MB", false], ["CDN", "Switched off", false]]} />
+    </Card>
+  );
+}
+
+function SeoSettings() {
+  return (
+    <Card>
+      <Label>Old site against new site</Label>
+      <StatusRows rows={[["Page titles", "Match", true], ["Canonical tags", "Old addresses", false], ["Thank-you page", "Noindex kept", true], ["Product pages", "Noindex added", false], ["robots.txt", "Disallow: /", false]]} />
+    </Card>
+  );
+}
+
+function PageSource() {
+  return (
+    <div className="space-y-2.5">
+      <Card>
+        <Label>View page source</Label>
+        <div className="text-[12px] leading-[1.8]">
+          <div>&lt;h1&gt;Oak dining tables&lt;/h1&gt;</div>
+          <div>&lt;div id=&quot;price&quot;&gt;<span className="text-warn font-semibold">&lt;/div&gt;</span></div>
+          <div>&lt;div class=&quot;faq&quot;&gt;<span className="text-warn font-semibold">&lt;/div&gt;</span></div>
+        </div>
+      </Card>
+      <Card>
+        <StatusRows rows={[["Main heading", "Found", true], ["Price", "Missing", false], ["FAQ answers", "Load on click", false]]} />
+      </Card>
+    </div>
+  );
+}
+
+function IndexingReport() {
+  const weeks: [number, number][] = [[90, 8], [72, 26], [50, 48], [30, 68], [16, 82]];
+  return (
+    <Card>
+      <Label>Pages indexed, weekly</Label>
+      <div className="flex items-end gap-3 h-[90px] mb-2">
+        {weeks.map(([old, now], i) => (
+          <div key={i} className="flex-1 flex items-end gap-0.5 h-full">
+            <div className="flex-1 rounded-t-[3px] bg-border-strong" style={{ height: `${old}%` }} />
+            <div className="flex-1 rounded-t-[3px] bg-accent" style={{ height: `${now}%` }} />
+          </div>
+        ))}
+      </div>
+      <div className="flex gap-4 text-[10.5px] text-muted mb-2"><span>Grey: old site</span><span>Green: new site</span></div>
+      <StatusRows rows={[["New sitemap", "Submitted", true], ["Change of address", "Sent", true]]} />
+    </Card>
+  );
+}
+
+function LinkUpdates() {
+  return (
+    <Card>
+      <Label>Links to update</Label>
+      <StatusRows rows={[["Google Business Profile", "Updated", true], ["Instagram bio", "Updated", true], ["Trade directory", "Email sent", false], ["Local news article", "To do", false]]} />
+      <div className="mt-2 text-[11px] text-muted">oldname.co.uk → newname.com</div>
+    </Card>
+  );
+}
+
+function Sitemap() {
+  return (
+    <div className="space-y-2.5">
+      <Card>
+        <Label>sitemap.xml</Label>
+        <div className="text-[12px] leading-[1.8]">
+          <div>/services</div>
+          <div>/services/boiler-repair</div>
+          <div className="text-warn font-semibold">/services/heat-pumps (missing)</div>
+        </div>
+      </Card>
+      <Card>
+        <StatusRows rows={[["Google Search Console", "Submitted", true], ["Bing Webmaster Tools", "Not submitted", false]]} />
+      </Card>
+    </div>
+  );
+}
+
+function CrawlLogs() {
+  const rows: [string, number, boolean][] = [["/shoes?colour=red&size=9", 92, false], ["/shoes?sort=newest", 70, false], ["/shoes", 22, true], ["/delivery", 8, true]];
+  return (
+    <Card>
+      <Label>Googlebot visits this month</Label>
+      <ul className="space-y-2.5">
+        {rows.map(([url, w, wanted]) => (
+          <li key={url}>
+            <div className="text-[11.5px] mb-1 truncate">{url}</div>
+            <div className="h-2 rounded-full bg-border"><div className={`h-full rounded-full ${wanted ? "bg-accent" : "bg-border-strong"}`} style={{ width: `${w}%` }} /></div>
+          </li>
+        ))}
+      </ul>
+      <div className="text-[10.5px] text-muted mt-3">Most visits go to filtered pages</div>
+    </Card>
+  );
+}
+
+function HeadingOutline() {
+  const rows: [string, string, string][] = [["H1", "Boiler repair in Leeds", ""], ["H2", "What we fix", "ml-5"], ["H3", "Combi boilers", "ml-10"], ["H3", "System boilers", "ml-10"], ["H2", "Prices", "ml-5"]];
+  return (
+    <div className="space-y-2">
+      {rows.map(([tag, text, indent]) => (
+        <div key={text} className={`${indent} ${tag === "H1" ? "bg-lime" : "bg-paper"} rounded-[10px] px-3.5 py-2.5 flex gap-3 text-[12.5px] text-ink`}>
+          <span className="font-semibold w-6">{tag}</span><span>{text}</span>
+        </div>
+      ))}
+      <div className="text-[11px] text-muted-dark pt-1">yoursite.com/boiler-repair</div>
+    </div>
+  );
+}
+
 const GRAPHICS: Record<string, () => ReactNode> = {
   "performance-report": PerformanceReport,
   "profile-checklist": ProfileChecklist,
@@ -743,6 +933,18 @@ const GRAPHICS: Record<string, () => ReactNode> = {
   "access-check": AccessCheck,
   "hreflang-check": HreflangCheck,
   "popup-check": PopupCheck,
+  "hidden-text": HiddenText,
+  "local-checkout": LocalCheckout,
+  "language-switcher": LanguageSwitcher,
+  "country-device": CountryDevice,
+  "page-speed": PageSpeed,
+  "seo-settings": SeoSettings,
+  "page-source": PageSource,
+  "indexing-report": IndexingReport,
+  "link-updates": LinkUpdates,
+  "sitemap": Sitemap,
+  "crawl-logs": CrawlLogs,
+  "heading-outline": HeadingOutline,
 };
 
 export function hasServiceGraphic(name: string | null | undefined): boolean {
