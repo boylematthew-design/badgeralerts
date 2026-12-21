@@ -3,6 +3,7 @@ import { createClient } from "@supabase/supabase-js";
 import { TEAM } from "@/lib/team";
 import { TOOLS } from "@/lib/tools";
 import { guidePath } from "@/lib/blog-guides";
+import { CASE_STUDIES } from "@/lib/case-studies";
 
 const BASE_URL = "https://www.compoundingwins.com";
 
@@ -99,5 +100,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     priority: 0.7,
   }));
 
-  return [...staticPages, ...blogPages, ...servicePages, ...toolPages, ...authorPages];
+  const caseStudyPages: MetadataRoute.Sitemap = CASE_STUDIES.map((study) => ({
+    url: `${BASE_URL}/case-studies/${study.id}`,
+    lastModified: latest(study.updated),
+    changeFrequency: "monthly" as const,
+    priority: 0.7,
+  }));
+
+  return [...staticPages, ...blogPages, ...servicePages, ...toolPages, ...authorPages, ...caseStudyPages];
 }

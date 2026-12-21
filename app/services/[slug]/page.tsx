@@ -7,7 +7,7 @@ import Footer from "@/components/Footer";
 import ConsultantCTA from "@/components/ConsultantCTA";
 import PageHero, { heroLinkClass } from "@/components/PageHero";
 import ServicePricing from "@/components/ServicePricing";
-import CaseStudies from "@/components/CaseStudies";
+import CaseStudyCards from "@/components/CaseStudyCards";
 import RichText from "@/components/RichText";
 import ServiceGraphic, { hasServiceGraphic } from "@/components/ServiceGraphic";
 import { getCaseStudiesForService } from "@/lib/case-studies";
@@ -205,7 +205,7 @@ export default async function ServicePageRoute({ params }: { params: Promise<{ s
             features={page.pricing_features ?? []}
           />
 
-          <CaseStudies studies={getCaseStudiesForService(page.slug)} />
+          <CaseStudyCards studies={getCaseStudiesForService(page.slug)} />
 
           <ConsultantCTA />
         </div>

@@ -1,5 +1,8 @@
-// Client case studies shown on the services pages (/services/[slug]). Each one lists the service
-// slugs it appears on, so adding a slug to `services` is all it takes to show it on another page.
+// Client case studies. Each one has its own page at /case-studies/[id] (app/case-studies/[slug]),
+// listed in the sitemap, and a short card on every services page whose slug is in `services`, so
+// adding a slug there is all it takes to show the card on another page.
+//
+// `updated` is the case study page's sitemap lastmod: bump it when you change what a visitor reads.
 
 export interface CaseStudyImage {
   src: string;
@@ -19,7 +22,12 @@ export interface CaseStudy {
   id: string;
   client: string;
   shortName: string; // used in "Visit Gallows Pole"
-  summary: string; // one line under the client name in the closed accordion
+  summary: string; // one line under the client name, e.g. in guide tip boxes & the page intro
+  metaTitle: string;
+  metaDescription: string;
+  cardTitle: string; // the card on services pages
+  cardText: string;
+  updated: string; // YYYY-MM-DD, see above
   website: string;
   services: string[];
   intro: string[];
@@ -34,8 +42,13 @@ export const CASE_STUDIES: CaseStudy[] = [
     client: "Gallows Pole London Art Hanging Services",
     shortName: "Gallows Pole",
     summary: "Top of the map pack for “art hanging in London” and ChatGPT’s first recommendation.",
+    metaTitle: "Gallows Pole case study: Top of Google Maps for art hanging in London",
+    metaDescription: "How a new London art hanging business reached the top of the map pack for “art hanging in London” & became ChatGPT’s first recommendation.",
+    cardTitle: "How I helped a London art hanging business reach the top of Google Maps",
+    cardText: "Gallows Pole hangs art & mirrors in homes & galleries across London. Read how a business launched in late 2024 reached the top of the map pack for “art hanging in London” & became ChatGPT’s first recommendation.",
+    updated: "2026-12-21",
     website: "https://www.gallowspole.co.uk",
-    services: ["google-business-profile-maps-marketing"],
+    services: ["google-business-profile-maps-marketing", "local-seo", "digital-marketing-services-seo-tradespeople"],
     intro: [
       "Gallows Pole is a specialist picture and art hanging business based in London, founded by Cahlain Healy and officially launched in October 2024. It brings museum-standard art hanging and exhibition installation to homes, galleries and businesses across Central and Greater London, from single paintings and mirrors to full gallery walls, feature walls and exhibition builds. I started working with Gallows Pole in 2025, with one goal: make sure that when someone in London needs art hung properly, they find Gallows Pole first.",
     ],
@@ -113,10 +126,13 @@ export function getCaseStudiesForService(serviceSlug: string): CaseStudy[] {
   return CASE_STUDIES.filter((c) => c.services.includes(serviceSlug));
 }
 
-// Where a case study lives: its first services page, jumping straight to it (the accordion opens
-// on arrival, see components/CaseStudyHashOpener.tsx).
+// Where a case study lives: its own page.
 export function caseStudyHref(study: CaseStudy): string {
-  return `/services/${study.services[0]}#case-study-${study.id}`;
+  return `/case-studies/${study.id}`;
+}
+
+export function getCaseStudy(id: string): CaseStudy | undefined {
+  return CASE_STUDIES.find((c) => c.id === id);
 }
 
 // The case studies chosen for a tip, in order. Ids that no longer exist in CASE_STUDIES are skipped,

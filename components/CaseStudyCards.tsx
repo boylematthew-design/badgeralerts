@@ -1,0 +1,33 @@
+import Link from "next/link";
+import { caseStudyHref, type CaseStudy } from "@/lib/case-studies";
+import CaseStudyHashOpener from "@/components/CaseStudyHashOpener";
+
+// Short case study cards on the services pages, each linking to the full write-up at
+// /case-studies/[id]. Which cards show is set by each case study's `services` in lib/case-studies.ts.
+export default function CaseStudyCards({ studies }: { studies: CaseStudy[] }) {
+  if (studies.length === 0) return null;
+
+  return (
+    <section className="mt-14 space-y-4" aria-label={studies.length === 1 ? "Case study" : "Case studies"}>
+      {/* Old links to /services/...#case-study-x now go to the case study's own page. */}
+      <CaseStudyHashOpener />
+      {studies.map((study) => (
+        <article key={study.id} className="bg-white border border-border rounded-[20px] px-6 md:px-8 py-6 md:py-7">
+          <div className="inline-block rounded-full bg-accent text-white text-[10px] font-medium tracking-[0.08em] uppercase px-2.5 py-1 mb-3">
+            Case study
+          </div>
+          <h2 className="font-heading font-bold tracking-[-0.03em] text-[19px] md:text-[22px] text-ink leading-[1.25] mb-2">
+            {study.cardTitle}
+          </h2>
+          <p className="text-[14px] md:text-[15px] text-mid leading-[1.6] mb-4">{study.cardText}</p>
+          <Link
+            href={caseStudyHref(study)}
+            className="text-[14px] md:text-[15px] text-accent-dark font-semibold underline underline-offset-2 hover:text-accent"
+          >
+            Read the {study.shortName} case study →
+          </Link>
+        </article>
+      ))}
+    </section>
+  );
+}

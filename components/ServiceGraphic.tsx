@@ -1541,6 +1541,144 @@ function SparkAds() {
   );
 }
 
+// --- Tradespeople & Amazon ---
+
+function TradeSchema() {
+  return (
+    <Card>
+      <Label>Schema</Label>
+      <div className="text-[11.5px] leading-[1.75]">
+        <div>&quot;@type&quot;: <span className="font-semibold text-accent">&quot;RoofingContractor&quot;</span></div>
+        <div>&quot;areaServed&quot;: &quot;Cardiff, CF10, CF11&quot;</div>
+        <div>&quot;priceRange&quot;: &quot;££&quot;</div>
+        <div>&quot;memberOf&quot;: &quot;NFRC&quot;</div>
+      </div>
+      <div className="mt-3 rounded-[8px] bg-lime px-3 py-2 text-[11.5px] font-semibold">Rich Results Test: valid</div>
+    </Card>
+  );
+}
+
+function JobPhotos() {
+  return (
+    <Card>
+      <div className="grid grid-cols-2 gap-2 mb-3">
+        <div className="aspect-[4/3] rounded-[8px] bg-border-strong flex items-end p-1.5 text-[10px] font-semibold">Before</div>
+        <div className="aspect-[4/3] rounded-[8px] bg-accent text-white flex items-end p-1.5 text-[10px] font-semibold">After</div>
+      </div>
+      <div className="text-[12px] text-muted line-through">IMG_1235.jpg · 6.4MB</div>
+      <div className="text-[12px] font-semibold text-accent mb-2">slate-roof-repair-cardiff.jpg · 170KB</div>
+      <div className="text-[11.5px] text-mid">Replaced 40 slipped slates & re-pointed the ridge after storm damage</div>
+    </Card>
+  );
+}
+
+function GbpChat() {
+  return (
+    <div className="space-y-2.5">
+      <div className="bg-paper rounded-[14px] px-4 py-3 text-ink">
+        <div className="text-[13px] font-semibold">Cardiff Roofing Co</div>
+        <div className="text-[11px] text-muted mb-2">Roofer · Open now</div>
+        <div className="flex gap-2 text-[11px] font-semibold">
+          <span className="rounded-full border border-border-strong px-2.5 py-1">Call</span>
+          <span className="rounded-full bg-lime px-2.5 py-1">Chat with business</span>
+        </div>
+      </div>
+      <div className="bg-lime rounded-[14px] rounded-bl-[4px] mr-8 px-4 py-3 text-ink text-[12px]">Hi, can you look at a leaking roof this week?</div>
+    </div>
+  );
+}
+
+function AmazonTitle() {
+  const parts: [string, string][] = [["Brand", "Nike"], ["Product name", "Air Force 1"], ["Type", "Women's Trainers"], ["Details", "White, Size 4.5"]];
+  return (
+    <div className="space-y-2">
+      {parts.map(([k, v], i) => (
+        <div key={k} className={`rounded-[12px] px-4 py-2.5 flex justify-between gap-3 text-ink text-[12.5px] ${i === 2 ? "bg-lime" : "bg-paper"}`}>
+          <span className="text-[11px] font-semibold text-muted">{k}</span><span className="font-semibold">{v}</span>
+        </div>
+      ))}
+      <div className="text-[11px] text-muted-dark pt-1">Key words within the first 70 characters</div>
+    </div>
+  );
+}
+
+function AmazonImages() {
+  return (
+    <Card>
+      <div className="grid grid-cols-3 gap-2 mb-3">
+        <div className="aspect-square rounded-[8px] bg-accent" />
+        <div className="aspect-square rounded-[8px] bg-lime flex items-end p-1.5 text-[9.5px] font-semibold">In use</div>
+        <div className="aspect-square rounded-[8px] bg-border-strong flex items-center justify-center text-[14px]">▶</div>
+      </div>
+      <StatusRows rows={[["Main image", "2,000px, zoom on", true], ["Lifestyle photo", "Real family", true], ["AI-generated images", "None", true], ["Stock photo", "Replace", false]]} />
+    </Card>
+  );
+}
+
+function AmazonExperiment() {
+  return (
+    <Card>
+      <Label>Manage Your Experiments</Label>
+      <div className="grid grid-cols-2 gap-2">
+        {[["Version A", "Side view", "48%", false], ["Version B", "Closer crop", "52%", true]].map(([v, d, share, win]) => (
+          <div key={String(v)} className={`rounded-[10px] p-3 ${win ? "bg-lime" : "bg-surface"}`}>
+            <div className="aspect-square rounded-[6px] bg-accent mb-2" />
+            <div className="text-[11.5px] font-semibold">{v}</div>
+            <div className="text-[10.5px] text-mid">{d}</div>
+            <div className="text-[12px] font-bold mt-1">{share} of sales</div>
+          </div>
+        ))}
+      </div>
+    </Card>
+  );
+}
+
+function AmazonQuestions() {
+  return (
+    <Card>
+      <Label>Customer questions</Label>
+      <StatusRows rows={[["Is it dishwasher safe?", "Answered", true], ["Does it fit a 30cm shelf?", "Unanswered", false], ["Is the lid BPA free?", "Unanswered", false]]} />
+      <div className="mt-2 rounded-[8px] bg-surface px-3 py-2 text-[11.5px] text-mid">Rufus reads these answers</div>
+    </Card>
+  );
+}
+
+function MobileListing() {
+  return (
+    <div className="mx-auto w-[200px] rounded-[20px] bg-paper text-ink p-3">
+      <div className="aspect-square rounded-[10px] bg-accent mb-2" />
+      <div className="text-[11.5px] font-semibold leading-[1.35] mb-2">Stainless Steel Lunch Box for Kids, Leakproof, 3 Compartm…</div>
+      <div className="rounded-[6px] border border-dashed border-border-strong px-2 py-1.5 text-[10px] text-warn font-semibold mb-2">Title cut off before the size</div>
+      <div className="space-y-1">
+        <div className="h-1.5 rounded-full bg-border" /><div className="h-1.5 rounded-full bg-border" /><div className="h-1.5 w-2/3 rounded-full bg-border" />
+      </div>
+    </div>
+  );
+}
+
+function StockLevels() {
+  const weeks = [80, 64, 46, 28, 12];
+  return (
+    <Card>
+      <Label>Stock before Prime Day</Label>
+      <div className="flex items-end gap-2 h-[70px] mb-2">
+        {weeks.map((w, i) => <div key={i} className={`flex-1 rounded-t-[3px] ${w < 30 ? "bg-lime" : "bg-accent"}`} style={{ height: `${w}%` }} />)}
+      </div>
+      <StatusRows rows={[["Weeks of stock left", "3", false], ["Reorder by", "This Friday", false]]} />
+    </Card>
+  );
+}
+
+function SponsoredProducts() {
+  return (
+    <Card>
+      <Label>Search term report</Label>
+      <StatusRows rows={[["kids lunch box", "12 sales", true], ["bento box", "4 sales", true], ["lunch bag adult", "£38, 0 sales", false], ["metal box", "£22, 0 sales", false]]} />
+      <div className="mt-2 text-[11px] text-muted">Cut the two that cost money without sales</div>
+    </Card>
+  );
+}
+
 const GRAPHICS: Record<string, () => ReactNode> = {
   "performance-report": PerformanceReport,
   "profile-checklist": ProfileChecklist,
@@ -1642,6 +1780,16 @@ const GRAPHICS: Record<string, () => ReactNode> = {
   "tiktok-hook": TiktokHook,
   "tiktok-analytics": TiktokAnalytics,
   "spark-ads": SparkAds,
+  "trade-schema": TradeSchema,
+  "job-photos": JobPhotos,
+  "gbp-chat": GbpChat,
+  "amazon-title": AmazonTitle,
+  "amazon-images": AmazonImages,
+  "amazon-experiment": AmazonExperiment,
+  "amazon-questions": AmazonQuestions,
+  "mobile-listing": MobileListing,
+  "stock-levels": StockLevels,
+  "sponsored-products": SponsoredProducts,
 };
 
 export function hasServiceGraphic(name: string | null | undefined): boolean {

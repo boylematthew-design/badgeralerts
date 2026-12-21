@@ -271,7 +271,7 @@ function TipFreeToolCard({ link, tool }: { link: TipToolLink; tool: Tool }) {
 
 // Optional "Case study" box under a tip: a real client result that backs the tip up, with the tip's
 // own context for it (or the case study's summary if there's none), linking to the
-// full write-up on the services page (internal link, same tab, which also passes SEO value there).
+// full write-up on its own case study page (internal link, same tab, which also passes SEO value there).
 function TipCaseStudyBox({ studies, notes }: { studies: CaseStudy[]; notes: Record<string, string> }) {
   return (
     <div className="flex items-start gap-2.5 rounded-[12px] bg-accent-light border border-accent/20 px-3.5 py-3 mt-5 max-w-[620px]">

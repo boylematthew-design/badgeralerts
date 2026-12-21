@@ -147,6 +147,16 @@ export const SERVICE_GRAPHICS = [
   { value: "tiktok-hook", label: "TikTok hook & cover" },
   { value: "tiktok-analytics", label: "TikTok analytics" },
   { value: "spark-ads", label: "Spark Ads" },
+  { value: "trade-schema", label: "Trade schema" },
+  { value: "job-photos", label: "Job photos" },
+  { value: "gbp-chat", label: "Profile chat" },
+  { value: "amazon-title", label: "Amazon title formula" },
+  { value: "amazon-images", label: "Amazon images" },
+  { value: "amazon-experiment", label: "Amazon A/B test" },
+  { value: "amazon-questions", label: "Amazon customer questions" },
+  { value: "mobile-listing", label: "Mobile listing" },
+  { value: "stock-levels", label: "Stock levels" },
+  { value: "sponsored-products", label: "Sponsored Products" },
 ] as const;
 
 export const LIMITS = {
