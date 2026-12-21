@@ -28,6 +28,7 @@ export interface CaseStudy {
   cardTitle: string; // the card on services pages
   cardText: string;
   updated: string; // YYYY-MM-DD, see above
+  logo?: { src: string; width: number; height: number }; // dark logo, shown on a white tile
   website: string;
   services: string[];
   intro: string[];
@@ -47,6 +48,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     cardTitle: "How I helped a London art hanging business reach the top of Google Maps",
     cardText: "Gallows Pole hangs art & mirrors in homes & galleries across London. Read how a business launched in late 2024 reached the top of the map pack for “art hanging in London” & became ChatGPT’s first recommendation.",
     updated: "2026-12-21",
+    logo: { src: `${IMG}/logo.webp`, width: 400, height: 351 },
     website: "https://www.gallowspole.co.uk",
     services: ["google-business-profile-maps-marketing", "local-seo", "digital-marketing-services-seo-tradespeople"],
     intro: [

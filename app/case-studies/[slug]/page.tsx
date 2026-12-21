@@ -39,6 +39,21 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         title={<>{study.client}</>}
         intro={<p>{study.summary}</p>}
         before={<Link href="/services" className={heroLinkClass}>← All services</Link>}
+        after={
+          study.logo && (
+            <div className="mt-8 inline-block bg-white rounded-[16px] p-4 md:p-5">
+              <Image
+                src={study.logo.src}
+                alt={`${study.client} logo`}
+                width={study.logo.width}
+                height={study.logo.height}
+                sizes="160px"
+                priority
+                className="w-[120px] md:w-[160px] h-auto"
+              />
+            </div>
+          )
+        }
       />
       <main className="max-w-[760px] mx-auto px-7 md:px-12 py-14 md:py-20">
         <div className="text-[15px] md:text-[16px] text-mid leading-[1.7]">
