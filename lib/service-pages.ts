@@ -98,6 +98,22 @@ export const SERVICE_GRAPHICS = [
   { value: "sitemap", label: "Sitemap" },
   { value: "crawl-logs", label: "Crawl logs" },
   { value: "heading-outline", label: "Heading structure" },
+  { value: "video-ideas", label: "Video ideas" },
+  { value: "channel-page", label: "Channel page" },
+  { value: "video-chapters", label: "Thumbnail & chapters" },
+  { value: "video-analytics", label: "Video analytics" },
+  { value: "google-videos", label: "Google video results" },
+  { value: "shorts-platforms", label: "Shorts across platforms" },
+  { value: "comment-replies", label: "Comment replies" },
+  { value: "video-ads", label: "Video ads" },
+  { value: "listing-card", label: "Listing card" },
+  { value: "title-test", label: "Title test" },
+  { value: "booking-settings", label: "Booking settings" },
+  { value: "pricing-calendar", label: "Pricing calendar" },
+  { value: "guest-reviews", label: "Guest reviews" },
+  { value: "guest-welcome", label: "Guest welcome" },
+  { value: "host-profile", label: "Host profile" },
+  { value: "direct-booking", label: "Direct booking check" },
 ] as const;
 
 export const LIMITS = {

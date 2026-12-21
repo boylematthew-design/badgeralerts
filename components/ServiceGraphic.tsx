@@ -893,6 +893,232 @@ function HeadingOutline() {
   );
 }
 
+// --- YouTube & Airbnb ---
+
+function VideoIdeas() {
+  const rows: [string, string, boolean][] = [["how to bleed a radiator", "High", true], ["radiator cold at the top", "High", true], ["best radiator valves", "Medium", false], ["radiator history", "Low", false]];
+  return (
+    <Card>
+      <Label>Video ideas by search demand</Label>
+      <StatusRows rows={rows} />
+      <div className="mt-2 text-[10.5px] text-muted">From the Research tab & keyword tools</div>
+    </Card>
+  );
+}
+
+function ChannelPage() {
+  return (
+    <div className="bg-paper rounded-[14px] overflow-hidden text-ink">
+      <div className="h-[46px] bg-accent" />
+      <div className="p-4">
+        <div className="flex items-center gap-3 -mt-9 mb-3">
+          <div className="w-[52px] h-[52px] rounded-full bg-lime border-4 border-paper" />
+          <div className="pt-6"><div className="text-[13px] font-semibold">Leeds Plumbing Tips</div><div className="text-[10.5px] text-muted">Plumbing fixes for homeowners</div></div>
+        </div>
+        <StatusRows rows={[["Channel trailer", "Added", true], ["Playlists", "Missing", false], ["Niche", "Clear", true]]} />
+      </div>
+    </div>
+  );
+}
+
+function VideoChapters() {
+  return (
+    <Card>
+      <div className="aspect-video rounded-[10px] bg-accent flex items-end p-3 mb-3">
+        <span className="bg-lime text-ink rounded-[6px] px-2 py-1 text-[12px] font-bold leading-tight">I TESTED 10 AIR FRYERS</span>
+      </div>
+      <Label>Chapters</Label>
+      <ul className="text-[12px] space-y-1">
+        {[["0:00", "The test"], ["1:12", "Crispiest chips"], ["3:40", "Easiest to clean"], ["5:05", "Best overall"]].map(([t, n]) => (
+          <li key={t} className="flex gap-3"><span className="text-accent font-semibold w-8">{t}</span><span>{n}</span></li>
+        ))}
+      </ul>
+    </Card>
+  );
+}
+
+function VideoAnalytics() {
+  const rows: [string, number][] = [["How to bleed a radiator", 92], ["Fixing a dripping tap", 64], ["Our van tour", 12]];
+  return (
+    <Card>
+      <Label>Watch time by video</Label>
+      <ul className="space-y-2.5 mb-3">
+        {rows.map(([name, w]) => (
+          <li key={name}>
+            <div className="text-[12px] mb-1">{name}</div>
+            <div className="h-2 rounded-full bg-border"><div className={`h-full rounded-full ${w > 50 ? "bg-accent" : "bg-border-strong"}`} style={{ width: `${w}%` }} /></div>
+          </li>
+        ))}
+      </ul>
+      <StatusRows rows={[["Top search term", "bleed radiator", true]]} />
+    </Card>
+  );
+}
+
+function GoogleVideos() {
+  return (
+    <div className="space-y-2">
+      <div className="rounded-full border border-line-dark px-4 py-2 text-[12px] text-muted-dark">best air fryers</div>
+      <div className="flex gap-2 text-[11px] font-semibold">
+        <span className="rounded-full bg-paper text-ink px-3 py-1">All</span>
+        <span className="rounded-full bg-paper text-ink px-3 py-1">Videos</span>
+        <span className="rounded-full bg-lime text-ink px-3 py-1">Short videos</span>
+      </div>
+      <div className="grid grid-cols-3 gap-2">
+        {["Your Short", "Rival", "Your Short"].map((v, i) => (
+          <div key={i} className={`aspect-[9/14] rounded-[10px] p-2 flex items-end text-[10.5px] font-semibold ${v === "Rival" ? "bg-paper text-ink" : "bg-accent text-white"}`}>{v}</div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+function ShortsPlatforms() {
+  return (
+    <div className="space-y-2">
+      <div className="bg-lime rounded-[14px] px-4 py-3 text-ink text-[12.5px] font-semibold">One short review video</div>
+      <div className="text-center text-lime text-[13px] leading-none">↓</div>
+      <div className="grid grid-cols-2 gap-2">
+        {["YouTube Shorts", "TikTok", "Instagram Reels", "Facebook Reels"].map((p) => (
+          <div key={p} className="bg-paper rounded-[12px] px-3 py-3 text-ink text-[12px] font-semibold">{p}</div>
+        ))}
+      </div>
+      <div className="text-[11px] text-muted-dark pt-1">Original footage, search term on the thumbnail</div>
+    </div>
+  );
+}
+
+function CommentReplies() {
+  return (
+    <div className="space-y-2.5">
+      <Card>
+        <div className="text-[11px] font-semibold mb-1">@sam_diy</div>
+        <div className="text-[12px] text-mid leading-[1.45]">Does this work on a combi boiler too?</div>
+      </Card>
+      <Card className="ml-8">
+        <div className="text-[11px] font-semibold text-accent mb-1">Your channel</div>
+        <div className="text-[12px] text-mid leading-[1.45]">Yes, just check the pressure first. Steps at 2:10.</div>
+      </Card>
+      <div className="bg-lime rounded-[14px] px-4 py-3 text-ink text-[12px] font-semibold">3 creators to approach for reviews</div>
+    </div>
+  );
+}
+
+function VideoAds() {
+  return (
+    <Card>
+      <div className="aspect-video rounded-[10px] bg-accent relative mb-3">
+        <span className="absolute left-2 top-2 rounded-[5px] bg-paper text-ink px-1.5 py-0.5 text-[10px] font-semibold">Ad</span>
+        <span className="absolute right-2 bottom-2 rounded-[5px] bg-ink text-white px-2 py-1 text-[10.5px] font-semibold">Skip in 5</span>
+      </div>
+      <StatusRows rows={[["Version A", "4 sales", true], ["Version B", "0 sales", false]]} />
+    </Card>
+  );
+}
+
+function ListingCard() {
+  return (
+    <Card>
+      <div className="aspect-[16/9] rounded-[10px] bg-accent mb-3 flex items-end p-2"><span className="rounded-full bg-lime text-ink px-2.5 py-1 text-[10.5px] font-semibold">Hot tub & sea view</span></div>
+      <div className="text-[13px] font-semibold">Sea view cottage with hot tub</div>
+      <div className="text-[11.5px] text-muted mb-2">Sleeps 4 · 2 beds · Free parking</div>
+      <StatusRows rows={[["Busy road", "Mentioned", true], ["Earplugs", "Provided", true]]} />
+    </Card>
+  );
+}
+
+function TitleTest() {
+  return (
+    <div className="space-y-2.5">
+      {[["Weeks 1 to 3", "Cosy 2-bed flat near Clapham Common", "2.1%", false], ["Weeks 4 to 6", "Sunny 2-bed with garden, 5 mins to the Tube", "3.4%", true]].map(([when, title, rate, win]) => (
+        <div key={String(when)} className={`rounded-[14px] p-4 text-ink ${win ? "bg-lime" : "bg-paper"}`}>
+          <div className={`text-[10.5px] font-semibold mb-1 ${win ? "" : "text-muted"}`}>{when}</div>
+          <div className="text-[12.5px] font-semibold mb-1">{title}</div>
+          <div className="text-[11.5px]">Search to listing: <span className="font-bold">{rate}</span></div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function BookingSettings() {
+  return (
+    <Card>
+      <Label>Search settings</Label>
+      <ul className="divide-y divide-border">
+        {[["Instant Book", true], ["Self check-in", true], ["Pets allowed", false]].map(([name, on]) => (
+          <li key={String(name)} className="flex items-center justify-between py-2.5 text-[12.5px]">
+            <span className="font-medium">{name}</span>
+            <span className={`text-[11px] font-semibold ${on ? "text-accent" : "text-muted"}`}>{on ? "On" : "Off"}</span>
+          </li>
+        ))}
+      </ul>
+      <StatusRows rows={[["Response rate", "100%", true], ["Response time", "Within an hour", true]]} />
+    </Card>
+  );
+}
+
+function PricingCalendar() {
+  const days: [string, string, boolean][] = [["Mon", "£95", false], ["Tue", "£95", false], ["Wed", "£98", false], ["Thu", "£105", false], ["Fri", "£150", true], ["Sat", "£165", true], ["Sun", "£110", false]];
+  return (
+    <Card>
+      <Label>Dynamic pricing, minimum £90</Label>
+      <div className="grid grid-cols-7 gap-1 mb-3">
+        {days.map(([d, p, busy]) => (
+          <div key={d} className={`rounded-[8px] py-2 text-center ${busy ? "bg-lime" : "bg-surface"}`}>
+            <div className="text-[9.5px] text-muted">{d}</div>
+            <div className="text-[11px] font-semibold">{p}</div>
+          </div>
+        ))}
+      </div>
+      <div className="text-[11.5px] text-mid">Insight: weekday bookings down on last season</div>
+    </Card>
+  );
+}
+
+function GuestReviews() {
+  return (
+    <div className="space-y-2.5">
+      <div className="bg-lime rounded-[14px] rounded-bl-[4px] mr-8 px-4 py-3 text-ink text-[12px] leading-[1.45]">Hi Sarah, hope you&apos;ve settled in well. Is everything OK with the place?</div>
+      <Card>
+        <Label>Repeated in reviews</Label>
+        <StatusRows rows={[["Doors banging at 6am", "Fix", false], ["Noisy guests", "Fix", false], ["Great location", "Keep", true]]} />
+      </Card>
+    </div>
+  );
+}
+
+function GuestWelcome() {
+  return (
+    <Card>
+      <Label>Waiting on arrival</Label>
+      <StatusRows rows={[["Tea, coffee & milk", "Ready", true], ["Bottle of water", "Ready", true], ["Fridge & microwave in room", "Consider", false], ["Local biscuits", "Consider", false]]} />
+      <div className="mt-2 rounded-[8px] bg-surface px-3 py-2 text-[11.5px] text-mid">&quot;Happy to chat, or to leave you in peace. Whatever suits you!&quot;</div>
+    </Card>
+  );
+}
+
+function HostProfile() {
+  return (
+    <Card>
+      <div className="flex items-center gap-3 mb-3">
+        <div className="w-[56px] h-[56px] rounded-full bg-accent flex-shrink-0" />
+        <div><div className="text-[13.5px] font-semibold">Hosted by Priya</div><div className="text-[11px] text-muted">Superhost · 4 years hosting</div></div>
+      </div>
+      <StatusRows rows={[["Photo of your face", "Yes", true], ["Smiling & well lit", "Yes", true], ["Logo or group shot", "No", true]]} />
+    </Card>
+  );
+}
+
+function DirectBooking() {
+  return (
+    <Card>
+      <Label>Checked for off-platform offers</Label>
+      <StatusRows rows={[["Airbnb messages", "Clear", true], ["Guidebook", "Website link", false], ["Welcome note", "Book direct & save", false], ["Your own social media", "Fine to promote", true]]} />
+    </Card>
+  );
+}
+
 const GRAPHICS: Record<string, () => ReactNode> = {
   "performance-report": PerformanceReport,
   "profile-checklist": ProfileChecklist,
@@ -945,6 +1171,22 @@ const GRAPHICS: Record<string, () => ReactNode> = {
   "sitemap": Sitemap,
   "crawl-logs": CrawlLogs,
   "heading-outline": HeadingOutline,
+  "video-ideas": VideoIdeas,
+  "channel-page": ChannelPage,
+  "video-chapters": VideoChapters,
+  "video-analytics": VideoAnalytics,
+  "google-videos": GoogleVideos,
+  "shorts-platforms": ShortsPlatforms,
+  "comment-replies": CommentReplies,
+  "video-ads": VideoAds,
+  "listing-card": ListingCard,
+  "title-test": TitleTest,
+  "booking-settings": BookingSettings,
+  "pricing-calendar": PricingCalendar,
+  "guest-reviews": GuestReviews,
+  "guest-welcome": GuestWelcome,
+  "host-profile": HostProfile,
+  "direct-booking": DirectBooking,
 };
 
 export function hasServiceGraphic(name: string | null | undefined): boolean {
