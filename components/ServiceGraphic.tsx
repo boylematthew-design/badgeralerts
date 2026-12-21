@@ -1119,6 +1119,428 @@ function DirectBooking() {
   );
 }
 
+// --- AIO & local SEO ---
+
+function AiFactCheck() {
+  return (
+    <div className="space-y-2.5">
+      <div className="bg-paper rounded-[14px] px-4 py-3 text-ink text-[12px] leading-[1.45]">
+        Smith &amp; Co charge <span className="text-warn font-semibold">£60 for a call-out</span> & offer <span className="text-warn font-semibold">gas fitting</span>.
+      </div>
+      <div className="bg-lime rounded-[14px] rounded-br-[4px] ml-8 px-4 py-3 text-ink text-[12px]">Where did you get that from? List your sources.</div>
+      <Card>
+        <StatusRows rows={[["Old directory listing", "Update", false], ["2022 price page", "Update", false]]} />
+      </Card>
+    </div>
+  );
+}
+
+function AiFollowUps() {
+  return (
+    <div className="space-y-2.5">
+      <div className="bg-lime rounded-[14px] rounded-br-[4px] ml-8 px-4 py-3 text-ink text-[12px]">I need a plumber in Bristol for a leak</div>
+      <Card>
+        <Label>The AI asks back</Label>
+        <StatusRows rows={[["Is it an emergency?", "On your site", true], ["What's your budget?", "Not answered", false], ["Which area of Bristol?", "Not answered", false]]} />
+      </Card>
+    </div>
+  );
+}
+
+function CitationSources() {
+  const rows: [string, number][] = [["Comparison site", 82], ["Local news roundup", 64], ["Trade blog", 46], ["Your website", 12]];
+  return (
+    <Card>
+      <Label>Sources AI quotes most</Label>
+      <ul className="space-y-2.5">
+        {rows.map(([name, w]) => (
+          <li key={name}>
+            <div className="text-[12px] mb-1">{name}</div>
+            <div className="h-2 rounded-full bg-border"><div className={`h-full rounded-full ${name === "Your website" ? "bg-border-strong" : "bg-accent"}`} style={{ width: `${w}%` }} /></div>
+          </li>
+        ))}
+      </ul>
+      <div className="text-[10.5px] text-muted mt-3">Get featured on the top three</div>
+    </Card>
+  );
+}
+
+function RedditThreads() {
+  return (
+    <Card>
+      <Label>Threads AI keeps citing</Label>
+      <ul className="space-y-2.5">
+        {[["r/HomeImprovement", "Best boiler brand for a small flat?", "Cited 4 times"], ["r/london", "Recommend a reliable plumber?", "Cited 3 times"], ["r/DIYUK", "Your brand: \"never turned up\"", "Correct it"]].map(([sub, t, tag]) => (
+          <li key={t} className="rounded-[10px] border border-border px-3 py-2.5">
+            <div className="text-[10.5px] text-muted">{sub}</div>
+            <div className="text-[12px] font-medium">{t}</div>
+            <div className={`text-[10.5px] font-semibold mt-0.5 ${tag === "Correct it" ? "text-warn" : "text-accent"}`}>{tag}</div>
+          </li>
+        ))}
+      </ul>
+    </Card>
+  );
+}
+
+function AiIndexing() {
+  return (
+    <Card>
+      <Label>Can AI tools find your pages?</Label>
+      <StatusRows rows={[["Brave Search (Claude)", "Submitted", true], ["Bing via IndexNow", "Switched on", true], ["FAQ answers", "Load on click", false], ["New service page", "Not indexed", false]]} />
+    </Card>
+  );
+}
+
+function ChatgptBusiness() {
+  return (
+    <Card>
+      <Label>Business Hub</Label>
+      <div className="grid grid-cols-2 gap-2 mb-3">
+        {[["Mentions", "184"], ["Website clicks", "27"]].map(([k, v]) => (
+          <div key={k}><div className="text-[10px] text-muted">{k}</div><div className="font-heading font-bold text-[20px] tracking-[-0.03em]">{v}</div></div>
+        ))}
+      </div>
+      <StatusRows rows={[["Opening hours", "Corrected", true], ["Top topic", "Emergency call-outs", true]]} />
+    </Card>
+  );
+}
+
+function VideoTranscript() {
+  return (
+    <Card>
+      <div className="aspect-video rounded-[10px] bg-accent flex items-center justify-center text-white text-[18px] mb-3">▶</div>
+      <StatusRows rows={[["Transcript", "Added", true], ["Chapters", "Added", true], ["Description", "Too short", false], ["Title", "Accurate", true]]} />
+    </Card>
+  );
+}
+
+function AiAttribution() {
+  return (
+    <Card>
+      <Label>Visits from Google&apos;s AI answers</Label>
+      <div className="text-[11.5px] text-muted mb-2">?googsrc=ai-uk</div>
+      <StatusRows rows={[["Visits", "63", true], ["Enquiry rate", "6.2%", true], ["Normal Google visits", "3.1%", true], ["Branded searches", "Up 18%", true]]} />
+      <div className="mt-2 rounded-[8px] bg-surface px-3 py-2 text-[11.5px] text-mid">&quot;How did you hear about us?&quot; ChatGPT</div>
+    </Card>
+  );
+}
+
+function LocalBasics() {
+  return (
+    <Card>
+      <Label>Foundations check</Label>
+      <StatusRows rows={[["Service & town in titles", "Done", true], ["Name, address & phone", "3 don't match", false], ["Prices on site", "Missing", false], ["Email address", "@gmail.com", false]]} />
+    </Card>
+  );
+}
+
+function MapListings() {
+  return (
+    <div className="space-y-2">
+      {[["Google Business Profile", "Verified", true], ["Apple Business Connect", "Not claimed", false], ["Bing Places", "Imported", true]].map(([name, s, ok]) => (
+        <div key={String(name)} className={`rounded-[12px] px-4 py-3 flex justify-between gap-3 text-ink text-[12.5px] ${ok ? "bg-paper" : "bg-lime"}`}>
+          <span className="font-semibold">{name}</span><span className={`text-[11px] font-semibold ${ok ? "text-accent" : ""}`}>{s}</span>
+        </div>
+      ))}
+      <div className="text-[11px] text-muted-dark pt-1">Services missing: boiler servicing, power flushing</div>
+    </div>
+  );
+}
+
+function ReviewSites() {
+  const months = [3, 4, 3, 5, 4, 4];
+  return (
+    <Card>
+      <Label>New reviews per month</Label>
+      <div className="flex items-end gap-2 h-[56px] mb-3">
+        {months.map((m, i) => <div key={i} className="flex-1 rounded-t-[3px] bg-accent" style={{ height: `${m * 18}%` }} />)}
+      </div>
+      <StatusRows rows={[["Google", "4.9 from 86", true], ["Checkatrade", "4.8 from 22", true], ["Yelp, shown on Apple Maps", "None yet", false]]} />
+    </Card>
+  );
+}
+
+function JobWriteup() {
+  return (
+    <Card>
+      <Label>Job write-up</Label>
+      <div className="grid grid-cols-2 gap-2 mb-3">
+        <div className="aspect-[4/3] rounded-[8px] bg-border-strong flex items-end p-1.5 text-[10px] font-semibold">Before</div>
+        <div className="aspect-[4/3] rounded-[8px] bg-accent text-white flex items-end p-1.5 text-[10px] font-semibold">After</div>
+      </div>
+      <div className="text-[13px] font-semibold mb-1">Front garden redesign in Bromley</div>
+      <div className="text-[11.5px] text-muted">Problem, materials, tricky bits & rough cost</div>
+    </Card>
+  );
+}
+
+function BestOfLists() {
+  return (
+    <Card>
+      <Label>best plumber in Bristol</Label>
+      <StatusRows rows={[["Local news: Top 5 plumbers", "Pitch", false], ["City blog roundup", "Included", true], ["Chamber of commerce", "Member link", true], ["Youth football sponsor", "Credited", true]]} />
+    </Card>
+  );
+}
+
+function CommunityForums() {
+  return (
+    <div className="space-y-2">
+      <div className="flex gap-2 text-[11px] font-semibold">
+        <span className="rounded-full bg-paper text-ink px-3 py-1">All</span>
+        <span className="rounded-full bg-lime text-ink px-3 py-1">Forums</span>
+      </div>
+      {[["r/leeds", "Who's a good electrician near me?"], ["Facebook group", "Recommend an electrician in Headingley?"], ["Nextdoor", "Electrician free this week?"]].map(([src, t]) => (
+        <div key={t} className="bg-paper rounded-[12px] px-4 py-2.5 text-ink">
+          <div className="text-[10.5px] text-muted">{src}</div>
+          <div className="text-[12px] font-medium">{t}</div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function PhotoRename() {
+  return (
+    <Card>
+      <div className="aspect-[16/9] rounded-[10px] bg-accent mb-3" />
+      <Label>File name</Label>
+      <div className="text-[12px] text-muted line-through">IMG_1235.jpg · 6.2MB</div>
+      <div className="text-[12px] font-semibold text-accent mb-3">dog-grooming-salon-brighton.jpg · 180KB</div>
+      <Label>Alt text</Label>
+      <div className="text-[12px]">Groomer drying a cockapoo at our Brighton salon</div>
+    </Card>
+  );
+}
+
+function SocialProfiles() {
+  return (
+    <Card>
+      <Label>Profiles & messaging</Label>
+      <StatusRows rows={[["Facebook", "Active", true], ["Instagram", "Last post 2023", false], ["WhatsApp Business", "Set up", true], ["Messenger on Google profile", "Not added", false]]} />
+    </Card>
+  );
+}
+
+function CallCapture() {
+  return (
+    <div className="space-y-2.5">
+      <div className="bg-paper rounded-[14px] px-4 py-3 text-ink flex justify-between items-center">
+        <div><div className="text-[12.5px] font-semibold">Missed call, 10:42</div><div className="text-[11px] text-muted">You were on a job</div></div>
+        <span className="text-[11px] font-semibold text-warn">Missed</span>
+      </div>
+      <div className="bg-lime rounded-[14px] px-4 py-3 text-ink text-[12px]"><span className="font-semibold">Captured:</span> name, number & job details emailed to you</div>
+      <Card>
+        <StatusRows rows={[["Ad hours match cover", "No", false], ["Callers told about recording", "Yes", true]]} />
+      </Card>
+    </div>
+  );
+}
+
+function ClassifiedAds() {
+  return (
+    <Card>
+      <Label>Enquiries by site</Label>
+      <StatusRows rows={[["Gumtree, code GUM10", "14 enquiries", true], ["Facebook Marketplace", "9 enquiries", true], ["Preloved", "1 enquiry", false]]} />
+      <div className="mt-2 text-[11px] text-muted">Average reply time: 38 minutes</div>
+    </Card>
+  );
+}
+
+function BrandAds() {
+  return (
+    <div className="space-y-2">
+      <div className="rounded-full border border-line-dark px-4 py-2 text-[12px] text-muted-dark">smith plumbing bristol</div>
+      <div className="bg-paper rounded-[12px] px-4 py-3 text-ink">
+        <div className="text-[10.5px] font-semibold">Sponsored</div>
+        <div className="text-[12.5px] font-semibold text-warn">Competitor Plumbing · Book today</div>
+      </div>
+      <div className="bg-lime rounded-[12px] px-4 py-3 text-ink">
+        <div className="text-[10.5px] font-semibold">Sponsored</div>
+        <div className="text-[12.5px] font-semibold">Smith Plumbing · Official site</div>
+      </div>
+      <div className="bg-paper rounded-[12px] px-4 py-3 text-ink text-[12.5px]">Smith Plumbing · Your listing</div>
+    </div>
+  );
+}
+
+// --- Reddit & TikTok ---
+
+function BrandMonitor() {
+  return (
+    <Card>
+      <Label>Brand mentions this week</Label>
+      <StatusRows rows={[["r/UKPersonalFinance: praise", "Thanked", true], ["r/CasualUK: complaint", "Fixed & replied", true], ["r/london: wrong price", "Correct it", false]]} />
+      <div className="mt-2 inline-block rounded-full border border-border-strong px-3 py-1 text-[11px] font-semibold">Verified brand account</div>
+    </Card>
+  );
+}
+
+function SubredditList() {
+  return (
+    <Card>
+      <Label>Communities to join</Label>
+      <StatusRows rows={[["r/MechanicalKeyboards", "Niche, active", true], ["r/manchester", "Local", true], ["r/BuildAPC", "Read rules first", true], ["r/technology", "Too big for now", false]]} />
+    </Card>
+  );
+}
+
+function RemoveLinkTest() {
+  return (
+    <div className="space-y-2.5">
+      <Card>
+        <Label>Remove the link test</Label>
+        <div className="text-[12px] leading-[1.5]">Bleed the radiator first, then check the pressure is around 1.5 bar. <span className="line-through text-muted">Book us at smithplumbing.co.uk</span></div>
+        <div className="text-[11px] font-semibold text-accent mt-2">Still useful without the link</div>
+      </Card>
+      <div className="grid grid-cols-2 gap-2 text-[12px] font-semibold text-ink">
+        <div className="bg-lime rounded-[12px] px-3 py-2.5">Comment first</div>
+        <div className="bg-paper rounded-[12px] px-3 py-2.5">Post later</div>
+      </div>
+    </div>
+  );
+}
+
+function SubredditSetup() {
+  return (
+    <Card>
+      <div className="flex items-center gap-3 mb-3">
+        <div className="w-[44px] h-[44px] rounded-full bg-accent flex-shrink-0" />
+        <div><div className="text-[13px] font-semibold">r/YourBrand</div><div className="text-[11px] text-muted">Official community</div></div>
+      </div>
+      <StatusRows rows={[["Rules", "Written", true], ["Wiki", "Started", true], ["AutoMod spam filter", "On", true], ["Team profiles", "To set up", false]]} />
+    </Card>
+  );
+}
+
+function AdTargeting() {
+  return (
+    <Card>
+      <Label>Campaign settings</Label>
+      <StatusRows rows={[["Countries", "Worldwide", false], ["Subreddits", "3 niche ones", true], ["Daily budget", "£20 test", true], ["Optimisation score", "62/100", false]]} />
+    </Card>
+  );
+}
+
+function PromotedPost() {
+  return (
+    <Card>
+      <div className="flex items-center gap-2 text-[11px] mb-2"><span className="font-semibold">u/Barkwell</span><span className="text-muted">Promoted</span></div>
+      <div className="text-[13px] font-semibold mb-2">Waterproof dog coats for muddy winter walks</div>
+      <div className="aspect-[16/9] rounded-[10px] bg-accent mb-2" />
+      <div className="flex gap-4 text-[11px] text-muted"><span>▲ 214</span><span>38 comments</span><span className="text-accent font-semibold">12 sales</span></div>
+    </Card>
+  );
+}
+
+function TiktokInsights() {
+  const rows: [string, number, number][] = [["London things to do", 69, 85], ["Battersea brunch", 58, 22]];
+  return (
+    <Card>
+      <Label>Creator Search Insights</Label>
+      <ul className="space-y-3">
+        {rows.map(([term, pop, sat]) => (
+          <li key={term}>
+            <div className="flex justify-between text-[12px] mb-1.5"><span className="font-medium">{term}</span>{sat < 50 && <span className="text-[11px] font-semibold text-accent">Content gap</span>}</div>
+            <div className="text-[10px] text-muted mb-0.5">Popularity {pop}</div>
+            <div className="h-1.5 rounded-full bg-border mb-1"><div className="h-full rounded-full bg-accent" style={{ width: `${pop}%` }} /></div>
+            <div className="text-[10px] text-muted mb-0.5">Saturation {sat}</div>
+            <div className="h-1.5 rounded-full bg-border"><div className="h-full rounded-full bg-border-strong" style={{ width: `${sat}%` }} /></div>
+          </li>
+        ))}
+      </ul>
+    </Card>
+  );
+}
+
+function SearchDemographics() {
+  const rows: [string, number][] = [["18 to 24", 22], ["25 to 34", 48], ["35 to 54", 21], ["55+", 9]];
+  return (
+    <Card>
+      <Label>Who searches &quot;pension advice&quot;</Label>
+      <ul className="space-y-2 mb-3">
+        {rows.map(([age, w]) => (
+          <li key={age} className="flex items-center gap-3 text-[11.5px]">
+            <span className="w-14">{age}</span>
+            <div className="flex-1 h-2 rounded-full bg-border"><div className={`h-full rounded-full ${w > 40 ? "bg-accent" : "bg-border-strong"}`} style={{ width: `${w * 2}%` }} /></div>
+            <span className="font-semibold w-8 text-right">{w}%</span>
+          </li>
+        ))}
+      </ul>
+      <div className="text-[11px] text-muted">Your Toks: Finance Tok, Money Tok</div>
+    </Card>
+  );
+}
+
+function TiktokVideoSeo() {
+  return (
+    <Card>
+      <Label>Keyword: air fryer review</Label>
+      <StatusRows rows={[["Description", "Included", true], ["On-screen caption", "Included", true], ["Hashtag", "Included", true], ["Said out loud", "Not said", false], ["Location tag", "Missing", false]]} />
+    </Card>
+  );
+}
+
+function TiktokBio() {
+  return (
+    <div className="mx-auto w-[230px] rounded-[20px] bg-paper text-ink p-4 text-center">
+      <div className="w-[56px] h-[56px] rounded-full bg-accent mx-auto mb-2" />
+      <div className="text-[13px] font-semibold">@leedsgardener</div>
+      <div className="text-[11.5px] text-mid leading-[1.45] my-2">Gardening tips for small Leeds gardens. Follow for weekly planting ideas</div>
+      <div className="rounded-[8px] bg-lime px-3 py-2 text-[11.5px] font-semibold">Shop our seed kits</div>
+    </div>
+  );
+}
+
+function TiktokContent() {
+  return (
+    <div className="space-y-2">
+      {[["Best brunch in Battersea", "Local", true], ["How our bakery starts at 4am", "Your story", true], ["5 things I wish I'd known", "Worth saving", true], ["Landscape YouTube upload", "Not native", false]].map(([title, tag, ok]) => (
+        <div key={String(title)} className={`rounded-[12px] px-4 py-3 flex justify-between gap-3 text-ink text-[12.5px] ${ok ? "bg-paper" : "bg-paper opacity-80"}`}>
+          <span className="font-medium">{title}</span><span className={`text-[11px] font-semibold whitespace-nowrap ${ok ? "text-accent" : "text-warn"}`}>{tag}</span>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function TiktokHook() {
+  return (
+    <div className="flex gap-3 items-start">
+      <div className="w-[120px] flex-shrink-0 aspect-[9/16] rounded-[14px] bg-accent p-2 flex flex-col justify-between">
+        <span className="bg-lime text-ink rounded-[6px] px-1.5 py-1 text-[10.5px] font-bold leading-tight">Can you air fry an egg?</span>
+        <span className="text-white text-[10px]">0:03</span>
+      </div>
+      <div className="flex-1 bg-paper rounded-[14px] p-3 text-ink">
+        <StatusRows rows={[["Hook delivers", "Yes", true], ["Cover caption", "Yes", true], ["Dead air", "2 pauses", false], ["Watermark", "None", true]]} />
+      </div>
+    </div>
+  );
+}
+
+function TiktokAnalytics() {
+  const weeks = [20, 26, 31, 38, 47, 55];
+  return (
+    <Card>
+      <Label>Brand searches on Google</Label>
+      <div className="flex items-end gap-2 h-[64px] mb-3">
+        {weeks.map((w, i) => <div key={i} className="flex-1 rounded-t-[3px] bg-accent" style={{ height: `${w + 40}%` }} />)}
+      </div>
+      <StatusRows rows={[["Top video saves", "1,240", true], ["Shares to WhatsApp", "318", true]]} />
+    </Card>
+  );
+}
+
+function SparkAds() {
+  return (
+    <Card>
+      <Label>Spark Ads test</Label>
+      <StatusRows rows={[["Video A, organic hit", "Best cost per sale", true], ["Video B", "Wearing out", false], ["Video C, TV style", "Pause", false]]} />
+      <div className="mt-2 text-[11px] text-muted">Targeting: Leeds, 25 to 44, home & garden</div>
+    </Card>
+  );
+}
+
 const GRAPHICS: Record<string, () => ReactNode> = {
   "performance-report": PerformanceReport,
   "profile-checklist": ProfileChecklist,
@@ -1187,6 +1609,39 @@ const GRAPHICS: Record<string, () => ReactNode> = {
   "guest-welcome": GuestWelcome,
   "host-profile": HostProfile,
   "direct-booking": DirectBooking,
+  "ai-fact-check": AiFactCheck,
+  "ai-follow-ups": AiFollowUps,
+  "citation-sources": CitationSources,
+  "reddit-threads": RedditThreads,
+  "ai-indexing": AiIndexing,
+  "chatgpt-business": ChatgptBusiness,
+  "video-transcript": VideoTranscript,
+  "ai-attribution": AiAttribution,
+  "local-basics": LocalBasics,
+  "map-listings": MapListings,
+  "review-sites": ReviewSites,
+  "job-writeup": JobWriteup,
+  "best-of-lists": BestOfLists,
+  "community-forums": CommunityForums,
+  "photo-rename": PhotoRename,
+  "social-profiles": SocialProfiles,
+  "call-capture": CallCapture,
+  "classified-ads": ClassifiedAds,
+  "brand-ads": BrandAds,
+  "brand-monitor": BrandMonitor,
+  "subreddit-list": SubredditList,
+  "remove-link-test": RemoveLinkTest,
+  "subreddit-setup": SubredditSetup,
+  "ad-targeting": AdTargeting,
+  "promoted-post": PromotedPost,
+  "tiktok-insights": TiktokInsights,
+  "search-demographics": SearchDemographics,
+  "tiktok-video-seo": TiktokVideoSeo,
+  "tiktok-bio": TiktokBio,
+  "tiktok-content": TiktokContent,
+  "tiktok-hook": TiktokHook,
+  "tiktok-analytics": TiktokAnalytics,
+  "spark-ads": SparkAds,
 };
 
 export function hasServiceGraphic(name: string | null | undefined): boolean {
