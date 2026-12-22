@@ -4,6 +4,8 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
 import CtaBand from "@/components/CtaBand";
+import CaseStudyCards from "@/components/CaseStudyCards";
+import { CASE_STUDIES } from "@/lib/case-studies";
 
 export const metadata = {
   title: "Digital marketing expert, agency & consultant services | Compounding Wins",
@@ -88,6 +90,8 @@ export default async function ServicesPage() {
             })}
           </div>
         )}
+
+        <CaseStudyCards studies={CASE_STUDIES} className="" />
       </main>
       <CtaBand
         title={<>Not sure which service you need?</>}

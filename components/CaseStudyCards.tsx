@@ -3,13 +3,20 @@ import Link from "next/link";
 import { caseStudyHref, type CaseStudy } from "@/lib/case-studies";
 import CaseStudyHashOpener from "@/components/CaseStudyHashOpener";
 
-// Short case study cards on the services pages, each linking to the full write-up at
-// /case-studies/[id]. Which cards show is set by each case study's `services` in lib/case-studies.ts.
-export default function CaseStudyCards({ studies }: { studies: CaseStudy[] }) {
+// Short case study cards, each linking to the full write-up at /case-studies/[id]. Service pages
+// show the cards listed in each case study's `services` (lib/case-studies.ts); the homepage &
+// /services list show every case study. `className` sets the spacing around the cards.
+export default function CaseStudyCards({
+  studies,
+  className = "mt-14",
+}: {
+  studies: CaseStudy[];
+  className?: string;
+}) {
   if (studies.length === 0) return null;
 
   return (
-    <section className="mt-14 space-y-4" aria-label={studies.length === 1 ? "Case study" : "Case studies"}>
+    <section className={`${className} space-y-4`} aria-label={studies.length === 1 ? "Case study" : "Case studies"}>
       {/* Old links to /services/...#case-study-x now go to the case study's own page. */}
       <CaseStudyHashOpener />
       {studies.map((study) => (

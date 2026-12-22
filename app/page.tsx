@@ -7,6 +7,8 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import CtaBand from "@/components/CtaBand";
 import GoogleReviews from "@/components/GoogleReviews";
+import CaseStudyCards from "@/components/CaseStudyCards";
+import { CASE_STUDIES } from "@/lib/case-studies";
 import { guidePath } from "@/lib/blog-guides";
 import { jsonLd, professionalServiceSchema } from "@/lib/business-schema";
 
@@ -190,6 +192,11 @@ export default async function Home() {
         </div>
       </div>
       </section>
+
+      {/* ── CASE STUDIES: proof straight after the services ───────────── */}
+      <div className="max-w-[1120px] mx-auto px-7 md:px-12 pt-16 md:pt-24">
+        <CaseStudyCards studies={CASE_STUDIES} className="" />
+      </div>
 
       {/* ── GOOGLE REVIEWS (hidden until set up, see lib/google-reviews.ts) ── */}
       <GoogleReviews />
