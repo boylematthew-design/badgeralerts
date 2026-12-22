@@ -80,8 +80,8 @@ export default async function GuidePage({ slug, requestedPath }: { slug: string;
     fetchServicePageForGuide(supabase, guide.id),
   ]);
   const topicName = guide.topic_name || guide.title;
-  const video = getGuideVideo(guide.slug);
-  const headings = getGuideHeadings(guide.slug, topicName);
+  const video = getGuideVideo(guide.id);
+  const headings = getGuideHeadings(guide.id, topicName);
 
   // Article + breadcrumb structured data. The breadcrumb lets Google show
   // "Guides › Local SEO › Google Maps marketing".

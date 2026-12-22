@@ -49,7 +49,7 @@ export default async function AuthorPage({ params }: { params: Promise<{ slug: s
     .select("id, slug, parent_id")
     .eq("site", "badgeralerts")
     .eq("published", true);
-  const guidePaths = new Map((published ?? []).map((g) => [g.slug, guidePath(g, published ?? [])]));
+  const guidePaths = new Map((published ?? []).map((g) => [g.id, guidePath(g, published ?? [])]));
 
   return (
     <div className="bg-paper text-ink">
@@ -99,9 +99,9 @@ export default async function AuthorPage({ params }: { params: Promise<{ slug: s
           </h2>
           <div className="divide-y divide-border border-y border-border">
             {person.experience.map((item) => {
-              const href = item.externalUrl ?? (guidePaths.get(item.guide) ?? null);
+              const href = item.externalUrl ?? (guidePaths.get(item.guideId) ?? null);
               return (
-                <div key={item.guide} className="py-6">
+                <div key={item.guideId} className="py-6">
                   <h3 className="font-heading font-bold tracking-[-0.03em] text-[20px] md:text-[22px] text-ink mb-2">{item.topic}</h3>
                   <p className="text-[15px] text-mid leading-[1.7]">{item.text}</p>
                   {href && (

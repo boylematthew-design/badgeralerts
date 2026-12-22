@@ -1,5 +1,6 @@
 // YouTube videos shown on a guide page, between the table of contents and the tips. Keyed by the
-// guide's slug like lib/guide-faqs.ts. Each also feeds Google's VideoObject structured data, which
+// guide's ID (guides.id, the <id> in /admin/blog/<id>/edit) with its slug as a comment: the ID never changes, so
+// renaming a guide's slug in the admin can't disconnect its video. Each also feeds Google's VideoObject structured data, which
 // can show the video (with its thumbnail and length) in Google Search and Video results. Chapters
 // become Clip markup, which Google can use to show "key moments" for the guide page.
 //
@@ -23,7 +24,7 @@ export interface GuideVideo {
 }
 
 const GUIDE_VIDEOS: Record<string, GuideVideo> = {
-  "google-business-profile-maps-marketing": {
+  "3a088945-3c0d-4765-946e-12528d628d33": { // google-business-profile-maps-marketing
     youtubeId: "pbK4I2hIDwU",
     title: "Google Maps marketing strategy review 2026: expert tips, advice and more from a consultant",
     description:
@@ -44,8 +45,8 @@ const GUIDE_VIDEOS: Record<string, GuideVideo> = {
   },
 };
 
-export function getGuideVideo(guideSlug: string): GuideVideo | null {
-  return GUIDE_VIDEOS[guideSlug] ?? null;
+export function getGuideVideo(guideId: string): GuideVideo | null {
+  return GUIDE_VIDEOS[guideId] ?? null;
 }
 
 export function videoThumbnail(video: GuideVideo): string {
