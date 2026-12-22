@@ -7,7 +7,7 @@ export interface GuideHeadings {
 }
 
 const GUIDE_HEADINGS: Record<string, GuideHeadings> = {
-  "google-maps-marketing": {
+  "google-business-profile-maps-marketing": {
     guide: "The complete guide to Google Maps marketing",
   },
   "reddit-marketing": {

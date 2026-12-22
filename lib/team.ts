@@ -26,7 +26,7 @@ export interface TeamProfile {
 export const TEAM: TeamProfile[] = [
   {
     slug: "matthew-boyle",
-    updated: "2026-11-25",
+    updated: "2026-12-22",
     name: "Matthew Boyle",
     role: "Digital marketing consultant",
     photo: "/matthew-boyle.png",
@@ -43,7 +43,7 @@ export const TEAM: TeamProfile[] = [
         text: "I've helped local businesses rank higher in their area by fixing their Google Business Profiles, cleaning up citations and building location pages that convert. Local SEO is where a small business can beat much bigger competitors, and it's often the quickest win I see.",
       },
       {
-        guide: "google-maps-marketing",
+        guide: "google-business-profile-maps-marketing",
         topic: "Google Maps marketing",
         text: "Maps marketing is a specialism of mine, covering Google Maps, Bing Maps and Apple Maps. I've helped businesses climb into the map pack with better profiles, regular posts and a steady flow of reviews.",
       },

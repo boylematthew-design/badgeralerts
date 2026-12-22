@@ -23,7 +23,7 @@ export interface GuideVideo {
 }
 
 const GUIDE_VIDEOS: Record<string, GuideVideo> = {
-  "google-maps-marketing": {
+  "google-business-profile-maps-marketing": {
     youtubeId: "pbK4I2hIDwU",
     title: "Google Maps marketing strategy review 2026: expert tips, advice and more from a consultant",
     description:
