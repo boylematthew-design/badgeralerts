@@ -21,7 +21,7 @@ export const revalidate = 3600;
 // when a newer guide or tool is published.
 const PAGE_UPDATED = {
   home: "2026-12-22",
-  about: "2026-11-28",
+  about: "2026-12-25",
   contact: "2026-11-28",
   services: "2026-12-25",
   tools: "2026-10-30",

@@ -5,6 +5,8 @@ import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
 import CtaBand from "@/components/CtaBand";
 import { GUIDE_PRICES } from "@/lib/guide-pricing";
+import CaseStudyCards from "@/components/CaseStudyCards";
+import { CASE_STUDIES } from "@/lib/case-studies";
 
 export const metadata = {
   title: "About Matthew Boyle and Compounding Wins",
@@ -83,6 +85,9 @@ export default function AboutPage() {
             </p>
           </div>
         </div>
+
+        {/* Case studies: proof right after what I offer */}
+        <CaseStudyCards studies={CASE_STUDIES} className="mb-4" />
 
         {/* Free resources */}
         <div className={`${cardClass} mb-10`}>
