@@ -23,7 +23,7 @@ const PAGE_UPDATED = {
   home: "2026-12-22",
   about: "2026-11-28",
   contact: "2026-11-28",
-  services: "2026-12-22",
+  services: "2026-12-25",
   tools: "2026-10-30",
   consulting: "2026-11-25",
   faq: "2026-11-28",

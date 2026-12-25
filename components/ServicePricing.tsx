@@ -2,8 +2,8 @@ import Link from "next/link";
 import RichText from "@/components/RichText";
 import type { PricingFeature } from "@/lib/service-pages";
 
-// Pricing table on a service page. Everything here (heading, intro, prices, rows) is edited per
-// page in /admin/services.
+// Pricing table on a service page, where everything (heading, intro, prices, rows) is edited per
+// page in /admin/services. The /services list page shows a generic version with no topicName.
 
 // Ticks and dashes are real text characters (not SVG icons), each paired with a hidden
 // "Included" / "Not included" word, so search engines, AI tools, screen readers and
@@ -32,7 +32,7 @@ export default function ServicePricing({
   monthlyPrice,
   features,
 }: {
-  topicName: string;
+  topicName?: string;
   heading: string;
   intro: string | null;
   auditPrice: string;
@@ -86,7 +86,7 @@ export default function ServicePricing({
           className="btn-light inline-flex items-center justify-center gap-2 px-6 py-3 text-[14px] md:text-[15px]"
         >
           {/* one span so flex doesn't collapse the spaces around {topicName} */}
-          <span>Get your {topicName} quote &rarr;</span>
+          <span>{topicName ? `Get your ${topicName} quote` : "Get a quote"} &rarr;</span>
         </Link>
         <span className="text-[13px] text-muted text-center sm:text-left">
           No obligation &middot; just tell me what you need

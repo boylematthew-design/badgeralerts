@@ -5,6 +5,8 @@ import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
 import CtaBand from "@/components/CtaBand";
 import CaseStudyCards from "@/components/CaseStudyCards";
+import ServicePricing from "@/components/ServicePricing";
+import { GUIDE_PRICES } from "@/lib/guide-pricing";
 import { CASE_STUDIES } from "@/lib/case-studies";
 
 export const metadata = {
@@ -13,6 +15,16 @@ export const metadata = {
     "Hire a digital marketing expert & consultant. Strategy, advice & reporting from Matthew Boyle, from Google Maps marketing to a free 30-minute consultation.",
   alternates: { canonical: "/services" },
 };
+
+// Generic pricing rows that hold for every service. Each service page has its own detailed table.
+const PRICING_FEATURES = [
+  { label: "An in-depth audit of where you are now", audit: true, monthly: true },
+  { label: "Clear recommendations on what to change & why", audit: true, monthly: true },
+  { label: "A prioritised action plan", audit: true, monthly: true },
+  { label: "A monthly report on what's working & what isn't", audit: false, monthly: true },
+  { label: "Ongoing advice & new opportunities as they come up", audit: false, monthly: true },
+  { label: "A monthly strategy call", audit: false, monthly: true },
+];
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -90,6 +102,14 @@ export default async function ServicesPage() {
             })}
           </div>
         )}
+
+        <ServicePricing
+          heading="What my services cost"
+          intro="Every service comes in two fixed-price options, so you know the cost up front: a one-off audit, or ongoing monthly support. Each service page lists exactly what's included for that service."
+          auditPrice={GUIDE_PRICES.audit}
+          monthlyPrice={GUIDE_PRICES.monthly}
+          features={PRICING_FEATURES}
+        />
 
         <CaseStudyCards studies={CASE_STUDIES} className="" />
       </main>
