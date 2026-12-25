@@ -20,7 +20,7 @@ export const revalidate = 3600;
 // behind-the-scenes code tweaks). Pages that list guides or tools also move forward automatically
 // when a newer guide or tool is published.
 const PAGE_UPDATED = {
-  home: "2026-12-22",
+  home: "2026-12-25",
   about: "2026-12-25",
   contact: "2026-11-28",
   services: "2026-12-25",

@@ -122,6 +122,62 @@ export const CASE_STUDIES: CaseStudy[] = [
       },
     ],
   },
+  {
+    id: "museum-standard",
+    client: "Museum Standard",
+    shortName: "Museum Standard",
+    summary: "SEO advice, keyword targeting & a review strategy for a London museum art handling specialist.",
+    metaTitle: "Museum Standard case study: SEO for a museum art handling specialist",
+    metaDescription: "How I advised Museum Standard, a London art handling & museum installation company, on SEO, keywords, page layout & a review strategy.",
+    cardTitle: "How I helped a museum installation specialist build its search presence",
+    cardText: "Museum Standard handles, hangs & installs art for museums & galleries. Read how I advised its founder on SEO best practice, keyword targeting, page layout & building a strong review profile.",
+    updated: "2026-12-25",
+    logo: { src: "/case-studies/museum-standard/logo.webp", width: 400, height: 336 },
+    website: "https://www.museumstandard.co.uk",
+    services: ["google-business-profile-maps-marketing", "local-seo", "digital-marketing-services-seo-tradespeople"],
+    intro: [
+      "Museum Standard is a London-based art handling company offering art hanging, exhibition build & installation, art packing, museum operations support & couriering to museums & galleries. Its technicians have worked full time in museums & galleries, so they can talk the same language as curators, collection managers & conservators. It was founded by Cahlain Healy, who also founded Gallows Pole, & I consulted Cahlain on how to give the business a strong presence in search.",
+    ],
+    sections: [
+      {
+        heading: "Advice on SEO best practice",
+        paragraphs: [
+          "I started by walking Cahlain through SEO best practice: how Google & AI tools work out what a business does, who it’s for & where it works, & why a clear, well-structured website matters as much as the quality of the work itself. That gave him a simple set of principles to follow every time the site changed.",
+        ],
+      },
+      {
+        heading: "Targeting the searches museums & galleries make",
+        paragraphs: [
+          "Museums & galleries search very differently to homeowners, so we focused on the phrases they actually use, such as “museum installation services UK”, along with searches for art hanging, exhibition build & installation, & art packing. Each phrase was matched to the page best placed to answer it, so every service had a clear target rather than every page competing for the same searches.",
+        ],
+      },
+      {
+        heading: "Laying out & creating the pages",
+        paragraphs: [
+          "I advised on the layout of the website & the pages it needed: a page for each core service, such as art hanging & exhibition build & installation, & portfolio pages that group the work by type, from gallery hangs & exhibitions to art packing & technical museum operations. That structure makes it easy for visitors to find the service they need, & for search engines to understand everything the business offers.",
+        ],
+        image: {
+          src: "/case-studies/museum-standard/website.webp",
+          alt: "The Museum Standard website homepage, with the Museum Standard logo & navigation above a period room with green walls, large framed paintings & a bronze spider sculpture",
+          width: 1600,
+          height: 731,
+          caption: "The Museum Standard website at museumstandard.co.uk.",
+        },
+      },
+      {
+        heading: "Showing experience & past jobs",
+        paragraphs: [
+          "For a museum or gallery, trust comes from proof. We made sure the site sets out the team’s museum experience & the jobs behind it, such as packing the entire collection of the British Dental Museum, more than 30,000 objects, installing Thomas Gainsborough’s “The Painter’s Daughters Chasing a Butterfly” on loan from the National Gallery, & building the “Self Made” exhibition at the Foundling Museum. Real projects like these show visitors, search engines & AI tools exactly what Museum Standard can do.",
+        ],
+      },
+      {
+        heading: "Building a strong review profile",
+        paragraphs: [
+          "I explained why reviews matter so much, both for winning new work & for how Google ranks a business. The advice was simple: after a job well done, ask the client for a genuine, fair review. Over time, a steady stream of honest reviews from real museum & gallery clients builds the kind of trust that turns a search into an enquiry.",
+        ],
+      },
+    ],
+  },
 ];
 
 export function getCaseStudiesForService(serviceSlug: string): CaseStudy[] {
