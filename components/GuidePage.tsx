@@ -140,10 +140,11 @@ export default async function GuidePage({ slug, requestedPath }: { slug: string;
         }
       />
       <main className="max-w-[760px] mx-auto px-7 md:px-12 py-14 md:py-20">
-        {/* Only guides with a published service page (edited in /admin/services) link to one. */}
+        {/* Only guides with a published service page (edited in /admin/services) link to one. "an"
+            before a vowel, e.g. "an Airbnb listing optimisation expert". */}
         {service && (
           <p className="bg-accent-light rounded-[14px] px-5 md:px-6 py-4 text-[14px] md:text-[15px] text-mid leading-[1.6] mb-12">
-            If you are looking for a {service.service_name} expert & services, I have a separate page on
+            If you are looking for {/^[aeiou]/i.test(service.service_name) ? "an" : "a"} {service.service_name} expert & services, I have a separate page on
             that where you can learn more:{" "}
             <Link
               href={`/services/${service.slug}`}
