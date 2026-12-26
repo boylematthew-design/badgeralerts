@@ -42,6 +42,18 @@ const GUIDE_SHARE_IMAGES: Record<string, ShareImage> = {
     height: 1200,
     alt: "Matthew Boyle of Compounding Wins: grow your Google Business Profile.",
   },
+  "5244e96f-78a9-481d-bd7c-9f6f817cc365": { // reddit-marketing
+    url: "/guide-images/reddit-marketing.jpg",
+    width: 1200,
+    height: 1200,
+    alt: "Matthew Boyle of Compounding Wins: grow your Reddit marketing.",
+  },
+  "4eb92d33-1634-42f1-980a-70bded6bdb7d": { // ecommerce-seo
+    url: "/guide-images/ecommerce-seo.jpg",
+    width: 1200,
+    height: 1200,
+    alt: "Matthew Boyle of Compounding Wins: grow your ecommerce with SEO.",
+  },
 };
 
 export function getGuideShareImage(guideId: string): ShareImage | undefined {
