@@ -147,6 +147,7 @@ export function guideSchema(guide: {
   description?: string | null; // the meta description
   datePublished: string; // ISO 8601
   dateModified: string; // ISO 8601, the same value as "Last updated" on the page
+  image?: string; // site-relative path of the guide's own share image, if it has one
   crumbs: { name: string; url: string }[];
 }) {
   return {
@@ -157,7 +158,7 @@ export function guideSchema(guide: {
         "@id": `${guide.url}#article`,
         headline: guide.headline,
         ...(guide.description && { description: guide.description }),
-        image: `${BASE_URL}/opengraph-image.png`,
+        image: `${BASE_URL}${guide.image ?? "/opengraph-image.png"}`,
         author: { "@id": FOUNDER_ID },
         publisher: { "@id": ORGANIZATION_ID },
         mainEntityOfPage: guide.url,

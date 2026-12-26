@@ -16,6 +16,7 @@ import { getGuideHeadings } from "@/lib/guide-headings";
 import { fetchServicePageForGuide } from "@/lib/service-pages";
 import { fetchPublishedGuides, findGuideBySlug, guidePath, tipCount } from "@/lib/blog-guides";
 import { BASE_URL, guideSchema, jsonLd } from "@/lib/business-schema";
+import { getGuideShareImage, shareMeta } from "@/lib/share-images";
 
 // Shared by /blog/[slug] (top-level guides) and /blog/[slug]/[child] (guides under a parent).
 // Both routes look the guide up by the last part of the address, so if a guide has been moved
@@ -55,7 +56,12 @@ export async function guideMetadata(slug: string): Promise<Metadata> {
   if (!found) return { title: "Guide not found | Compounding Wins" };
 
   const { guide, path } = found;
-  return { ...guideMeta(guide), alternates: { canonical: `${BASE_URL}${path}` } };
+  const shareImage = getGuideShareImage(guide.id);
+  return {
+    ...guideMeta(guide),
+    alternates: { canonical: `${BASE_URL}${path}` },
+    ...(shareImage && shareMeta(shareImage)),
+  };
 }
 
 export default async function GuidePage({ slug, requestedPath }: { slug: string; requestedPath: string }) {
@@ -92,6 +98,7 @@ export default async function GuidePage({ slug, requestedPath }: { slug: string;
     description: guideMeta(guide).description,
     datePublished: publishedAt.toISOString(),
     dateModified: updatedAt.toISOString(),
+    image: getGuideShareImage(guide.id)?.url,
     crumbs: [
       { name: "Guides", url: `${BASE_URL}/blog` },
       ...(parent ? [{ name: parent.title, url: `${BASE_URL}${guidePath(parent, guides)}` }] : []),

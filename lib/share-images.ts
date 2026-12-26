@@ -31,3 +31,19 @@ export function shareMeta(image: ShareImage) {
     twitter: { card: "summary_large_image" as const, images: [image] },
   };
 }
+
+// A guide's own share image, replacing the logo card on that guide. Keyed by the guide's ID
+// (the <id> in /admin/blog/<id>/edit) with its slug as a comment, so renaming the slug can't
+// disconnect it. Save the image in /public/guide-images/ (1200x630 or 1200x1200).
+const GUIDE_SHARE_IMAGES: Record<string, ShareImage> = {
+  "3a088945-3c0d-4765-946e-12528d628d33": { // google-business-profile-maps-marketing
+    url: "/guide-images/google-business-profile-maps-marketing.jpg",
+    width: 1200,
+    height: 1200,
+    alt: "Matthew Boyle of Compounding Wins: grow your Google Business Profile.",
+  },
+};
+
+export function getGuideShareImage(guideId: string): ShareImage | undefined {
+  return GUIDE_SHARE_IMAGES[guideId];
+}
