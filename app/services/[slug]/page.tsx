@@ -1,4 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
+import { MATTHEW_SHARE_IMAGE, shareMeta } from "@/lib/share-images";
 import { notFound, permanentRedirect, redirect } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
@@ -67,6 +68,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
     title: page.meta_title || `${page.hero_title} | Compounding Wins`,
     description: page.meta_description || page.summary || undefined,
     alternates: { canonical: `/services/${page.slug}` },
+    ...shareMeta(MATTHEW_SHARE_IMAGE),
   };
 }
 

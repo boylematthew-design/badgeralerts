@@ -3,6 +3,7 @@ import { Sora } from "next/font/google";
 import Script from "next/script";
 import "./globals.css";
 import { jsonLd, siteSchema } from "@/lib/business-schema";
+import { DEFAULT_SHARE_IMAGE, shareMeta } from "@/lib/share-images";
 
 // Sora is a variable font, so one file covers every weight we use (400–800).
 const sora = Sora({
@@ -10,19 +11,16 @@ const sora = Sora({
   variable: "--font-sora",
 });
 
-// Icons (app/icon.svg, apple-icon.png, favicon.ico) and the social share image
-// (app/opengraph-image.png) are picked up automatically from the app folder.
+// Icons (app/icon.svg, apple-icon.png, favicon.ico) are picked up automatically
+// from the app folder. The default social share image is set here (see
+// lib/share-images.ts) rather than as app/opengraph-image.png, because that file
+// would override the homepage's own share image.
 export const metadata: Metadata = {
   metadataBase: new URL("https://www.compoundingwins.com"),
   title: "Compounding Wins | Digital marketing consultant",
   description:
     "Digital marketing consulting, guides, and tools from Compounding Wins — SEO, social, content, and paid media strategy.",
-  openGraph: {
-    siteName: "Compounding Wins",
-    type: "website",
-    locale: "en_GB",
-  },
-  twitter: { card: "summary_large_image" },
+  ...shareMeta(DEFAULT_SHARE_IMAGE),
 };
 
 export default function RootLayout({

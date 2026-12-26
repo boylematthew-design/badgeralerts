@@ -1,4 +1,5 @@
 import { createClient } from "@supabase/supabase-js";
+import { MATTHEW_SHARE_IMAGE, shareMeta } from "@/lib/share-images";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
@@ -14,6 +15,7 @@ export const metadata = {
   description:
     "Hire a digital marketing expert & consultant. Strategy, advice & reporting from Matthew Boyle, from Google Maps marketing to a free 30-minute consultation.",
   alternates: { canonical: "/services" },
+  ...shareMeta(MATTHEW_SHARE_IMAGE),
 };
 
 // Generic pricing rows that hold for every service. Each service page has its own detailed table.
