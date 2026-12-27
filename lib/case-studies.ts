@@ -178,6 +178,100 @@ export const CASE_STUDIES: CaseStudy[] = [
       },
     ],
   },
+  {
+    id: "goingon",
+    client: "GoingOn",
+    shortName: "GoingOn",
+    summary: "Technical & international SEO advice for a new AI-assisted events site, built to grow without filling up with AI slop.",
+    metaTitle: "GoingOn case study: Technical & international SEO for an events site",
+    metaDescription: "How I’m advising GoingOn, a new events site built with AI, on indexing, canonical tags, light HTML pages, event quality, link building & AI search.",
+    cardTitle: "How I’m helping a new events site use AI without turning into AI slop",
+    cardText: "GoingOn is a new site with a plan to list events across the world. Read how I’m advising on which pages Google should index, avoiding keyword cannibalisation, keeping pages light & helping events get into AI answers.",
+    updated: "2026-12-27",
+    logo: { src: "/case-studies/goingon/logo.webp", width: 400, height: 148 },
+    website: "https://goingon.events",
+    services: ["international-seo", "technical-seo"],
+    intro: [
+      "GoingOn is a new events site with a big goal: to list events across the world, from local running races to live online classes, & to let anyone create an event & get visitors to it. The client came to me wanting to use AI to build & populate the site, without letting it turn into another AI slop site full of thin, near-identical pages. It’s still early days: the site has only just launched, starting with London & online events in the UK. This case study covers the foundations I’ve advised on, rather than traffic results.",
+    ],
+    sections: [
+      {
+        heading: "Only letting pages into Google when they have something of value",
+        paragraphs: [
+          "An events site can create thousands of pages very quickly: one for every city, area, category & date. Most of them start out empty or close to it, & a large number of thin pages is exactly what makes a site look like AI slop. So I advised a simple rule: a page has to earn its place in Google.",
+          "Area & category pages with too little on them carry a noindex tag, which asks search engines to leave them out of results while visitors can still use them. The page for events in Bromley, for example, has one event on it so far, so it’s set to noindex. The sitemap follows the same rule & leaves those pages out, so search engines are pointed at the pages worth reading.",
+        ],
+        image: {
+          src: "/case-studies/goingon/area-page.webp",
+          alt: "The GoingOn page for events in Bromley, with a weekly calendar & filters for attendance, category & area, showing one running event in the category list",
+          width: 1600,
+          height: 1000,
+          caption: "The Bromley page works for visitors, but stays out of Google while it only has one event.",
+        },
+      },
+      {
+        heading: "Avoiding cannibalisation with canonical tags",
+        paragraphs: [
+          "Keyword cannibalisation is when several pages on the same site compete for the same search. It’s a real risk here, because one event can appear under its city, its area, its category & every calendar view. I advised giving each page one clear job, such as running clubs in London or events in Bromley, with its own address, title & heading.",
+          "Canonical tags then tell search engines which version of a page is the main one. The day, week & month views of the London calendar all show the same events, so they point back to the main calendar instead of competing with it.",
+        ],
+        image: {
+          src: "/case-studies/goingon/website.webp",
+          alt: "The GoingOn calendar for events in London in January 2027, with day, week & month buttons & a Crystal Palace running event on Sunday 31 January",
+          width: 1600,
+          height: 956,
+          caption: "The month view of the London calendar, which points search engines back to the main calendar page.",
+        },
+      },
+      {
+        heading: "Getting strong events on the site",
+        paragraphs: [
+          "AI can help write & organise a listing, but it can’t make a weak event worth visiting. I advised on the process for finding & curating strong events, so each listing covers what someone needs to decide: what happens on the day, start times, the venue, prices, who’s hosting & anything to know before booking.",
+          "The Crystal Palace running event is a good example. It gives the start time for each race, the entry fee for each distance, when the event village opens & whether dogs can run. That’s useful to a visitor, & it’s the kind of specific detail search engines & AI tools can quote.",
+        ],
+        image: {
+          src: "/case-studies/goingon/event-page.webp",
+          alt: "The GoingOn page for the Crystal Palace 5k, 10k, Half Marathon & Juniors event, with a full description, date, venue, host, price & a “Reserve your place” button",
+          width: 1600,
+          height: 1000,
+          caption: "An event page with the times, prices, venue & host all written out in full.",
+        },
+      },
+      {
+        heading: "Helping creators host events & make money",
+        paragraphs: [
+          "The plan is for GoingOn to be more than a list of other people’s events. I consulted on how creators can host their own & earn from them, such as a virtual Thai cooking class that anyone can join from their kitchen. Online events work with Google Meet, Zoom & similar platforms, so the event page shows people where it’s happening & how to join. I run my own beginners’ digital marketing course on there too.",
+          "I also advised on an affiliate programme, where people can promote events & get paid for it. That gives creators, bloggers & local pages a reason to share events, & helps new events find an audience beyond search.",
+        ],
+        image: {
+          src: "/case-studies/goingon/online-event.webp",
+          alt: "The GoingOn page for a live online digital marketing course hosted by Compounding Wins, with the next date, UK time & a “Join on Google Meet” button",
+          width: 1600,
+          height: 1000,
+          caption: "My own online course on GoingOn, with a button to join on Google Meet.",
+        },
+      },
+      {
+        heading: "Keeping pages light & easy to crawl",
+        paragraphs: [
+          "A site that wants to list events across the world has to work on older phones & slower connections, not just on fast broadband in London. I advised keeping the pages extremely light & driven by HTML, so the event name, date, venue & price are in the page itself, rather than loaded in afterwards with JavaScript. That makes the site quick for visitors & easy for search engines & AI crawlers to read.",
+          "Each event page also carries event structured data, a standard format that spells out the date, place & organiser for search engines.",
+        ],
+      },
+      {
+        heading: "Building links & getting events into AI answers",
+        paragraphs: [
+          "A new site needs other websites to vouch for it. I advised on external link building, & on helping events get seeded into AI answers, so that when someone asks a tool like ChatGPT what’s on near them, GoingOn’s events have a chance of being mentioned. Clear, factual event pages give AI tools something to quote, & mentions on other trusted websites give them a reason to trust it.",
+        ],
+      },
+      {
+        heading: "What happens next",
+        paragraphs: [
+          "GoingOn is at the very start, so it’s too soon to talk about results. The aim is steady growth: add strong events, open up each area & category page to Google once it’s useful, then repeat the same approach in new cities & countries. I’ll update this case study as the site grows.",
+        ],
+      },
+    ],
+  },
 ];
 
 export function getCaseStudiesForService(serviceSlug: string): CaseStudy[] {
