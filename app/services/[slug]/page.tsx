@@ -14,6 +14,7 @@ import ServiceGraphic, { hasServiceGraphic } from "@/components/ServiceGraphic";
 import { getCaseStudiesForService } from "@/lib/case-studies";
 import { fetchPublishedGuides, guidePath } from "@/lib/blog-guides";
 import { GUIDE_PRICES } from "@/lib/guide-pricing";
+import { BASE_URL, jsonLd, servicePageSchema } from "@/lib/business-schema";
 import type { ServicePage } from "@/lib/service-pages";
 
 // A service page, e.g. /services/google-business-profile-maps-marketing. Every word comes from the service_pages
@@ -78,9 +79,20 @@ export default async function ServicePageRoute({ params }: { params: Promise<{ s
   if (!found) notFound();
   const { page, guideHref } = found;
   const services = page.services ?? [];
+  const auditPrice = page.audit_price || GUIDE_PRICES.audit;
+  const monthlyPrice = page.monthly_price || GUIDE_PRICES.monthly;
+  const schema = servicePageSchema({
+    url: `${BASE_URL}/services/${page.slug}`,
+    name: page.hero_title,
+    serviceType: page.service_name.charAt(0).toUpperCase() + page.service_name.slice(1),
+    description: page.meta_description || page.summary,
+    auditPrice,
+    monthlyPrice,
+  });
 
   return (
     <div className="bg-paper text-ink">
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(schema)} />
       <Navbar />
       <PageHero
         eyebrow="Service"
@@ -202,8 +214,8 @@ export default async function ServicePageRoute({ params }: { params: Promise<{ s
             topicName={page.service_name}
             heading={page.pricing_heading || `What ${page.service_name} services cost`}
             intro={page.pricing_intro}
-            auditPrice={page.audit_price || GUIDE_PRICES.audit}
-            monthlyPrice={page.monthly_price || GUIDE_PRICES.monthly}
+            auditPrice={auditPrice}
+            monthlyPrice={monthlyPrice}
             features={page.pricing_features ?? []}
           />
 

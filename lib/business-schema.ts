@@ -6,8 +6,10 @@
 // Where each block is output:
 //   siteSchema()                -> every page (app/layout.tsx): Organization, WebSite, Person (short)
 //   professionalServiceSchema() -> homepage and contact page only
-//   personSchema()              -> author page (full Person)
 //   guideSchema()               -> every guide and sub-guide (components/GuidePage.tsx): Article + BreadcrumbList
+//   servicePageSchema()         -> every service page (app/services/[slug]): Service + Offers + BreadcrumbList
+//   caseStudySchema()           -> every case study (app/case-studies/[slug]): Article about the client
+//   profilePageSchema()         -> the author page: ProfilePage wrapping the full Person
 //
 // Only put facts here that match the Google Business Profile exactly. It is a service-area
 // business: never add the street address, postcode or map coordinates (geo).
@@ -123,11 +125,23 @@ export function professionalServiceSchema() {
 
 const authorUrl = (slug: string) => `${BASE_URL}/author/${slug}`;
 
-// The author page: the full Person. Only the current business as employer, nothing else.
-export function personSchema(person: TeamProfile) {
-  const isFounder = person.slug === FOUNDER_SLUG;
+// The author page: a ProfilePage whose main entity is the full Person.
+export function profilePageSchema(person: TeamProfile) {
   return {
     "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "@id": `${authorUrl(person.slug)}#profilepage`,
+    url: authorUrl(person.slug),
+    dateModified: person.updated,
+    isPartOf: { "@id": WEBSITE_ID },
+    mainEntity: personEntity(person),
+  };
+}
+
+// The full Person. Only the current business as employer, nothing else.
+function personEntity(person: TeamProfile) {
+  const isFounder = person.slug === FOUNDER_SLUG;
+  return {
     "@type": "Person",
     "@id": personSchemaId(person.slug),
     name: person.name,
@@ -177,5 +191,100 @@ export function guideSchema(guide: {
         })),
       },
     ],
+  };
+}
+
+// "£1,500" -> "1500". Returns null if the text holds no number, so a price written as words
+// ("Get in touch") is simply left out of the schema rather than marked up wrongly.
+function priceNumber(text: string | null | undefined): string | null {
+  const n = (text ?? "").replace(/[^0-9.]/g, "");
+  return n && !isNaN(Number(n)) ? n : null;
+}
+
+// Every service page. The audit is a one-off price and the monthly support a price per month, so
+// they are two separate Offers rather than one "£500–£1,500" range that would blur the two.
+// Both prices are shown on the page itself (ServicePricing), as Google requires.
+export function servicePageSchema(page: {
+  url: string; // canonical URL
+  name: string; // the page H1
+  serviceType: string;
+  description?: string | null;
+  auditPrice: string;
+  monthlyPrice: string;
+}) {
+  const audit = priceNumber(page.auditPrice);
+  const monthly = priceNumber(page.monthlyPrice);
+  const offers = [
+    ...(audit
+      ? [{ "@type": "Offer", name: "One-off audit", price: audit, priceCurrency: "GBP", url: `${page.url}#pricing` }]
+      : []),
+    ...(monthly
+      ? [
+          {
+            "@type": "Offer",
+            name: "Monthly support",
+            price: monthly,
+            priceCurrency: "GBP",
+            url: `${page.url}#pricing`,
+            priceSpecification: {
+              "@type": "UnitPriceSpecification",
+              price: monthly,
+              priceCurrency: "GBP",
+              unitCode: "MON",
+              referenceQuantity: { "@type": "QuantitativeValue", value: 1, unitCode: "MON" },
+            },
+          },
+        ]
+      : []),
+  ];
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "Service",
+        "@id": `${page.url}#service`,
+        name: page.name,
+        serviceType: page.serviceType,
+        ...(page.description && { description: page.description }),
+        url: page.url,
+        provider: { "@id": ORGANIZATION_ID },
+        areaServed: { "@type": "Country", name: "United Kingdom" },
+        ...(offers.length && { offers }),
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${page.url}#breadcrumb`,
+        itemListElement: [
+          { "@type": "ListItem", position: 1, name: "Services", item: `${BASE_URL}/services` },
+          { "@type": "ListItem", position: 2, name: page.name, item: page.url },
+        ],
+      },
+    ],
+  };
+}
+
+// Every case study: an Article written by Matthew, about the client business.
+export function caseStudySchema(study: {
+  url: string;
+  headline: string;
+  description: string;
+  dateModified: string; // YYYY-MM-DD, the case study's `updated`
+  images: string[]; // site-relative paths
+  client: string;
+  clientWebsite: string;
+}) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "Article",
+    "@id": `${study.url}#article`,
+    headline: study.headline,
+    description: study.description,
+    ...(study.images.length && { image: study.images.map((src) => `${BASE_URL}${src}`) }),
+    author: { "@id": FOUNDER_ID },
+    publisher: { "@id": ORGANIZATION_ID },
+    mainEntityOfPage: study.url,
+    inLanguage: "en-GB",
+    dateModified: study.dateModified,
+    about: { "@type": "Organization", name: study.client, url: study.clientWebsite },
   };
 }

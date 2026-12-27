@@ -8,7 +8,7 @@ import LinkedInIcon from "@/components/LinkedInIcon";
 import { heroLinkClass } from "@/components/PageHero";
 import { TEAM, getTeamMember } from "@/lib/team";
 import { guidePath } from "@/lib/blog-guides";
-import { jsonLd, personSchema } from "@/lib/business-schema";
+import { jsonLd, profilePageSchema } from "@/lib/business-schema";
 
 
 const supabase = createClient(
@@ -53,8 +53,8 @@ export default async function AuthorPage({ params }: { params: Promise<{ slug: s
 
   return (
     <div className="bg-paper text-ink">
-      {/* Full Person, same @id as the site-wide schema so Google merges them (see lib/business-schema.ts). */}
-      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(personSchema(person))} />
+      {/* ProfilePage around the full Person, same @id as the site-wide schema so Google merges them (see lib/business-schema.ts). */}
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(profilePageSchema(person))} />
       <Navbar />
       {/* ── Header (dark band) ──────────────────────────────────── */}
       <section className="bg-ink text-paper">

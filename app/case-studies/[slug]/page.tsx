@@ -7,6 +7,7 @@ import Footer from "@/components/Footer";
 import ConsultantCTA from "@/components/ConsultantCTA";
 import PageHero, { heroLinkClass } from "@/components/PageHero";
 import { CASE_STUDIES, getCaseStudy } from "@/lib/case-studies";
+import { BASE_URL, caseStudySchema, jsonLd } from "@/lib/business-schema";
 
 // One page per client case study in lib/case-studies.ts; any other /case-studies/... URL is a 404.
 export const dynamicParams = false;
@@ -31,8 +32,22 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
   const study = getCaseStudy(slug);
   if (!study) notFound();
 
+  const schema = caseStudySchema({
+    url: `${BASE_URL}/case-studies/${study.id}`,
+    headline: study.metaTitle,
+    description: study.metaDescription,
+    dateModified: study.updated,
+    images: [
+      ...(study.logo ? [study.logo.src] : []),
+      ...study.sections.flatMap((section) => (section.image ? [section.image.src] : [])),
+    ],
+    client: study.client,
+    clientWebsite: study.website,
+  });
+
   return (
     <div className="bg-paper text-ink">
+      <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(schema)} />
       <Navbar />
       <PageHero
         eyebrow="Case study"
