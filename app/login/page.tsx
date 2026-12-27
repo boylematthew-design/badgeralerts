@@ -3,6 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
+import { flagAdminBrowser } from "@/lib/analytics";
 import { createClient } from "@/lib/supabase";
 import Logo from "@/components/Logo";
 
@@ -33,7 +34,7 @@ export default function LoginPage() {
     setError("");
 
     const supabase = createClient();
-    const { error: authError } = await supabase.auth.signInWithPassword({
+    const { data, error: authError } = await supabase.auth.signInWithPassword({
       email: formData.email,
       password: formData.password,
     });
@@ -43,6 +44,11 @@ export default function LoginPage() {
       setLoading(false);
       return;
     }
+
+    // Keep Matthew's own visits out of the stats. The database confirms who is an admin; if the
+    // check fails, login carries on & the admin pages set the flag instead.
+    const { data: profile } = await supabase.from("users").select("is_admin").eq("id", data.user.id).single();
+    if (profile?.is_admin) flagAdminBrowser({ freshLogin: true });
 
     router.push("/dashboard");
   };

@@ -5,6 +5,7 @@ import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
+import { trackLead } from "@/lib/analytics";
 import { BUSINESS_PHONE } from "@/lib/footer-links";
 
 const inputClass =
@@ -56,6 +57,8 @@ export default function ContactPage() {
 
     if (res.ok) {
       setSent(true);
+      // The server also says "success" to bots that fill in the hidden field, so skip those.
+      if (!formData.website) trackLead("contact");
     } else {
       setError("Something went wrong. Please try again or email me directly.");
     }

@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Sora } from "next/font/google";
-import Script from "next/script";
 import "./globals.css";
+import Analytics from "@/components/Analytics";
 import { jsonLd, siteSchema } from "@/lib/business-schema";
 import { DEFAULT_SHARE_IMAGE, shareMeta } from "@/lib/share-images";
 
@@ -33,25 +33,7 @@ export default function RootLayout({
       <body className="min-h-full flex flex-col font-sans antialiased">
         <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(siteSchema())} />
         {children}
-        {process.env.NEXT_PUBLIC_GA_ID && (
-          <>
-            <Script
-              src={`https://www.googletagmanager.com/gtag/js?id=${process.env.NEXT_PUBLIC_GA_ID}`}
-              strategy="afterInteractive"
-            />
-            <Script id="ga4" strategy="afterInteractive">{`
-              window.dataLayer = window.dataLayer || [];
-              function gtag(){dataLayer.push(arguments);}
-              gtag('js', new Date());
-              gtag('config', '${process.env.NEXT_PUBLIC_GA_ID}');
-              // Google tag created by Google Ads, sharing the gtag.js loaded above.
-              gtag('config', 'G-TSQLNZGLTY');
-            `}</Script>
-          </>
-        )}
-        <Script id="reddit-pixel" strategy="afterInteractive">{`
-          !function(w,d){if(!w.rdt){var p=w.rdt=function(){p.sendEvent?p.sendEvent.apply(p,arguments):p.callQueue.push(arguments)};p.callQueue=[];var t=d.createElement("script");t.src="https://www.redditstatic.com/ads/pixel.js?pixel_id=a2_iy2syc81ienf",t.async=!0;var s=d.getElementsByTagName("script")[0];s.parentNode.insertBefore(t,s)}}(window,document);rdt('init','a2_iy2syc81ienf');rdt('track','PageVisit');
-        `}</Script>
+        <Analytics />
       </body>
     </html>
   );

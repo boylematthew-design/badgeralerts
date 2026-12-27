@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { trackLead } from "@/lib/analytics";
 
 const inputClass =
   "w-full px-4 py-3 text-[14px] bg-white border border-border rounded-[10px] text-ink placeholder:text-muted outline-none focus:border-accent focus:shadow-[0_0_0_4px_rgba(29,185,115,0.08)] transition-all";
@@ -40,6 +41,8 @@ export default function MapsLeadForm() {
 
     if (res.ok) {
       setSent(true);
+      // The server also says "success" to bots that fill in the hidden field, so skip those.
+      if (!formData.website) trackLead("maps_lead");
     } else {
       setError("Something went wrong. Please try again or email me directly.");
     }

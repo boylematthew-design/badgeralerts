@@ -2,6 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import Link from "next/link";
+import AdminNoTrack from "@/components/AdminNoTrack";
 
 export default async function AdminLayout({ children }: { children: React.ReactNode }) {
   const cookieStore = await cookies();
@@ -24,6 +25,7 @@ export default async function AdminLayout({ children }: { children: React.ReactN
 
   return (
     <div style={{ background: "#eff4fb", minHeight: "100vh" }}>
+      <AdminNoTrack />
       <header className="bg-slate-950 px-6 h-16 flex items-center justify-between">
         <div className="flex items-center gap-3">
           <Link href="/dashboard" className="text-[15px] font-extrabold tracking-tighter text-white uppercase">
