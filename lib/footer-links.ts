@@ -24,6 +24,7 @@ export const footerLinks: { heading: string; links: FooterLink[] }[] = [
     heading: "Work with me",
     links: [
       { label: "Services", href: "/services" },
+      { label: "Case studies", href: "/case-studies" },
       { label: "Tools", href: "/tools" },
       { label: "Consulting", href: "/consulting" },
       { label: "Blog", href: "/blog" },
