@@ -6,7 +6,7 @@ This site is Matthew Boyle's personal digital marketing agency, blog, and tools 
 
 It started life as **BadgerAlerts**, an AI-powered digital marketing monitoring SaaS (a tool that watches a user's website and fires alerts across SEO, social, competitors, content, and paid media). That product didn't take off as a standalone SaaS, so as of August 2026 it was pivoted into Matthew's agency site. The original monitoring tool still exists and works — it now lives under **`/tools`** as one offering of the agency ("Website Monitoring Tool"), rather than being the whole site. In October 2026 the site moved to **`compoundingwins.com`** (canonical: `https://www.compoundingwins.com`) and all BadgerAlerts branding became **Compounding Wins**. `badgeralerts.live` 308-redirects to the new domain via `next.config.ts`. The database `site` key for guides is still `"badgeralerts"` (see `lib/sites.ts`) — that's intentional, don't rename it.
 
-Header nav: **Blog / Services / Tools / Consulting**, plus a LinkedIn icon (links to `https://www.linkedin.com/in/mattboyle3/`) and a "Work with me" button (links to `/contact`) in the top right.
+Header nav: **Blog / Services / Case studies / Tools / Consulting**, plus a LinkedIn icon (links to `https://www.linkedin.com/in/mattboyle3/`) and a "Work with me" button (links to `/contact`) in the top right.
 
 The full original project plan is saved at `prototype/projectplan.pdf` (describes the pre-pivot SaaS build — still useful background on how `/tools`, `/admin`, and the alert-scheduling system work).
 
@@ -17,7 +17,7 @@ The full original project plan is saved at `prototype/projectplan.pdf` (describe
   - A tool (`app/tools/<slug>`, `components/tools/<slug>`) → that tool's `updated` in `lib/tools.ts`. A new tool gets today's date.
   - Matthew's profile (`lib/team.ts` intro, bios, experience) → `updated` on that person in `lib/team.ts`.
   - A case study (`lib/case-studies.ts`, page at `/case-studies/<id>`) → `updated` on that case study. A new one gets today's date.
-  - Homepage, about, contact, services, tools, consulting, FAQ or blog index → the matching key in `PAGE_UPDATED` in `app/sitemap.ts`.
+  - Homepage, about, contact, services, case studies list, tools, consulting, FAQ or blog index → the matching key in `PAGE_UPDATED` in `app/sitemap.ts`.
   - Copy that appears on many pages (e.g. a site-wide wording change) → bump every affected date.
   - **Don't bump** for invisible changes (code comments, refactors, styling-only tweaks, bug fixes with no visible change). Google only trusts lastmod when it's accurate, so a false date does more harm than none. Never use `new Date()` in the sitemap.
   - Service pages (`/services/[slug]`) need nothing: their content lives in the `service_pages` table (edited in `/admin/services`) and a database trigger (`supabase/migrations/021_service_pages.sql`) sets `updated_at` when visible content changes. Bump `PAGE_UPDATED.services` only when the `/services` list page's own copy changes.

@@ -53,7 +53,7 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         eyebrow="Case study"
         title={<>{study.client}</>}
         intro={<p>{study.summary}</p>}
-        before={<Link href="/services" className={heroLinkClass}>← All services</Link>}
+        before={<Link href="/case-studies" className={heroLinkClass}>← All case studies</Link>}
         after={
           study.logo && (
             <div className="mt-8 inline-block bg-white rounded-[16px] p-4 md:p-5">
