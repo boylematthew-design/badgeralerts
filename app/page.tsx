@@ -1,5 +1,5 @@
 import { createServerClient } from "@supabase/ssr";
-import { MATTHEW_SHARE_IMAGE, shareMeta } from "@/lib/share-images";
+import { HOMEPAGE_SHARE_IMAGE, shareMeta } from "@/lib/share-images";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
 import Image from "next/image";
@@ -18,7 +18,7 @@ export const metadata = {
   description:
     "Matthew Boyle is a London digital marketing consultant with over 20 years' experience in SEO, paid media and AI search, plus free guides and tools.",
   alternates: { canonical: "/" },
-  ...shareMeta(MATTHEW_SHARE_IMAGE),
+  ...shareMeta(HOMEPAGE_SHARE_IMAGE),
 };
 
 const LINKEDIN_URL = "https://www.linkedin.com/in/mattboyle3/";

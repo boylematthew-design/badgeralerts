@@ -209,6 +209,7 @@ export function servicePageSchema(page: {
   name: string; // the page H1
   serviceType: string;
   description?: string | null;
+  image: string; // site-relative path of the page's share image
   auditPrice: string;
   monthlyPrice: string;
 }) {
@@ -247,6 +248,7 @@ export function servicePageSchema(page: {
         serviceType: page.serviceType,
         ...(page.description && { description: page.description }),
         url: page.url,
+        image: `${BASE_URL}${page.image}`,
         provider: { "@id": ORGANIZATION_ID },
         areaServed: { "@type": "Country", name: "United Kingdom" },
         ...(offers.length && { offers }),
