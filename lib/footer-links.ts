@@ -17,6 +17,7 @@ export const socialLinks = [
   { label: "X", href: "https://x.com/teamcompounding", icon: "x", business: true },
   { label: "Google Maps", href: GOOGLE_MAPS_URL, icon: "maps", business: true },
   { label: "Yell", href: "https://www.yell.com/biz/compounding-wins-london-11066334/", icon: "yell", business: true },
+  { label: "Trustpilot", href: "https://www.trustpilot.com/review/compoundingwins.com", icon: "trustpilot", business: true },
 ] as const;
 
 export const footerLinks: { heading: string; links: FooterLink[] }[] = [

@@ -2,6 +2,7 @@ import { socialLinks } from "@/lib/footer-links";
 import LinkedInIcon from "./LinkedInIcon";
 import YouTubeIcon from "./YouTubeIcon";
 import YellIcon from "./YellIcon";
+import TrustpilotIcon from "./TrustpilotIcon";
 import XIcon from "./XIcon";
 import MapPinIcon from "./MapPinIcon";
 
@@ -11,6 +12,7 @@ const ICONS = {
   x: XIcon,
   maps: MapPinIcon,
   yell: YellIcon,
+  trustpilot: TrustpilotIcon,
 } as const;
 
 // Social profile logos for the footers. Links live in lib/footer-links.ts.
