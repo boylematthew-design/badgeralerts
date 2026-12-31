@@ -1,13 +1,12 @@
 import { createClient } from "@supabase/supabase-js";
 import { notFound, permanentRedirect } from "next/navigation";
 import type { Metadata } from "next";
+import Image from "next/image";
 import Link from "next/link";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import ConsultantCTA from "@/components/ConsultantCTA";
+import AuthorBox from "@/components/site/AuthorBox";
+import Page from "@/components/site/Page";
+import PageHead from "@/components/site/PageHead";
 import TableOfContents from "@/components/TableOfContents";
-import AuthorByline from "@/components/AuthorByline";
-import PageHero, { heroLinkClass } from "@/components/PageHero";
 import { TipList } from "@/components/GuideTips";
 import GuideVideoSection from "@/components/GuideVideoSection";
 import { getGuideVideo } from "@/lib/guide-videos";
@@ -106,114 +105,81 @@ export default async function GuidePage({ slug, requestedPath }: { slug: string;
     ],
   });
 
+  // Where to go next: a parent guide lists the guides under it, & a guide under a parent lists its
+  // parent & the others beside it.
+  const siblings = parent ? guides.filter((g) => g.parent_id === parent.id && g.id !== guide.id) : [];
+  const related = parent ? [parent, ...siblings] : children;
+  const relatedTopic = parent ? parent.topic_name || parent.title : topicName;
+
   return (
-    <div className="bg-paper text-ink">
-      <Navbar />
+    <Page>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(schema)} />
-      <PageHero
-        eyebrow="Guide"
-        title={<>{guide.title}</>}
-        before={
-          <nav aria-label="Breadcrumb" className="flex flex-wrap items-center gap-x-1.5 gap-y-1 text-[13px] text-muted-dark">
-            <Link href="/blog" className={heroLinkClass}>
-              ← All guides
-            </Link>
-            {parent && (
-              <>
-                <span aria-hidden="true">/</span>
-                <Link href={guidePath(parent, guides)} className={heroLinkClass}>
-                  {parent.title}
-                </Link>
-              </>
-            )}
-          </nav>
-        }
-        intro={guide.description || undefined}
-        after={
-          <div className="flex flex-wrap items-center gap-x-3 gap-y-1.5 mt-6">
-            <AuthorByline variant="dark" />
-            <span className="text-[13px] text-muted-dark">
-              Published: <time dateTime={publishedAt.toISOString()}>{published}</time>
+      <article className="wrap band">
+        <PageHead
+          title={guide.title}
+          intro={guide.description || undefined}
+          crumbs={[
+            { href: "/blog", label: "Guides" },
+            ...(parent ? [{ href: guidePath(parent, guides), label: parent.title }] : []),
+          ]}
+        >
+          <p className="byline">
+            <Image src="/matthew-boyle.png" alt="" width={44} height={44} />
+            <span>
+              By <Link href="/author/matthew-boyle" rel="author">Matthew Boyle</Link>. Published{" "}
+              <time dateTime={publishedAt.toISOString()}>{published}</time>
               {/* Only worth saying when it's a different day from the published date. */}
               {lastUpdated !== published && (
-                <>
-                  {" "}
-                  <span aria-hidden="true">·</span> Last updated:{" "}
-                  <time dateTime={updatedAt.toISOString()}>{lastUpdated}</time>
-                </>
+                <>, updated <time dateTime={updatedAt.toISOString()}>{lastUpdated}</time></>
               )}
+              .
             </span>
-          </div>
-        }
-      />
-      <main className="max-w-[760px] mx-auto px-7 md:px-12 py-14 md:py-20">
-        {/* Only guides with a published service page (edited in /admin/services) link to one. "an"
-            before a vowel, e.g. "an Airbnb listing optimisation expert". */}
-        {service && (
-          <p className="bg-accent-light rounded-[14px] px-5 md:px-6 py-4 text-[14px] md:text-[15px] text-mid leading-[1.6] mb-12">
-            If you are looking for {/^[aeiou]/i.test(service.service_name) ? "an" : "a"} {service.service_name} expert & services, I have a separate page on
-            that where you can learn more:{" "}
-            <Link
-              href={`/services/${service.slug}`}
-              className="font-medium text-accent-dark underline underline-offset-2 hover:opacity-80"
-            >
-              {service.service_name} expert services
-            </Link>
-            .
           </p>
-        )}
+        </PageHead>
 
-        <h2 className="font-heading font-bold tracking-[-0.03em] text-[22px] md:text-[26px] text-ink mb-5">
-          {headings.guide}
-        </h2>
+        <div className={tips.length > 1 ? "with-toc" : undefined}>
+          {tips.length > 1 && <TableOfContents tips={tips} sections={sections} />}
 
-        {!tips || tips.length === 0 ? (
-          <div className="border border-border rounded-[20px] px-8 py-12 text-center mb-4">
-            <p className="text-[15px] text-mid">
-              Tips for this guide are coming soon — check back shortly.
-            </p>
-          </div>
-        ) : (
-          <>
-            {tips.length > 1 && (
-              <TableOfContents tips={tips} sections={sections} />
+          <div className="article">
+            {/* Only guides with a published service page (edited in /admin/services) link to one. "an"
+                before a vowel, e.g. "an Airbnb listing optimisation expert". */}
+            {service && (
+              <p className="note">
+                If you are looking for {/^[aeiou]/i.test(service.service_name) ? "an" : "a"} {service.service_name} expert &
+                services, I have a separate page on that where you can learn more:{" "}
+                <Link href={`/services/${service.slug}`}>{service.service_name} expert services</Link>.
+              </p>
             )}
+
+            <h2>{headings.guide}</h2>
             {video && <GuideVideoSection video={video} />}
-            <TipList tips={tips} sections={sections} />
-          </>
-        )}
+            {tips.length === 0 ? (
+              <p>Tips for this guide are coming soon. Check back shortly.</p>
+            ) : (
+              <TipList tips={tips} sections={sections} />
+            )}
 
-        {/* Sub-guides sit after the tips so readers go straight into the guide, then get somewhere to go next. */}
-        {children.length > 0 && (
-          <section className="mt-14">
-            <h2 className="text-[11px] font-medium tracking-[0.08em] text-muted uppercase mb-3">
-              More {topicName} guides
-            </h2>
-            <div className="space-y-3">
-              {children.map((child) => {
-                const count = tipCount(child);
-                return (
-                  <Link
-                    key={child.id}
-                    href={guidePath(child, guides)}
-                    className="group flex items-center justify-between gap-4 border border-border rounded-[14px] px-5 py-4 hover:border-accent-dark/40 transition-colors"
-                  >
-                    <span className="font-heading font-bold tracking-[-0.03em] text-[17px] md:text-[19px] text-ink group-hover:text-accent-dark transition-colors">
-                      {child.title}
-                    </span>
-                    <span className="text-[12px] text-muted flex-shrink-0">
-                      {count} tip{count !== 1 ? "s" : ""}
-                    </span>
-                  </Link>
-                );
-              })}
-            </div>
-          </section>
-        )}
+            <AuthorBox />
 
-        <ConsultantCTA />
-      </main>
-      <Footer />
-    </div>
+            {related.length > 0 && (
+              <section className="related" aria-labelledby="related-guides">
+                <h2 id="related-guides">More {relatedTopic} guides</h2>
+                <ul className="rows">
+                  {related.map((other) => {
+                    const count = tipCount(other);
+                    return (
+                      <li key={other.id}>
+                        <Link href={guidePath(other, guides)}>{other.title}</Link>
+                        <span>{count} tip{count !== 1 ? "s" : ""}</span>
+                      </li>
+                    );
+                  })}
+                </ul>
+              </section>
+            )}
+          </div>
+        </div>
+      </article>
+    </Page>
   );
 }

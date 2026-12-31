@@ -193,14 +193,14 @@ export default function ReviewRequestKit() {
             </p>
             {google.error && <p className={`${errorBox} mt-2`}>{google.error}</p>}
             {google.url && (
-              <div className="mt-3 rounded-[10px] bg-accent-light px-3 py-2.5 flex flex-wrap items-center gap-2 justify-between">
-                <a href={google.url} target="_blank" rel="noopener noreferrer" className="text-[13px] text-accent-dark underline break-all">{google.url}</a>
+              <div className="mt-3 bg-accent-light px-3 py-2.5 flex flex-wrap items-center gap-2 justify-between">
+                <a href={google.url} target="_blank" rel="noopener noreferrer" className="text-[16px] text-accent-dark underline break-all">{google.url}</a>
                 <CopyButton text={google.url} label="Copy link" />
               </div>
             )}
           </div>
           <details className="group">
-            <summary className="cursor-pointer text-[14px] font-semibold text-accent-dark">Add other review sites (Trustpilot, Checkatrade, Facebook, Yelp, Tripadvisor)</summary>
+            <summary className="cursor-pointer text-[17px] font-semibold text-accent-dark">Add other review sites (Trustpilot, Checkatrade, Facebook, Yelp, Tripadvisor)</summary>
             <p className={hint}>ChatGPT, Bing and Apple Maps draw on reviews beyond Google, and Apple Maps shows Yelp and Tripadvisor ratings. Paste each profile&apos;s review link.</p>
             <div className="grid sm:grid-cols-2 gap-3 mt-3">
               {PLATFORMS.filter((p) => p.id !== "google").map((p) => (
@@ -217,7 +217,7 @@ export default function ReviewRequestKit() {
       {/* 2. Messages */}
       <section className={card} aria-labelledby="rk-msg">
         <h2 id="rk-msg" className={h2}>2. Your request message</h2>
-        <p className="text-[14px] text-mid mt-2">Pick the site to send people to and a message. Asking what they had and what stood out gets you longer, more useful reviews.</p>
+        <p className="text-[17px] text-mid mt-2">Pick the site to send people to and a message. Asking what they had and what stood out gets you longer, more useful reviews.</p>
         <div className="flex flex-wrap gap-2 mt-4" role="group" aria-label="Review site">
           {PLATFORMS.map((p) => (
             <button key={p.id} type="button" className={tabBtn(platform === p.id)} onClick={() => setPlatform(p.id)} aria-pressed={platform === p.id}>
@@ -237,7 +237,7 @@ export default function ReviewRequestKit() {
             <input id="rk-name" className={input} value={previewName} onChange={(e) => setPreviewName(e.target.value)} />
           </div>
         </div>
-        <div className="mt-4 rounded-[12px] bg-surface p-4 text-[14.5px] text-ink whitespace-pre-wrap [overflow-wrap:anywhere] leading-[1.55]">{message}</div>
+        <div className="mt-4 bg-surface p-4 text-[17px] text-ink whitespace-pre-wrap [overflow-wrap:anywhere] leading-[1.55]">{message}</div>
         <div className="flex flex-wrap gap-2 mt-3">
           <CopyButton text={message} label="Copy message" />
           {activeLink && (
@@ -259,9 +259,9 @@ export default function ReviewRequestKit() {
         {qr ? (
           <div className="flex flex-col sm:flex-row gap-5 mt-4 items-start">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={qr} alt={`QR code linking to your ${PLATFORMS.find((p) => p.id === platform)!.name} review page`} className="w-40 h-40 rounded-[8px] border border-border" />
+            <img src={qr} alt={`QR code linking to your ${PLATFORMS.find((p) => p.id === platform)!.name} review page`} className="w-40 h-40 border border-border" />
             <div className="space-y-2">
-              <p className="text-[14px] text-mid">Links to your {PLATFORMS.find((p) => p.id === platform)!.name} review page. Print a sheet, cut along the dashed lines.</p>
+              <p className="text-[17px] text-mid">Links to your {PLATFORMS.find((p) => p.id === platform)!.name} review page. Print a sheet, cut along the dashed lines.</p>
               <div className="flex flex-wrap gap-2">
                 <button type="button" className={btnSmall} onClick={() => printCards("table")}>Print table cards</button>
                 <button type="button" className={btnSmall} onClick={() => printCards("sticker")}>Print menu stickers</button>
@@ -271,14 +271,14 @@ export default function ReviewRequestKit() {
             </div>
           </div>
         ) : (
-          <p className="text-[14px] text-muted mt-3">Add a review link in step 1 to make your QR code.</p>
+          <p className="text-[17px] text-muted mt-3">Add a review link in step 1 to make your QR code.</p>
         )}
       </section>
 
       {/* 4. Log */}
       <section className={card} aria-labelledby="rk-log">
         <h2 id="rk-log" className={h2}>4. Who you&apos;ve asked</h2>
-        <p className="text-[14px] text-mid mt-2">
+        <p className="text-[17px] text-mid mt-2">
           Add customers, send each one the message, and tick them off. Saved only in this browser. Export a backup if you clear your browser or switch computers.
         </p>
         <div className="mt-4">
@@ -292,9 +292,9 @@ export default function ReviewRequestKit() {
           <div className="flex items-end gap-2 h-28 mt-3" role="img" aria-label={months.map((m) => `${m.label}: ${m.count}`).join(", ")}>
             {months.map((m) => (
               <div key={m.key} className="flex-1 flex flex-col items-center justify-end h-full">
-                <span className="text-[12px] font-semibold text-ink">{m.count}</span>
+                <span className="text-[15px] font-semibold text-ink">{m.count}</span>
                 <div className="w-full rounded-t-[4px] bg-accent" style={{ height: `${(m.count / maxMonth) * 70}%`, minHeight: m.count ? 4 : 1 }} />
-                <span className="text-[11px] text-muted mt-1">{m.label}</span>
+                <span className="text-[15px] text-muted mt-1">{m.label}</span>
               </div>
             ))}
           </div>
@@ -311,10 +311,10 @@ export default function ReviewRequestKit() {
               return (
                 <li key={c.id} className="py-3 flex flex-col sm:flex-row sm:items-center gap-2 sm:gap-4">
                   <div className="sm:w-48 min-w-0">
-                    <p className="font-semibold text-ink text-[14px] truncate">{c.name}</p>
-                    <p className="text-muted text-[13px] truncate">{c.contact}</p>
+                    <p className="font-semibold text-ink text-[17px] truncate">{c.name}</p>
+                    <p className="text-muted text-[16px] truncate">{c.contact}</p>
                   </div>
-                  <p className="text-[13px] text-mid sm:w-36">{c.askedOn ? `Asked ${c.askedOn} (${PLATFORMS.find((p) => p.id === c.platform)?.name})` : "Not asked yet"}</p>
+                  <p className="text-[16px] text-mid sm:w-36">{c.askedOn ? `Asked ${c.askedOn} (${PLATFORMS.find((p) => p.id === c.platform)?.name})` : "Not asked yet"}</p>
                   <div className="flex flex-wrap gap-1.5 sm:ml-auto items-center">
                     {activeLink && <>
                       <a className={btnSmall} href={s.whatsapp} target="_blank" rel="noopener noreferrer" onClick={() => markAsked(c)}>WhatsApp</a>
@@ -322,7 +322,7 @@ export default function ReviewRequestKit() {
                       <a className={btnSmall} href={s.email} onClick={() => markAsked(c)}>Email</a>
                     </>}
                     <button type="button" className={btnSmall} onClick={() => markAsked(c)}>Mark asked</button>
-                    <button type="button" className="text-[13px] text-muted hover:text-danger px-1" onClick={() => update({ customers: data.customers.filter((x) => x.id !== c.id) })}>Remove</button>
+                    <button type="button" className="text-[16px] text-muted hover:text-danger px-1" onClick={() => update({ customers: data.customers.filter((x) => x.id !== c.id) })}>Remove</button>
                   </div>
                 </li>
               );

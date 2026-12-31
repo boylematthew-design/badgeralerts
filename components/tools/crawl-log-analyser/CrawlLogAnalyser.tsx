@@ -160,25 +160,25 @@ export default function CrawlLogAnalyser() {
           <button type="button" className={btnGhost} onClick={() => run([new File([EXAMPLE], "example.log")])}>Try it with an example log</button>
         </>
       )}
-      {progress !== null && <p className="text-[15px] text-ink" role="status">Reading… {progress}%</p>}
+      {progress !== null && <p className="text-[17px] text-ink" role="status">Reading… {progress}%</p>}
       {error && <p className={errorBox}>{error}</p>}
 
       {result && result.parsed > 0 && (
         <>
           <div className="flex flex-wrap items-center gap-3 justify-between">
-            <p className="text-[14px] text-mid">Read {result.lines.toLocaleString()} lines. {bots.reduce((n, [, b]) => n + b.hits, 0).toLocaleString()} were from known crawlers.</p>
+            <p className="text-[17px] text-mid">Read {result.lines.toLocaleString()} lines. {bots.reduce((n, [, b]) => n + b.hits, 0).toLocaleString()} were from known crawlers.</p>
             <button type="button" className={btnSmall} onClick={() => setResult(null)}>Analyse another log</button>
           </div>
 
           <section className={card} aria-labelledby="cla-bots">
             <h2 id="cla-bots" className={h2}>Crawlers that visited</h2>
             <div className="mt-4 overflow-x-auto">
-              <table className="w-full text-[14px] min-w-[480px]">
-                <thead><tr className="text-left text-[12px] text-muted uppercase tracking-[0.06em]"><th className="py-2">Crawler</th><th className="py-2 text-right">Visits</th><th className="py-2 text-right">OK</th><th className="py-2 text-right">Redirects</th><th className="py-2 text-right">Errors</th><th className="py-2 pl-3">Last seen</th></tr></thead>
+              <table className="w-full text-[17px] min-w-[480px]">
+                <thead><tr className="text-left text-[15px] text-muted"><th className="py-2">Crawler</th><th className="py-2 text-right">Visits</th><th className="py-2 text-right">OK</th><th className="py-2 text-right">Redirects</th><th className="py-2 text-right">Errors</th><th className="py-2 pl-3">Last seen</th></tr></thead>
                 <tbody className="divide-y divide-border">
                   {bots.map(([name, b]) => (
                     <tr key={name} className={selected === name ? "bg-accent-light" : ""}>
-                      <td className="py-2"><button type="button" className="font-semibold text-ink underline decoration-border-strong underline-offset-2 hover:text-accent-dark text-left" onClick={() => setSelected(name)}>{name}</button><span className="block text-[11px] text-muted">{BOTS.find((x) => x.name === name)?.group}</span></td>
+                      <td className="py-2"><button type="button" className="font-semibold text-ink underline decoration-border-strong underline-offset-2 hover:text-accent-dark text-left" onClick={() => setSelected(name)}>{name}</button><span className="block text-[15px] text-muted">{BOTS.find((x) => x.name === name)?.group}</span></td>
                       <td className="py-2 text-right tabular-nums">{b.hits.toLocaleString()}</td>
                       <td className="py-2 text-right tabular-nums">{(b.status["2xx"] ?? 0).toLocaleString()}</td>
                       <td className="py-2 text-right tabular-nums">{(b.status["3xx"] ?? 0).toLocaleString()}</td>
@@ -198,19 +198,19 @@ export default function CrawlLogAnalyser() {
               <h2 id="cla-detail" className={h2}>{selected}</h2>
               {days.length > 1 && (
                 <>
-                  <h3 className="text-[13px] font-semibold text-ink mt-4">Visits per day</h3>
+                  <h3 className="text-[16px] font-semibold text-ink mt-4">Visits per day</h3>
                   <div className="flex items-end gap-[2px] h-24 mt-2" role="img" aria-label={`Visits per day from ${days[0][0]} to ${days[days.length - 1][0]}`}>
                     {days.map(([d, n]) => <div key={d} title={`${d}: ${n}`} className="flex-1 bg-accent rounded-t-[2px] min-w-[2px]" style={{ height: `${(n / maxDay) * 100}%` }} />)}
                   </div>
-                  <div className="flex justify-between text-[11px] text-muted mt-1"><span>{days[0][0]}</span><span>{days[days.length - 1][0]}</span></div>
+                  <div className="flex justify-between text-[15px] text-muted mt-1"><span>{days[0][0]}</span><span>{days[days.length - 1][0]}</span></div>
                 </>
               )}
 
               {problems.length > 0 && (
                 <>
-                  <h3 className="text-[15px] font-semibold text-ink mt-6">Errors and redirects ({problems.length})</h3>
+                  <h3 className="text-[17px] font-semibold text-ink mt-6">Errors and redirects ({problems.length})</h3>
                   <p className={hint}>Fix 404s that should exist, point redirects straight at the final page, and look into any 5xx errors: crawlers slow down on sites that error.</p>
-                  <ul className="mt-2 max-h-[280px] overflow-y-auto border-y border-border divide-y divide-border text-[13px]">
+                  <ul className="mt-2 max-h-[280px] overflow-y-auto border-y border-border divide-y divide-border text-[16px]">
                     {problems.slice(0, 300).map(([k, p]) => (
                       <li key={k} className="py-1.5 flex gap-3"><span className={`font-semibold tabular-nums ${p.status[0] === "3" ? "text-warn" : "text-danger"}`}>{p.status}</span><span className="flex-1 break-all text-ink">{k.slice(4)}</span><span className="text-muted tabular-nums">{p.count}×</span></li>
                     ))}
@@ -218,12 +218,12 @@ export default function CrawlLogAnalyser() {
                 </>
               )}
 
-              <h3 className="text-[15px] font-semibold text-ink mt-6">Most visited pages</h3>
+              <h3 className="text-[17px] font-semibold text-ink mt-6">Most visited pages</h3>
               <div className="mt-2 max-w-[320px]">
                 <label className={label} htmlFor="cla-filter">Filter pages</label>
                 <input id="cla-filter" className={input} value={filter} onChange={(e) => setFilter(e.target.value)} placeholder="/blog/" />
               </div>
-              <ul className="mt-2 max-h-[320px] overflow-y-auto border-y border-border divide-y divide-border text-[13px]">
+              <ul className="mt-2 max-h-[320px] overflow-y-auto border-y border-border divide-y divide-border text-[16px]">
                 {pages.slice(0, 300).map(([p, n]) => <li key={p} className="py-1.5 flex gap-3"><span className="flex-1 break-all text-ink">{p}</span><span className="text-muted tabular-nums">{n}×</span></li>)}
               </ul>
               <div className="flex flex-wrap gap-2 mt-4">

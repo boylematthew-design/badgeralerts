@@ -12,8 +12,7 @@ export default function Page() {
   return (
     <ToolLayout
       slug="social-image-resizer"
-      wide
-      title={<>Social image resizer <em>with text overlay</em></>}
+      title={<>Social image resizer with text overlay</>}
       intro={<>One photo in, every platform&apos;s size out: link previews, Pinterest pins, Instagram, TikTok and Shorts covers, and YouTube thumbnails, with big readable text and your logo.</>}
       privacyNote="Your photos are processed in your browser and never leave your computer."
       steps={[

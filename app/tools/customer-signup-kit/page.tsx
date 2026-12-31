@@ -12,7 +12,7 @@ export default function Page() {
   return (
     <ToolLayout
       slug="customer-signup-kit"
-      title={<>Birthday club <em>sign-up kit</em></>}
+      title={<>Birthday club sign-up kit</>}
       intro={<>Collect customers&apos; birthdays, anniversaries and contact details with consent, using a free Google Form you own, then see who to contact each month.</>}
       privacyNote="Your customers' details stay in your own Google account. Files you drop in here are read in your browser and never uploaded."
       steps={[

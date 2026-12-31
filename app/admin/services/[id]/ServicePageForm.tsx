@@ -180,7 +180,7 @@ export default function ServicePageForm({
         <Field name="intro_text" label="Intro text" hint="above the services list" defaultValue={page.intro_text} max={LIMITS.longText} rows={5} />
       </Section>
 
-      <Section title="Services" hint="Each service shows with its own graphic, & gets a quick link at the top of the list.">
+      <Section title="Services" hint="Each service gets a quick link at the top of the list.">
         <Field name="services_heading" label="Heading" defaultValue={page.services_heading} max={LIMITS.heading} />
         <Field name="services_intro" label="Intro" defaultValue={page.services_intro} max={LIMITS.mediumText} rows={2} />
 
@@ -208,7 +208,7 @@ export default function ServicePageForm({
             </div>
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
               <div>
-                <label className="block text-xs font-bold text-slate-600 mb-1" htmlFor={`graphic-${i}`}>Graphic</label>
+                <label className="block text-xs font-bold text-slate-600 mb-1" htmlFor={`graphic-${i}`}>Graphic (not shown in the current design)</label>
                 <select id={`graphic-${i}`} value={s.graphic} onChange={(e) => setService(i, { graphic: e.target.value })} className={inputClass}>
                   <option value="">No graphic</option>
                   {SERVICE_GRAPHICS.map((g) => (

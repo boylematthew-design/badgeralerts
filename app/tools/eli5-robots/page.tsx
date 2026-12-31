@@ -1,7 +1,5 @@
-import Link from "next/link";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import PageHero, { heroLinkClass } from "@/components/PageHero";
+import Page from "@/components/site/Page";
+import PageHead from "@/components/site/PageHead";
 import Eli5Robots from "@/components/tools/eli5-robots/Eli5Robots";
 
 export const metadata = {
@@ -13,21 +11,15 @@ export const metadata = {
 
 export default function Eli5RobotsPage() {
   return (
-    <div className="bg-paper text-ink">
-      <Navbar />
-
-      <PageHero
-        eyebrow="Free tool"
-        title={<>ELI5 my <em>robots.txt</em></>}
-        intro={<>Upload or paste your robots.txt and get a plain-English explanation of what it&rsquo;s telling search engines and AI bots — line by line, no jargon. It all happens in your browser; nothing is uploaded anywhere.</>}
-        before={<Link href="/blog/technical-seo" className={heroLinkClass}>← Technical SEO guide</Link>}
-      />
-      <main className="max-w-[760px] mx-auto px-7 md:px-12 py-14 md:py-20">
-
+    <Page>
+      <div className="wrap band">
+        <PageHead
+          title="ELI5 my robots.txt"
+          intro="Upload or paste your robots.txt and get a plain-English explanation of what it’s telling search engines and AI bots, line by line, with no jargon. It all happens in your browser; nothing is uploaded anywhere."
+          crumbs={[{ href: "/tools", label: "Free tools" }, { href: "/blog/technical-seo", label: "Technical SEO guide" }]}
+        />
         <Eli5Robots />
-      </main>
-
-      <Footer />
-    </div>
+      </div>
+    </Page>
   );
 }

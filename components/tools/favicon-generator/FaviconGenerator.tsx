@@ -54,7 +54,7 @@ export default function FaviconGenerator() {
       c.style.width = `${s === 512 ? 96 : s === 180 ? 64 : Math.max(s, 16) * 2}px`;
       c.style.height = c.style.width;
       c.style.imageRendering = s <= 32 ? "pixelated" : "auto";
-      c.className = "rounded border border-border bg-surface";
+      c.className = " border border-border bg-surface";
       c.setAttribute("role", "img");
       c.setAttribute("aria-label", `${s} pixel preview`);
       return c;
@@ -126,7 +126,7 @@ export default function FaviconGenerator() {
           <div className="flex flex-wrap gap-2 items-center">
             <button type="button" className={tabBtn(o.transparent)} aria-pressed={o.transparent} onClick={() => set({ transparent: true })}>Transparent</button>
             <button type="button" className={tabBtn(!o.transparent)} aria-pressed={!o.transparent} onClick={() => set({ transparent: false })}>Colour</button>
-            <input aria-label="Background colour" type="color" value={o.bg} onChange={(e) => set({ bg: e.target.value })} className="h-9 w-14 rounded border border-border-strong" />
+            <input aria-label="Background colour" type="color" value={o.bg} onChange={(e) => set({ bg: e.target.value })} className="h-9 w-14 border border-border-strong" />
           </div>
           <p className={hint}>The Apple icon always gets the colour, as iPhones fill transparency with black.</p>
         </div>
@@ -134,7 +134,7 @@ export default function FaviconGenerator() {
           <label className={label} htmlFor="fg-pad">Padding: {o.padding}%</label>
           <input id="fg-pad" type="range" min={0} max={25} value={o.padding} onChange={(e) => set({ padding: Number(e.target.value) })} className="w-full accent-[var(--color-accent)]" />
           {!o.transparent && (
-            <label className="flex items-center gap-2 text-[13px] text-mid mt-2">
+            <label className="flex items-center gap-2 text-[16px] text-mid mt-2">
               <input type="checkbox" checked={o.rounded} onChange={(e) => set({ rounded: e.target.checked })} /> Rounded corners
             </label>
           )}
@@ -145,12 +145,12 @@ export default function FaviconGenerator() {
         </div>
         <div className="sm:col-span-2 flex flex-wrap gap-3 items-center">
           <button type="button" className={btn} onClick={download} disabled={busy}>{busy ? "Working…" : "Download favicon files (zip)"}</button>
-          <button type="button" className="text-[13px] text-muted hover:text-ink" onClick={() => setImg(null)}>Use a different logo</button>
+          <button type="button" className="text-[16px] text-muted hover:text-ink" onClick={() => setImg(null)}>Use a different logo</button>
         </div>
       </section>
       <section className={card}>
         <h2 className={h2}>Then add this to your site</h2>
-        <p className="text-[14px] text-mid mt-2">Upload the files to the top folder of your website, then paste these tags into the &lt;head&gt;. On WordPress, Wix, Squarespace or Shopify, upload the 512px file in the site settings instead.</p>
+        <p className="text-[17px] text-mid mt-2">Upload the files to the top folder of your website, then paste these tags into the &lt;head&gt;. On WordPress, Wix, Squarespace or Shopify, upload the 512px file in the site settings instead.</p>
         <CodeOutput title="HTML tags" code={tags} />
       </section>
     </div>

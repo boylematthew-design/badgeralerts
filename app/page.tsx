@@ -6,7 +6,6 @@ import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import GoogleReviews from "@/components/GoogleReviews";
 import ContactForm from "@/components/site/ContactForm";
 import SectionHead from "@/components/site/SectionHead";
 import { siteClass } from "@/components/site/fonts";
@@ -20,7 +19,7 @@ import { jsonLd, professionalServiceSchema } from "@/lib/business-schema";
 export const metadata = {
   title: "Digital marketing consultant in London | Compounding Wins",
   description:
-    "Matthew Boyle is a London digital marketing consultant with over 20 years' experience in SEO, paid media and AI search, plus free guides and tools.",
+    "Matthew Boyle is a London digital marketing consultant with 20 years' experience in SEO, paid media and AI search, plus free guides and tools.",
   alternates: { canonical: "/" },
   ...shareMeta(HOMEPAGE_SHARE_IMAGE),
 };
@@ -140,9 +139,6 @@ export default async function Home() {
           </div>
         </section>
 
-        {/* Hidden until set up, see lib/google-reviews.ts */}
-        <GoogleReviews />
-
         <section className="band band-line" aria-labelledby="services">
           <div className="wrap">
             <SectionHead title="Services" id="services" link={{ href: "/services", label: "Services in detail" }} />
@@ -198,7 +194,7 @@ export default async function Home() {
             <section aria-labelledby="about">
               <SectionHead title="About me" id="about" />
               <p>
-                I run Compounding Wins from London. I work on SEO, paid media & AI search for small businesses, shops &
+                I run Compounding Wins from London & have 20 years’ experience. I work on SEO, paid media & AI search for small businesses, shops &
                 trades, & I mentor through Digital Boost.
               </p>
               <p>

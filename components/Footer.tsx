@@ -13,9 +13,13 @@ export default function Footer() {
             <ul>
               {section.links.map((link) => (
                 <li key={link.label}>
-                  <Link href={link.href} {...(link.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>
-                    {link.label}
-                  </Link>
+                  {/* Plain links for other sites: <Link> would fetch them (& /book, which redirects
+                      to Google) in the background as soon as the footer came into view. */}
+                  {link.external ? (
+                    <a href={link.href} target="_blank" rel="noopener noreferrer">{link.label}</a>
+                  ) : (
+                    <Link href={link.href}>{link.label}</Link>
+                  )}
                 </li>
               ))}
             </ul>

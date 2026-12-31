@@ -96,7 +96,7 @@ export default function SocialImageResizer() {
     let live = true;
     draw(preset, img, logo, o).then((canvas) => {
       if (!live || !previewRef.current) return;
-      canvas.className = "w-full h-auto rounded-[10px] border border-border";
+      canvas.className = "w-full h-auto border border-border";
       canvas.setAttribute("role", "img");
       canvas.setAttribute("aria-label", `Preview of the ${preset.name} image`);
       previewRef.current.replaceChildren(canvas);
@@ -147,7 +147,7 @@ export default function SocialImageResizer() {
             </button>
           ))}
         </div>
-        <p className="text-[13px] text-muted">{preset.w} × {preset.h}px</p>
+        <p className="text-[16px] text-muted">{preset.w} × {preset.h}px</p>
         <div ref={previewRef} className="max-w-full" style={{ maxWidth: preset.h > preset.w ? 380 : undefined }} />
       </div>
 
@@ -163,7 +163,7 @@ export default function SocialImageResizer() {
         </div>
         <div>
           <label className={label} htmlFor="sir-bg">Background colour</label>
-          <input id="sir-bg" type="color" value={o.bg} onChange={(e) => set({ bg: e.target.value })} className="h-10 w-20 rounded border border-border-strong" />
+          <input id="sir-bg" type="color" value={o.bg} onChange={(e) => set({ bg: e.target.value })} className="h-10 w-20 border border-border-strong" />
         </div>
         <div>
           <label className={label} htmlFor="sir-text">Text overlay</label>
@@ -205,7 +205,7 @@ export default function SocialImageResizer() {
         <div className="flex flex-col gap-2 pt-2">
           <button type="button" className={btn} onClick={async () => downloadBlob(`${name}-${preset.id}-${preset.w}x${preset.h}.${ext(preset)}`, await one(preset))}>Download this size</button>
           <button type="button" className={btnGhost} onClick={downloadAll} disabled={busy}>{busy ? "Working…" : "Download every size (zip)"}</button>
-          <button type="button" className="text-[13px] text-muted hover:text-ink mt-1" onClick={() => { setImg(null); setLogo(null); }}>Use a different photo</button>
+          <button type="button" className="text-[16px] text-muted hover:text-ink mt-1" onClick={() => { setImg(null); setLogo(null); }}>Use a different photo</button>
         </div>
       </section>
     </div>

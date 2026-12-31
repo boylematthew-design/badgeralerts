@@ -231,14 +231,14 @@ export default function SchemaGenerator() {
         <div className="mt-3 space-y-2">
           {DAYS.map((d, i) => (
             <div key={d} className="flex flex-wrap items-center gap-2 sm:gap-3">
-              <span className="w-24 text-[14px] font-semibold text-ink">{d}</span>
-              <label className="flex items-center gap-1.5 text-[13px] text-mid">
+              <span className="w-24 text-[17px] font-semibold text-ink">{d}</span>
+              <label className="flex items-center gap-1.5 text-[16px] text-mid">
                 <input type="checkbox" checked={f.hours[i].closed} onChange={(e) => set({ hours: f.hours.map((h, j) => (j === i ? { ...h, closed: e.target.checked } : h)) })} /> Closed
               </label>
               {!f.hours[i].closed && (
                 <>
                   <input aria-label={`${d} opens`} type="time" className={`${input} w-auto`} value={f.hours[i].open} onChange={(e) => set({ hours: f.hours.map((h, j) => (j === i ? { ...h, open: e.target.value } : h)) })} />
-                  <span className="text-[13px] text-muted">to</span>
+                  <span className="text-[16px] text-muted">to</span>
                   <input aria-label={`${d} closes`} type="time" className={`${input} w-auto`} value={f.hours[i].close} onChange={(e) => set({ hours: f.hours.map((h, j) => (j === i ? { ...h, close: e.target.value } : h)) })} />
                 </>
               )}
@@ -249,7 +249,7 @@ export default function SchemaGenerator() {
 
       <section className={card} aria-labelledby="sg-services">
         <h2 id="sg-services" className={h2}>2. Services and prices</h2>
-        <p className="text-[14px] text-mid mt-2">Fixed prices wherever you can, &ldquo;from&rdquo; prices otherwise. AI tools use prices to compare businesses, and they can only read them if they&apos;re written on the page.</p>
+        <p className="text-[17px] text-mid mt-2">Fixed prices wherever you can, &ldquo;from&rdquo; prices otherwise. AI tools use prices to compare businesses, and they can only read them if they&apos;re written on the page.</p>
         <div className="space-y-3 mt-4">
           {f.services.map((s, i) => (
             <div key={i} className="grid grid-cols-[1fr_auto] sm:grid-cols-[2fr_1fr_auto_auto] gap-2 items-end border-b border-border pb-3">
@@ -261,7 +261,7 @@ export default function SchemaGenerator() {
                 <label className={label} htmlFor={`sg-p${i}`}>Price (£)</label>
                 <input id={`sg-p${i}`} className={input} inputMode="decimal" value={s.price} placeholder="85" onChange={(e) => setIn("services", i, { price: e.target.value })} />
               </div>
-              <label className="flex items-center gap-1.5 text-[13px] text-mid pb-3">
+              <label className="flex items-center gap-1.5 text-[16px] text-mid pb-3">
                 <input type="checkbox" checked={s.from} onChange={(e) => setIn("services", i, { from: e.target.checked })} /> &ldquo;From&rdquo;
               </label>
               <button type="button" className={`${btnSmall} mb-1`} onClick={() => removeIn("services", i)} aria-label={`Remove ${s.name || "service"}`}>Remove</button>
@@ -326,7 +326,7 @@ export default function SchemaGenerator() {
 
       <section className={card} aria-labelledby="sg-out">
         <h2 id="sg-out" className={h2}>4. Copy it onto your site</h2>
-        <p className="text-[14px] text-mid mt-2">Each block is plain HTML with its own class name to style. Paste the schema once per page, in the page&apos;s HTML or your site builder&apos;s custom code box.</p>
+        <p className="text-[17px] text-mid mt-2">Each block is plain HTML with its own class name to style. Paste the schema once per page, in the page&apos;s HTML or your site builder&apos;s custom code box.</p>
         <div className="flex flex-wrap gap-2 mt-4" role="group" aria-label="Block">
           {BLOCKS.map((b) => <button key={b} type="button" className={tabBtn(block === b)} aria-pressed={block === b} onClick={() => setBlock(b)}>{b}</button>)}
         </div>

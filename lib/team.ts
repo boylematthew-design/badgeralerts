@@ -26,14 +26,14 @@ export interface TeamProfile {
 export const TEAM: TeamProfile[] = [
   {
     slug: "matthew-boyle",
-    updated: "2026-12-22",
+    updated: "2026-12-31",
     name: "Matthew Boyle",
     role: "Digital marketing consultant",
     photo: "/matthew-boyle.png",
     linkedin: "https://www.linkedin.com/in/mattboyle3/",
     otherProfiles: ["https://www.youtube.com/@compoundingwins"],
     intro: [
-      "I'm a digital marketing consultant with over 20 years' experience helping businesses get found online and turn that visibility into leads and sales.",
+      "I'm a digital marketing consultant with 20 years' experience helping businesses get found online and turn that visibility into leads and sales.",
       "My background spans SEO, local search, social platforms, marketplaces and, more recently, AI search. I write the guides on this site from hands-on work, and I offer the same expertise as one-off audits or ongoing monthly support.",
     ],
     experience: [

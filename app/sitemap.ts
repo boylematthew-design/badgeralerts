@@ -21,14 +21,14 @@ export const revalidate = 3600;
 // when a newer guide or tool is published.
 const PAGE_UPDATED = {
   home: "2026-12-31",
-  about: "2026-12-27",
+  about: "2026-12-31",
   contact: "2026-11-28",
-  services: "2026-12-27",
+  services: "2026-12-31",
   caseStudies: "2026-12-27",
   tools: "2026-10-30",
-  consulting: "2026-11-25",
-  faq: "2026-11-28",
-  blog: "2026-11-25",
+  consulting: "2026-12-31",
+  faq: "2026-12-31",
+  blog: "2026-12-31",
 };
 
 const supabase = createClient(

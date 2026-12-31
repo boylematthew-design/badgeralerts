@@ -14,7 +14,7 @@ export const DEFAULT_SHARE_IMAGE: ShareImage = {
   url: "/opengraph-image.png",
   width: 1200,
   height: 630,
-  alt: "Compounding Wins logo: digital marketing consulting, guides & tools.",
+  alt: "Compounding Wins logo: digital marketing consulting, guides & tools from Matthew Boyle in London.",
 };
 
 // Matthew's photo, used on the /services & /case-studies lists, & any service page without its own image.

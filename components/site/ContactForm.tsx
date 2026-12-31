@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { trackLead } from "@/lib/analytics";
 
 const EMPTY = { name: "", email: "", subject: "", message: "", website: "" };
@@ -11,6 +11,19 @@ const SUBJECTS = ["General enquiry", "Account help", "Billing", "Partnership", "
 export default function ContactForm() {
   const [form, setForm] = useState(EMPTY);
   const [status, setStatus] = useState<"idle" | "sending" | "sent" | "error">("idle");
+
+  // "Get it listed" links in the guides open the contact page with the subject & tip filled in
+  // (/contact?subject=Tool%20listing&tip=...). Only that subject is accepted, & the tip is plain
+  // text that starts the message off (React shows it as text, & the email escapes it), so a link
+  // can't inject anything.
+  useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    if (params.get("subject") !== "Tool listing") return;
+    const tip = params.get("tip")?.slice(0, 200);
+    const message = `I'd like my tool to be considered for listing${tip ? ` on the tip "${tip}"` : ""}.\n\nTool name:\nWebsite:\nFree or paid:\nHow it helps:`;
+    // A one-off read of the address after the page loads, so the page itself is still built in full.
+    setForm((current) => ({ ...current, subject: "Tool listing", message: current.message || message }));
+  }, []);
 
   const onChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) =>
     setForm({ ...form, [e.target.name]: e.target.value });
@@ -67,7 +80,7 @@ export default function ContactForm() {
       </label>
       <label className="full">
         Message
-        <textarea name="message" value={form.message} onChange={onChange} rows={4} maxLength={5000} required />
+        <textarea name="message" value={form.message} onChange={onChange} rows={6} maxLength={5000} required />
       </label>
       {status === "error" && (
         <p role="alert" className="form-error full">Something went wrong. Please try again or email me directly.</p>

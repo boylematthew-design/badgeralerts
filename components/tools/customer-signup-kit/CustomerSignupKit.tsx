@@ -95,7 +95,7 @@ export default function CustomerSignupKit() {
           <div><label className={label} htmlFor="csk-b">Business name</label><input id="csk-b" className={input} value={s.business} onChange={(e) => set({ business: e.target.value })} placeholder="e.g. Trattoria Nonna" /></div>
           <div><label className={label} htmlFor="csk-o">What people get</label><input id="csk-o" className={input} value={s.offer} onChange={(e) => set({ offer: e.target.value })} /></div>
           <div><label className={label} htmlFor="csk-p">Privacy notice URL</label><input id="csk-p" className={input} value={s.privacyUrl} onChange={(e) => set({ privacyUrl: e.target.value })} placeholder="https://" /></div>
-          <fieldset className="text-[14px] text-mid space-y-1.5">
+          <fieldset className="text-[17px] text-mid space-y-1.5">
             <legend className={label}>Collect</legend>
             {([["email", "Email"], ["sms", "Mobile number (texts)"], ["birthday", "Birthday"], ["anniversary", "Anniversary"]] as const).map(([k, l]) => (
               <label key={k} className="flex items-center gap-2"><input type="checkbox" checked={s[k]} onChange={(e) => set({ [k]: e.target.checked })} /> {l}</label>
@@ -106,14 +106,14 @@ export default function CustomerSignupKit() {
 
       <section className={card} aria-labelledby="csk-2">
         <h2 id="csk-2" className={h2}>2. Make your sign-up form</h2>
-        <p className="text-[14px] text-mid mt-2">
+        <p className="text-[17px] text-mid mt-2">
           Create a free form at <a className="text-accent-dark underline" href="https://forms.google.com" target="_blank" rel="noopener noreferrer">forms.google.com</a>, then in Responses choose &ldquo;Link to Sheets&rdquo;. Sign-ups go into a Google Sheet that only you own.
         </p>
-        <h3 className="text-[14px] font-semibold text-ink mt-4">Form description</h3>
-        <div className="mt-1 rounded-[12px] bg-surface p-3 text-[14px] text-ink [overflow-wrap:anywhere]">{intro}</div>
+        <h3 className="text-[17px] font-semibold text-ink mt-4">Form description</h3>
+        <div className="mt-1 bg-surface p-3 text-[17px] text-ink [overflow-wrap:anywhere]">{intro}</div>
         <div className="mt-2"><CopyButton text={intro} /></div>
-        <h3 className="text-[14px] font-semibold text-ink mt-4">Questions to add</h3>
-        <ol className="mt-1 list-decimal pl-5 text-[14px] text-mid space-y-1">{questions.map((q) => <li key={q}>{q}</li>)}</ol>
+        <h3 className="text-[17px] font-semibold text-ink mt-4">Questions to add</h3>
+        <ol className="mt-1 list-decimal pl-5 text-[17px] text-mid space-y-1">{questions.map((q) => <li key={q}>{q}</li>)}</ol>
         <div className="mt-2"><CopyButton text={questions.map((q, i) => `${i + 1}. ${q}`).join("\n")} label="Copy questions" /></div>
         <p className={`${hint} mt-3`}>
           UK rules (GDPR and PECR): the consent box must be unticked by default, say who will contact them and how, and make unsubscribing easy. Keep a privacy notice explaining what you store and for how long, and delete details when people ask.
@@ -127,7 +127,7 @@ export default function CustomerSignupKit() {
         {qr ? (
           <div className="flex flex-col sm:flex-row gap-4 mt-4 items-start">
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={qr} alt="QR code linking to your sign-up form" className="w-36 h-36 rounded-[8px] border border-border" />
+            <img src={qr} alt="QR code linking to your sign-up form" className="w-36 h-36 border border-border" />
             <div className="flex flex-wrap gap-2">
               <button type="button" className={btnSmall} onClick={printCards}>Print table cards</button>
               <a className={btnSmall} href={qr} download="signup-qr-code.png">Download PNG</a>
@@ -140,7 +140,7 @@ export default function CustomerSignupKit() {
 
       <section className={card} aria-labelledby="csk-4">
         <h2 id="csk-4" className={h2}>4. Who to contact this month</h2>
-        <p className="text-[14px] text-mid mt-2">In your Google Sheet choose File, Download, CSV, and drop it here. It lists upcoming birthdays and anniversaries for people who ticked the consent box. The file is only read in your browser.</p>
+        <p className="text-[17px] text-mid mt-2">In your Google Sheet choose File, Download, CSV, and drop it here. It lists upcoming birthdays and anniversaries for people who ticked the consent box. The file is only read in your browser.</p>
         <div className="mt-4">
           <DropZone accept=".csv,text/csv" onFiles={async (f) => {
             setError("");
@@ -153,15 +153,15 @@ export default function CustomerSignupKit() {
         {rows.length > 0 && (
           <>
             <div className="flex flex-wrap items-center gap-3 mt-4">
-              <label className="text-[14px] text-mid" htmlFor="csk-w">Next</label>
+              <label className="text-[17px] text-mid" htmlFor="csk-w">Next</label>
               <select id="csk-w" className={`${input} w-auto`} value={window_} onChange={(e) => setWindow(Number(e.target.value))}>
                 <option value={7}>7 days</option><option value={14}>14 days</option><option value={30}>30 days</option><option value={60}>60 days</option>
               </select>
-              <span className="text-[14px] text-mid">{upcoming.length} coming up from {rows.length} sign-ups</span>
+              <span className="text-[17px] text-mid">{upcoming.length} coming up from {rows.length} sign-ups</span>
             </div>
             <ul className="mt-3 border-y border-border divide-y divide-border">
               {upcoming.map((u, i) => (
-                <li key={i} className="py-2.5 flex flex-wrap gap-x-4 gap-y-0.5 text-[14px]">
+                <li key={i} className="py-2.5 flex flex-wrap gap-x-4 gap-y-0.5 text-[17px]">
                   <span className="font-semibold text-ink w-40">{u.name || "No name"}</span>
                   <span className="text-mid">{u.kind} {u.date.toLocaleDateString("en-GB", { day: "numeric", month: "long" })} ({u.inDays === 0 ? "today" : `in ${u.inDays} days`})</span>
                   <span className="text-muted break-all">{u.contact}</span>

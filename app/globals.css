@@ -4,8 +4,8 @@
 /* Font: Sora for everything. `font-heading` is the same family, kept as its own
    token so headings can be re-pointed later without touching body text. */
 @theme inline {
-  --font-sans: var(--font-sora);
-  --font-heading: var(--font-sora);
+  --font-sans: var(--body-face, var(--font-sora));
+  --font-heading: var(--heading-face, var(--font-sora));
 }
 
 /* Compounding Wins brand tokens — available as Tailwind utilities (text-accent, bg-paper, etc.).

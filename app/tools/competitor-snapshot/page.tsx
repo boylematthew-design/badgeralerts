@@ -12,8 +12,7 @@ export default function Page() {
   return (
     <ToolLayout
       slug="competitor-snapshot"
-      wide
-      title={<>Competitor <em>snapshot</em></>}
+      title={<>Competitor snapshot</>}
       intro={<>See every page your competitors want Google to find, spot the services and locations they cover that you don&apos;t, and jump straight to their ads, reviews and Reddit mentions.</>}
       privacyNote="I read competitors' public sitemaps from my server. The names you enter are saved in your browser only."
       steps={[

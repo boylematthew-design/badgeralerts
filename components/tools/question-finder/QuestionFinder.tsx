@@ -49,7 +49,7 @@ export default function QuestionFinder() {
         <div className="flex flex-wrap items-center gap-2 mt-3">
           <button type="button" className={tabBtn(source === "google")} aria-pressed={source === "google"} onClick={() => setSource("google")}>Google</button>
           <button type="button" className={tabBtn(source === "youtube")} aria-pressed={source === "youtube"} onClick={() => setSource("youtube")}>YouTube</button>
-          <label className="flex items-center gap-2 text-[13px] text-mid ml-1"><input type="checkbox" checked={letters} onChange={(e) => setLetters(e.target.checked)} /> Also try a to z (slower, more results)</label>
+          <label className="flex items-center gap-2 text-[16px] text-mid ml-1"><input type="checkbox" checked={letters} onChange={(e) => setLetters(e.target.checked)} /> Also try a to z (slower, more results)</label>
         </div>
         <p className={hint}>Uses Google&apos;s autocomplete for the UK: real searches people type, without search volumes. Check volumes in Search Console or Google Ads Keyword Planner.</p>
       </form>
@@ -58,7 +58,7 @@ export default function QuestionFinder() {
       {items.length > 0 && (
         <>
           <div className="flex flex-wrap items-end gap-3 justify-between">
-            <p className="text-[14px] text-mid"><strong className="text-ink">{items.length}</strong> searches for {searched}</p>
+            <p className="text-[17px] text-mid"><strong className="text-ink">{items.length}</strong> searches for {searched}</p>
             <div className="flex flex-wrap gap-2 items-end">
               <div>
                 <label className={label} htmlFor="qf-filter">Filter</label>
@@ -76,7 +76,7 @@ export default function QuestionFinder() {
                     <h2 id={`qf-${g.id}`} className={`${h2} !text-[19px]`}>{g.name} <span className="text-muted font-normal">({list.length})</span></h2>
                     {list.length > 0 && <CopyButton text={list.map((i) => i.phrase).join("\n")} />}
                   </div>
-                  <ul className="mt-3 text-[14px] text-ink space-y-1.5 max-h-[520px] overflow-y-auto">
+                  <ul className="mt-3 text-[17px] text-ink space-y-1.5 max-h-[520px] overflow-y-auto">
                     {list.map((i) => <li key={i.phrase}>{i.phrase}</li>)}
                   </ul>
                 </section>

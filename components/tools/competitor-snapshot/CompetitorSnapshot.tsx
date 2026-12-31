@@ -97,8 +97,8 @@ export default function CompetitorSnapshot() {
         <section className={card} aria-labelledby="cs-pages">
           <h2 id="cs-pages" className={h2}>Pages by section</h2>
           <div className="mt-4 overflow-x-auto">
-            <table className="w-full text-[14px] min-w-[420px]">
-              <thead><tr className="text-left text-[12px] text-muted uppercase tracking-[0.06em]"><th className="py-2">Site</th><th className="py-2 text-right">Pages</th><th className="py-2 pl-4">Biggest sections</th></tr></thead>
+            <table className="w-full text-[17px] min-w-[420px]">
+              <thead><tr className="text-left text-[15px] text-muted"><th className="py-2">Site</th><th className="py-2 text-right">Pages</th><th className="py-2 pl-4">Biggest sections</th></tr></thead>
               <tbody className="divide-y divide-border">
                 {sites.map((site) => {
                   const r = results[keyOf(site)];
@@ -132,7 +132,7 @@ export default function CompetitorSnapshot() {
                   <>
                     <h3 className={`${h3} mt-5`}>Pages they have that you might not ({gaps.length})</h3>
                     <p className={hint}>Matched on the words in each page address, so check before acting. Look for services, locations and guides you could cover better.</p>
-                    <ul className="mt-2 max-h-[300px] overflow-y-auto border-y border-border divide-y divide-border text-[13px]">
+                    <ul className="mt-2 max-h-[300px] overflow-y-auto border-y border-border divide-y divide-border text-[16px]">
                       {gaps.slice(0, 500).map((u) => <li key={u} className="py-1.5"><a href={u} target="_blank" rel="noopener noreferrer nofollow" className="text-ink hover:text-accent-dark break-all">{pathOf(u)}</a></li>)}
                     </ul>
                   </>
@@ -142,7 +142,7 @@ export default function CompetitorSnapshot() {
                   <button type="button" className={btnGhost} onClick={() => downloadText(`${(r.name || r.domain).replace(/\W+/g, "-")}-pages.csv`, toCsv([["URL", "Section", "Not on your site"], ...res.pages.map((u) => [u, sectionOf(u), gaps.includes(u) ? "Yes" : ""])]), "text/csv")}>Export CSV</button>
                 </div>
                 {open === k && (
-                  <ul className="mt-3 max-h-[400px] overflow-y-auto border-y border-border divide-y divide-border text-[13px]">
+                  <ul className="mt-3 max-h-[400px] overflow-y-auto border-y border-border divide-y divide-border text-[16px]">
                     {res.pages.map((u) => <li key={u} className="py-1.5 break-all text-mid">{pathOf(u)}</li>)}
                   </ul>
                 )}

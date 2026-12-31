@@ -12,7 +12,7 @@ export default function Page() {
   return (
     <ToolLayout
       slug="review-request-kit"
-      title={<>Google review link <em>&amp; request kit</em></>}
+      title={<>Google review link &amp; request kit</>}
       intro={<>Make your direct Google review link, send customers a request that gets detailed reviews, print QR cards for the table or till, and keep a steady flow of new reviews coming in.</>}
       privacyNote="Everything runs in your browser, including your customer list. Nothing is sent to my servers."
       steps={[

@@ -31,6 +31,7 @@ export interface CaseStudy {
   logo?: { src: string; width: number; height: number }; // dark logo, shown on a white tile
   website: string;
   services: string[];
+  results?: string[]; // proven results only, listed under the page intro
   intro: string[];
   sections: CaseStudySection[];
 }
@@ -47,10 +48,15 @@ export const CASE_STUDIES: CaseStudy[] = [
     metaDescription: "How a new London art hanging business reached the top of the map pack for “art hanging in London” & became ChatGPT’s first recommendation.",
     cardTitle: "How I helped a London art hanging business reach the top of Google Maps",
     cardText: "Gallows Pole hangs art & mirrors in homes & galleries across London. Read how a business launched in late 2024 reached the top of the map pack for “art hanging in London” & became ChatGPT’s first recommendation.",
-    updated: "2026-12-21",
+    updated: "2026-12-31",
     logo: { src: `${IMG}/logo.webp`, width: 400, height: 351 },
     website: "https://www.gallowspole.co.uk",
     services: ["google-business-profile-maps-marketing", "local-seo", "digital-marketing-services-seo-tradespeople"],
+    results: [
+      "Top local result for “art hanging in London”",
+      "5.0 Google rating",
+      "ChatGPT’s first recommendation",
+    ],
     intro: [
       "Gallows Pole is a specialist picture and art hanging business based in London, founded by Cahlain Healy and officially launched in October 2024. It brings museum-standard art hanging and exhibition installation to homes, galleries and businesses across Central and Greater London, from single paintings and mirrors to full gallery walls, feature walls and exhibition builds. I started working with Gallows Pole in 2025, with one goal: make sure that when someone in London needs art hung properly, they find Gallows Pole first.",
     ],
@@ -71,7 +77,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       {
         heading: "Working on a strong review profile",
         paragraphs: [
-          "Reviews are what turn a search into an enquiry, so we built asking for them into every job. Once a hang was finished, Cahlain asked the customer if they’d be happy to leave a genuine, fair review, and to add photos of the finished work if they felt comfortable. No incentives, no review blitzes, just a steady stream of honest feedback from real customers. The result is a perfect 5.0 rating on Google, with reviews that praise the professionalism, tidiness and quality of the work, often with photos of the finished artwork on the wall.",
+          "Reviews are what turn a search into an enquiry, so I helped build asking for them into every job. Once a hang was finished, Cahlain asked the customer if they’d be happy to leave a genuine, fair review, and to add photos of the finished work if they felt comfortable. No incentives, no review blitzes, just a steady stream of honest feedback from real customers. The result is a perfect 5.0 rating on Google, with reviews that praise the professionalism, tidiness and quality of the work, often with photos of the finished artwork on the wall.",
         ],
         image: {
           src: `${IMG}/google-reviews.webp`,
@@ -131,7 +137,7 @@ export const CASE_STUDIES: CaseStudy[] = [
     metaDescription: "How I advised Museum Standard, a London art handling & museum installation company, on SEO, keywords, page layout & a review strategy.",
     cardTitle: "How I helped a museum installation specialist build its search presence",
     cardText: "Museum Standard handles, hangs & installs art for museums & galleries. Read how I advised its founder on SEO best practice, keyword targeting, page layout & building a strong review profile.",
-    updated: "2026-12-25",
+    updated: "2026-12-31",
     logo: { src: "/case-studies/museum-standard/logo.webp", width: 400, height: 336 },
     website: "https://www.museumstandard.co.uk",
     services: ["google-business-profile-maps-marketing", "local-seo", "digital-marketing-services-seo-tradespeople"],
@@ -148,7 +154,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       {
         heading: "Targeting the searches museums & galleries make",
         paragraphs: [
-          "Museums & galleries search very differently to homeowners, so we focused on the phrases they actually use, such as “museum installation services UK”, along with searches for art hanging, exhibition build & installation, & art packing. Each phrase was matched to the page best placed to answer it, so every service had a clear target rather than every page competing for the same searches.",
+          "Museums & galleries search very differently to homeowners, so I focused on the phrases they actually use, such as “museum installation services UK”, along with searches for art hanging, exhibition build & installation, & art packing. Each phrase was matched to the page best placed to answer it, so every service had a clear target rather than every page competing for the same searches.",
         ],
       },
       {
@@ -167,7 +173,7 @@ export const CASE_STUDIES: CaseStudy[] = [
       {
         heading: "Showing experience & past jobs",
         paragraphs: [
-          "For a museum or gallery, trust comes from proof. We made sure the site sets out the team’s museum experience & the jobs behind it, such as packing the entire collection of the British Dental Museum, more than 30,000 objects, installing Thomas Gainsborough’s “The Painter’s Daughters Chasing a Butterfly” on loan from the National Gallery, & building the “Self Made” exhibition at the Foundling Museum. Real projects like these show visitors, search engines & AI tools exactly what Museum Standard can do.",
+          "For a museum or gallery, trust comes from proof. I made sure the site sets out the team’s museum experience & the jobs behind it, such as packing the entire collection of the British Dental Museum, more than 30,000 objects, installing Thomas Gainsborough’s “The Painter’s Daughters Chasing a Butterfly” on loan from the National Gallery, & building the “Self Made” exhibition at the Foundling Museum. Real projects like these show visitors, search engines & AI tools exactly what Museum Standard can do.",
         ],
       },
       {

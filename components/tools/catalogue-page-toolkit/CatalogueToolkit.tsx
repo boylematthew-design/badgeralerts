@@ -146,7 +146,7 @@ export default function CatalogueToolkit() {
   return (
     <div className="space-y-5">
       <div className="flex flex-wrap items-center gap-3 justify-between">
-        <p className="text-[14px] text-mid"><strong className="text-ink">{products.length} products</strong> from {fileName}, with {fields.length} fields to filter by.</p>
+        <p className="text-[17px] text-mid"><strong className="text-ink">{products.length} products</strong> from {fileName}, with {fields.length} fields to filter by.</p>
         <button type="button" className={btnSmall} onClick={() => { setProducts([]); setRawRows([]); }}>Use a different file</button>
       </div>
       <div className="flex flex-wrap gap-2" role="tablist">
@@ -200,7 +200,7 @@ function FilterPages({ products, fields }: { products: Product[]; fields: string
   return (
     <section className={card} aria-labelledby="ct-fp">
       <h2 id="ct-fp" className={h2}>Which filter pages have enough stock?</h2>
-      <p className="text-[14px] text-mid mt-2">A filter page (like &ldquo;oval engagement rings&rdquo;) is only worth creating if there&apos;s search demand and enough products to fill it. This checks the stock side.</p>
+      <p className="text-[17px] text-mid mt-2">A filter page (like &ldquo;oval engagement rings&rdquo;) is only worth creating if there&apos;s search demand and enough products to fill it. This checks the stock side.</p>
       <div className="grid sm:grid-cols-3 gap-3 mt-4">
         <FieldSelect id="ct-a" value={a} onChange={setA} fields={fields} text="Filter" />
         <FieldSelect id="ct-b" value={b} onChange={setB} fields={fields.filter((f) => f !== a)} allowNone text="Combined with" />
@@ -209,10 +209,10 @@ function FilterPages({ products, fields }: { products: Product[]; fields: string
           <input id="ct-min" type="number" min={1} className={input} value={min} onChange={(e) => setMin(Math.max(1, Number(e.target.value)))} />
         </div>
       </div>
-      <p className="text-[14px] text-ink mt-4"><strong>{worthy}</strong> of {rows.length} combinations have {min}+ products.</p>
+      <p className="text-[17px] text-ink mt-4"><strong>{worthy}</strong> of {rows.length} combinations have {min}+ products.</p>
       <div className="mt-3 max-h-[420px] overflow-y-auto border-y border-border">
-        <table className="w-full text-[14px]">
-          <thead className="sticky top-0 bg-white"><tr className="text-left text-[12px] text-muted uppercase tracking-[0.06em]"><th className="py-2">Combination</th><th className="py-2 text-right">Products</th><th className="py-2 pl-3">Page?</th></tr></thead>
+        <table className="w-full text-[17px]">
+          <thead className="sticky top-0 bg-white"><tr className="text-left text-[15px] text-muted"><th className="py-2">Combination</th><th className="py-2 text-right">Products</th><th className="py-2 pl-3">Page?</th></tr></thead>
           <tbody className="divide-y divide-border">
             {rows.map(([k, n]) => (
               <tr key={k}><td className="py-2 pr-2 text-ink">{k}</td><td className="py-2 text-right tabular-nums">{n}</td><td className={`py-2 pl-3 font-semibold ${n >= min ? "text-accent-dark" : "text-muted"}`}>{n >= min ? "Enough stock" : "Too few"}</td></tr>
@@ -260,7 +260,7 @@ function QuickLinks({ products, fields }: { products: Product[]; fields: string[
   return (
     <section className={card} aria-labelledby="ct-ql">
       <h2 id="ct-ql" className={h2}>Quick-link buttons for a category page</h2>
-      <p className="text-[14px] text-mid mt-2">The most common types, sizes and price bands in a category, as buttons for the top of the page, so shoppers get to the right products in one tap.</p>
+      <p className="text-[17px] text-mid mt-2">The most common types, sizes and price bands in a category, as buttons for the top of the page, so shoppers get to the right products in one tap.</p>
       <div className="space-y-3 mt-4">
         <Scope products={products} fields={fields} scopeField={fields.includes(sf) ? sf : ""} setScopeField={setSf} scopeValue={sv} setScopeValue={setSv} />
         <div className="grid sm:grid-cols-2 gap-3">
@@ -272,8 +272,8 @@ function QuickLinks({ products, fields }: { products: Product[]; fields: string[
         </div>
       </div>
       <div className="flex flex-wrap gap-2 mt-5" aria-label="Preview">
-        {top.map(([v, n]) => <span key={v} className="rounded-full border border-border-strong px-3.5 py-1.5 text-[13px] font-semibold text-ink">{v} <span className="text-muted font-normal">({n})</span></span>)}
-        {bands.map((b) => <span key={b} className="rounded-full border border-border-strong px-3.5 py-1.5 text-[13px] font-semibold text-ink">Under £{b}</span>)}
+        {top.map(([v, n]) => <span key={v} className=" border border-border-strong px-3.5 py-1.5 text-[16px] font-semibold text-ink">{v} <span className="text-muted font-normal">({n})</span></span>)}
+        {bands.map((b) => <span key={b} className=" border border-border-strong px-3.5 py-1.5 text-[16px] font-semibold text-ink">Under £{b}</span>)}
       </div>
       <CodeOutput title="HTML" code={html} />
       <p className={`${hint} mt-2`}>Check each link goes to a real filtered page on your shop before publishing. The URL format differs between platforms.</p>
@@ -292,7 +292,7 @@ function GiftGuides({ products, fields }: { products: Product[]; fields: string[
   return (
     <section className={card} aria-labelledby="ct-gg">
       <h2 id="ct-gg" className={h2}>Gift guides from your own stock</h2>
-      <p className="text-[14px] text-mid mt-2">People ask Google and AI tools for &ldquo;gifts under £50&rdquo;. A page listing your own products in each price band answers that directly.</p>
+      <p className="text-[17px] text-mid mt-2">People ask Google and AI tools for &ldquo;gifts under £50&rdquo;. A page listing your own products in each price band answers that directly.</p>
       <div className="space-y-3 mt-4">
         <Scope products={products} fields={fields} scopeField={sf} setScopeField={setSf} scopeValue={sv} setScopeValue={setSv} />
         <div>
@@ -302,9 +302,9 @@ function GiftGuides({ products, fields }: { products: Product[]; fields: string[
       </div>
       <div className="grid sm:grid-cols-3 gap-3 mt-5">
         {groups.map((g) => (
-          <div key={g.b} className="rounded-[12px] bg-surface p-3">
-            <p className="font-semibold text-ink text-[14px]">Under £{g.b} <span className="text-muted font-normal">({g.items.length})</span></p>
-            <ul className="text-[13px] text-mid mt-1 space-y-0.5">{g.items.slice(0, 6).map((p, i) => <li key={i}>{p.title} – {money(p.price)}</li>)}{g.items.length > 6 && <li>and {g.items.length - 6} more</li>}</ul>
+          <div key={g.b} className=" bg-surface p-3">
+            <p className="font-semibold text-ink text-[17px]">Under £{g.b} <span className="text-muted font-normal">({g.items.length})</span></p>
+            <ul className="text-[16px] text-mid mt-1 space-y-0.5">{g.items.slice(0, 6).map((p, i) => <li key={i}>{p.title} – {money(p.price)}</li>)}{g.items.length > 6 && <li>and {g.items.length - 6} more</li>}</ul>
           </div>
         ))}
       </div>
@@ -322,7 +322,7 @@ function Comparison({ products, fields }: { products: Product[]; fields: string[
   return (
     <section className={card} aria-labelledby="ct-cmp">
       <h2 id="ct-cmp" className={h2}>Comparison table</h2>
-      <p className="text-[14px] text-mid mt-2">A table comparing products side by side helps shoppers decide, and AI tools quote tables like this when people ask which product to buy. Use it on category pages and buying guides.</p>
+      <p className="text-[17px] text-mid mt-2">A table comparing products side by side helps shoppers decide, and AI tools quote tables like this when people ask which product to buy. Use it on category pages and buying guides.</p>
       <div className="space-y-3 mt-4">
         <Scope products={products} fields={fields} scopeField={fields.includes(sf) ? sf : ""} setScopeField={setSf} scopeValue={sv} setScopeValue={setSv} />
         <div>
@@ -335,7 +335,7 @@ function Comparison({ products, fields }: { products: Product[]; fields: string[
         </div>
       </div>
       <div className="mt-5 overflow-x-auto">
-        <table className="w-full text-[13px] border-collapse">
+        <table className="w-full text-[16px] border-collapse">
           <thead><tr className="text-left bg-surface"><th className="p-2">Product</th><th className="p-2">Price</th>{cols.map((c) => <th key={c} className="p-2">{c}</th>)}</tr></thead>
           <tbody className="divide-y divide-border">{scoped.map((p, i) => <tr key={i}><td className="p-2 font-semibold text-ink">{p.title}</td><td className="p-2">{money(p.price)}</td>{cols.map((c) => <td key={c} className="p-2 text-mid">{(p.attrs[c] ?? []).join(", ") || "–"}</td>)}</tr>)}</tbody>
         </table>

@@ -12,7 +12,7 @@ export default function Page() {
   return (
     <ToolLayout
       slug="favicon-generator"
-      title={<>Favicon generator <em>from your logo</em></>}
+      title={<>Favicon generator from your logo</>}
       intro={<>Turn your logo into every favicon file browsers, phones and Google ask for, with the HTML tags to add them to your site.</>}
       privacyNote="Your logo is processed in your browser and never leaves your computer."
       steps={[

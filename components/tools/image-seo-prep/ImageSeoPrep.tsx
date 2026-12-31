@@ -150,7 +150,7 @@ export default function ImageSeoPrep() {
                   <option value={1000}>1,000px+ longest side (Amazon zoom)</option>
                   <option value={2000}>2,000px+ (close-up zoom, e.g. jewellery)</option>
                 </select>
-                <label className="flex items-center gap-2 text-[13px] text-mid mt-2">
+                <label className="flex items-center gap-2 text-[16px] text-mid mt-2">
                   <input type="checkbox" checked={zoom} onChange={(e) => setZoom(e.target.checked)} /> Also export full-size zoom versions
                 </label>
               </div>
@@ -164,9 +164,9 @@ export default function ImageSeoPrep() {
               return (
                 <li key={it.id} className={`${card} flex flex-col sm:flex-row gap-4`}>
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={it.preview} alt="" className="w-full sm:w-32 h-40 sm:h-32 object-cover rounded-[10px] border border-border flex-shrink-0" />
+                  <img src={it.preview} alt="" className="w-full sm:w-32 h-40 sm:h-32 object-cover border border-border flex-shrink-0" />
                   <div className="flex-1 min-w-0 space-y-3">
-                    <div className="flex flex-wrap gap-x-3 gap-y-1 text-[12.5px] text-muted">
+                    <div className="flex flex-wrap gap-x-3 gap-y-1 text-[15px] text-muted">
                       <span>{it.file.name}</span>
                       <span>{it.w} × {it.h}px</span>
                       <span>{formatBytes(it.file.size)}{estimates[it.id] ? ` → about ${formatBytes(estimates[it.id])}` : ""}</span>
@@ -178,14 +178,14 @@ export default function ImageSeoPrep() {
                       <label className={label} htmlFor={`isp-n${i}`}>File name</label>
                       <div className="flex items-center gap-1">
                         <input id={`isp-n${i}`} className={input} value={it.name} onChange={(e) => setItems((p) => p.map((x) => (x.id === it.id ? { ...x, name: slugify(e.target.value) || e.target.value } : x)))} />
-                        <span className="text-[13px] text-muted">.{FORMATS[format]}</span>
+                        <span className="text-[16px] text-muted">.{FORMATS[format]}</span>
                       </div>
                     </div>
                     <div>
                       <label className={label} htmlFor={`isp-a${i}`}>Alt text</label>
                       <input id={`isp-a${i}`} className={input} value={it.alt} placeholder="Describe the photo, e.g. New combi boiler fitted in a kitchen in Headingley, Leeds" onChange={(e) => setItems((p) => p.map((x) => (x.id === it.id ? { ...x, alt: e.target.value } : x)))} />
                     </div>
-                    <button type="button" className="text-[13px] text-muted hover:text-danger" onClick={() => { URL.revokeObjectURL(it.preview); setItems((p) => p.filter((x) => x.id !== it.id)); }}>Remove</button>
+                    <button type="button" className="text-[16px] text-muted hover:text-danger" onClick={() => { URL.revokeObjectURL(it.preview); setItems((p) => p.filter((x) => x.id !== it.id)); }}>Remove</button>
                   </div>
                 </li>
               );
@@ -194,8 +194,8 @@ export default function ImageSeoPrep() {
 
           <div className="flex flex-wrap items-center gap-3">
             <button type="button" className={btn} onClick={download} disabled={busy}>{busy ? "Working…" : `Download ${items.length} image${items.length === 1 ? "" : "s"} (zip)`}</button>
-            <button type="button" className="text-[14px] font-semibold text-accent-dark underline" onClick={estimate} disabled={busy}>Show new file sizes</button>
-            {missingAlt > 0 && <span className="text-[13px] text-warn">{missingAlt} without alt text</span>}
+            <button type="button" className="text-[17px] font-semibold text-accent-dark underline" onClick={estimate} disabled={busy}>Show new file sizes</button>
+            {missingAlt > 0 && <span className="text-[16px] text-warn">{missingAlt} without alt text</span>}
           </div>
           <p className={hint}>The zip includes alt-text.csv, a list of every file name with its alt text to paste in when you upload.</p>
         </>

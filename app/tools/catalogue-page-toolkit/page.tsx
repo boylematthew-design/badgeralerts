@@ -12,8 +12,7 @@ export default function Page() {
   return (
     <ToolLayout
       slug="catalogue-page-toolkit"
-      wide
-      title={<>Catalogue page <em>toolkit</em></>}
+      title={<>Catalogue page toolkit</>}
       intro={<>Upload your product export and find out which filter pages deserve to exist, then build quick-link buttons, gift guides by price and comparison tables from your own stock.</>}
       privacyNote="Your product file is read in your browser and never uploaded."
       steps={[

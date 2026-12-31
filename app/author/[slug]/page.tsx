@@ -2,14 +2,11 @@ import { createClient } from "@supabase/supabase-js";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import LinkedInIcon from "@/components/LinkedInIcon";
-import { heroLinkClass } from "@/components/PageHero";
+import Page from "@/components/site/Page";
+import PageHead from "@/components/site/PageHead";
 import { TEAM, getTeamMember } from "@/lib/team";
 import { guidePath } from "@/lib/blog-guides";
 import { jsonLd, profilePageSchema } from "@/lib/business-schema";
-
 
 const supabase = createClient(
   process.env.NEXT_PUBLIC_SUPABASE_URL!,
@@ -52,106 +49,52 @@ export default async function AuthorPage({ params }: { params: Promise<{ slug: s
   const guidePaths = new Map((published ?? []).map((g) => [g.id, guidePath(g, published ?? [])]));
 
   return (
-    <div className="bg-paper text-ink">
+    <Page>
       {/* ProfilePage around the full Person, same @id as the site-wide schema so Google merges them (see lib/business-schema.ts). */}
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(profilePageSchema(person))} />
-      <Navbar />
-      {/* ── Header (dark band) ──────────────────────────────────── */}
-      <section className="bg-ink text-paper">
-        <div className="max-w-[760px] mx-auto px-7 md:px-12 py-14 md:py-20">
-          <Link href="/blog" className={heroLinkClass}>
-            ← All guides
-          </Link>
-          <div className="flex flex-col sm:flex-row sm:items-center gap-6 sm:gap-8 mt-6">
-            <Image
-              src={person.photo}
-              alt={`Photo of ${person.name}`}
-              width={160}
-              height={160}
-              priority
-              className="w-28 h-28 md:w-40 md:h-40 rounded-full object-cover flex-shrink-0"
-            />
-            <div>
-              <div className="text-[11px] font-semibold tracking-[0.08em] text-muted-dark uppercase mb-2">Author profile</div>
-              <h1 className="font-heading font-extrabold tracking-[-0.04em] text-[32px] md:text-[48px] leading-[1.06] text-paper mb-2">
-                {person.name}
-              </h1>
-              <p className="text-[15px] md:text-[16px] text-lime font-semibold">{person.role}</p>
+      <div className="wrap band">
+        <PageHead title={person.name} intro={person.role} crumbs={[{ href: "/blog", label: "Guides" }]} />
+        <div className="article">
+          <Image src={person.photo} alt={`Photo of ${person.name}`} width={1686} height={1244} sizes="180px" priority className="portrait" />
+          {person.intro.map((paragraph) => <p key={paragraph}>{paragraph}</p>)}
+          <Actions linkedin={person.linkedin} />
+
+          <section aria-labelledby="experience">
+            <h2 id="experience">My experience by topic</h2>
+            <div className="qa">
+              {person.experience.map((item) => {
+                const href = item.externalUrl ?? (guidePaths.get(item.guideId) ?? null);
+                return (
+                  <div key={item.guideId}>
+                    <h3>{item.topic}</h3>
+                    <p>{item.text}</p>
+                    {href && <p><Link href={href}>Read my {item.topic} guide</Link></p>}
+                  </div>
+                );
+              })}
             </div>
-          </div>
+          </section>
+
+          <section aria-labelledby="need-help">
+            <h2 id="need-help">Need help with your marketing?</h2>
+            <p>
+              Whether you need a one-off audit or ongoing support, get in touch and tell me what
+              you&apos;re working on. I&apos;ll let you know honestly whether I can help.
+            </p>
+            <Actions linkedin={person.linkedin} />
+          </section>
         </div>
-      </section>
-
-      <main className="max-w-[760px] mx-auto px-7 md:px-12 py-14 md:py-20">
-
-        <div className="space-y-4 text-[15px] md:text-[16px] text-mid leading-[1.7] mb-8 max-w-[620px]">
-          {person.intro.map((paragraph) => (
-            <p key={paragraph}>{paragraph}</p>
-          ))}
-        </div>
-
-        <ContactButtons linkedin={person.linkedin} name={person.name} />
-
-        {/* ── Experience by topic ──────────────────────────────── */}
-        <section className="mt-14" aria-labelledby="experience">
-          <h2 id="experience" className="font-heading font-extrabold tracking-[-0.04em] text-[24px] md:text-[30px] text-ink mb-6">
-            My experience by topic
-          </h2>
-          <div className="divide-y divide-border border-y border-border">
-            {person.experience.map((item) => {
-              const href = item.externalUrl ?? (guidePaths.get(item.guideId) ?? null);
-              return (
-                <div key={item.guideId} className="py-6">
-                  <h3 className="font-heading font-bold tracking-[-0.03em] text-[20px] md:text-[22px] text-ink mb-2">{item.topic}</h3>
-                  <p className="text-[15px] text-mid leading-[1.7]">{item.text}</p>
-                  {href && (
-                    <a
-                      href={href}
-                      className="inline-block mt-3 text-[14px] font-medium text-accent-dark hover:opacity-80 transition-opacity"
-                    >
-                      Read my {item.topic} guide &rarr;
-                    </a>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </section>
-
-        {/* ── Need help ────────────────────────────────────────── */}
-        <section className="border border-border rounded-[20px] px-7 md:px-10 py-8 mt-14" aria-labelledby="need-help">
-          <h2 id="need-help" className="font-heading font-extrabold tracking-[-0.04em] text-[24px] md:text-[28px] text-ink mb-3">
-            Need help with your marketing?
-          </h2>
-          <p className="text-[15px] text-mid leading-[1.7] mb-6 max-w-[560px]">
-            Whether you need a one-off audit or ongoing support, get in touch and tell me what
-            you&apos;re working on. I&apos;ll let you know honestly whether I can help.
-          </p>
-          <ContactButtons linkedin={person.linkedin} name={person.name} />
-        </section>
-      </main>
-      <Footer />
-    </div>
+      </div>
+    </Page>
   );
 }
 
-function ContactButtons({ linkedin, name }: { linkedin: string; name: string }) {
+function Actions({ linkedin }: { linkedin: string }) {
   return (
-    <div className="flex flex-col sm:flex-row gap-3">
-      <Link
-        href="/contact"
-        className="btn-light inline-flex items-center justify-center px-6 py-3 text-[14px] md:text-[15px]"
-      >
-        Get in touch &rarr;
-      </Link>
-      <a
-        href={linkedin}
-        target="_blank"
-        rel="noopener noreferrer"
-        className="inline-flex items-center justify-center gap-2 border border-border-strong text-ink font-semibold px-6 py-3 rounded-[8px] text-[14px] md:text-[15px] hover:border-ink transition-colors"
-      >
-        <LinkedInIcon size={18} />
-        View {name}&apos;s LinkedIn profile
+    <div className="hero-actions">
+      <Link href="/contact" className="site-btn">Get in touch</Link>
+      <a href={linkedin} target="_blank" rel="noopener noreferrer" className="tap">
+        View my LinkedIn profile<span className="sr-only"> (opens in a new tab)</span>
       </a>
     </div>
   );

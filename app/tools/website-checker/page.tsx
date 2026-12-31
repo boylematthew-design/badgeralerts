@@ -12,7 +12,7 @@ export default function Page() {
   return (
     <ToolLayout
       slug="website-checker"
-      title={<>Website checker: what <em>Google &amp; AI crawlers</em> see</>}
+      title={<>Website checker: what Google &amp; AI crawlers see</>}
       intro={<>Enter a page and see it the way crawlers do: whether Googlebot, ChatGPT, Claude and Perplexity can get in, what they can read without JavaScript, and the technical basics that stop pages ranking.</>}
       privacyNote="I fetch the page you enter from my server to check it, like a search engine would. I don't store the results."
       steps={[

@@ -12,7 +12,7 @@ export default function Page() {
   return (
     <ToolLayout
       slug="image-seo-prep"
-      title={<>Image SEO: rename, compress <em>&amp; alt text</em></>}
+      title={<>Image SEO: rename, compress &amp; alt text</>}
       intro={<>Drop in your photos and get them back with descriptive file names, compressed and resized for the web, checked for zoom, with alt text ready to paste in.</>}
       privacyNote="Your photos are processed in your browser and never leave your computer."
       steps={[

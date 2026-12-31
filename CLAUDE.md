@@ -79,10 +79,12 @@ Every page and component must work on mobile, tablet, and desktop. This is not o
 
 ## Design system
 
-**Two designs live side by side.** The public site uses the December 2026 redesign; admin, dashboard, login & signup keep the older Sora design. Public styles are all scoped to `.site`, so neither can affect the other. Being rolled out on the `redesign` branch: pages not yet restyled still use the old classes in their body. The brief is in `redesign/REDESIGN.md`.
+**Two designs live side by side.** The public site uses the December 2026 redesign; admin, dashboard, login & signup keep the older Sora design. Public styles are all scoped to `.site`, so neither can affect the other. The brief is in `redesign/REDESIGN.md`.
 
 Public site:
-- Styles: `app/site.css` only. Wrap pages in `siteClass` from `components/site/fonts.ts`. Shared pieces are in `components/site/`.
+- Voice: Matthew speaking, always "I", never "we" ("we" is only for him & a client together). Experience is always "20 years", never "over 20 years". No testimonials.
+- Styles: `app/site.css` only. Wrap pages in `components/site/Page.tsx`, start them with `PageHead`, & use the other shared pieces in `components/site/`.
+- A tip's text is `components/site/TipText.tsx` on the public site; the admin preview is `components/MarkdownContent.tsx`. Tools share their classes in `components/tools/ui.ts`.
 - Fonts, self-hosted from `app/fonts`: Barlow Condensed 600/700 for headings, Source Sans 3 for everything else. Nothing under 15px.
 - Colours: ink `#16201B`, soft `#48544D` (secondary text), green `#0B7A45` (links, buttons), dark green `#075232` (hover), line `#CFD6D1`, tint `#EDF3EF` (alternate bands), white page. `#F0B400` is for the focus ring only.
 - Structure comes from headings, thin rules & white space. 4px corners on buttons & fields, square elsewhere. One solid button (`site-btn`) per section; a second action is a text link.

@@ -35,7 +35,7 @@ export default function VideoPlayer({
 
   return (
     <>
-      <div ref={frameRef} className="relative w-full aspect-video rounded-[16px] overflow-hidden bg-ink">
+      <div ref={frameRef} className="video-frame">
         {playing ? (
           <iframe
             // A new start time reloads the player at that point.
@@ -45,20 +45,16 @@ export default function VideoPlayer({
             allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
             referrerPolicy="strict-origin-when-cross-origin"
             allowFullScreen
-            className="absolute inset-0 w-full h-full border-0"
           />
         ) : (
-          <button type="button" onClick={() => playFrom(0)} className="group absolute inset-0 w-full h-full">
+          <button type="button" onClick={() => playFrom(0)}>
             {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img src={thumbnail} alt="" className="absolute inset-0 w-full h-full object-cover" />
-            <span className="absolute inset-0 flex items-center justify-center">
-              <span className="flex items-center gap-2.5 rounded-full bg-lime text-ink font-semibold text-[15px] pl-4 pr-5 py-3 group-hover:scale-105 transition-transform">
-                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
-                  <path d="M8 5v14l11-7z" />
-                </svg>
-                Play video
-                <span className="text-[13px] font-medium opacity-80">{durationLabel}</span>
-              </span>
+            <img src={thumbnail} alt="" />
+            <span className="video-play">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                <path d="M8 5v14l11-7z" />
+              </svg>
+              Play video, {durationLabel}
             </span>
             <span className="sr-only">: {title}</span>
           </button>
@@ -68,24 +64,19 @@ export default function VideoPlayer({
       {caption}
 
       {chapters.length > 0 && (
-        <div className="mt-5">
-          <p className="text-[11px] font-medium tracking-[0.08em] text-muted uppercase mb-2">In this video</p>
-          <ol className="grid sm:grid-cols-2 gap-x-6">
+        <>
+          <p className="video-chapters-label"><strong>In this video</strong></p>
+          <ol className="video-chapters">
             {chapters.map((chapter) => (
-              <li key={chapter.time} className="border-b border-border">
-                <button
-                  type="button"
-                  onClick={() => playFrom(chapter.start)}
-                  className="w-full flex items-baseline gap-3 py-2 text-left text-[14px] text-ink hover:text-accent-dark transition-colors"
-                >
-                  <span className="font-mono text-[13px] text-accent-dark w-[42px] flex-shrink-0">{chapter.time}</span>
-                  <span>{chapter.name}</span>
+              <li key={chapter.time}>
+                <button type="button" onClick={() => playFrom(chapter.start)}>
+                  <span>{chapter.time}</span> {chapter.name}
                   <span className="sr-only"> (play from {chapter.time})</span>
                 </button>
               </li>
             ))}
           </ol>
-        </div>
+        </>
       )}
     </>
   );

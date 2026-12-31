@@ -45,7 +45,7 @@ function renderLine(text: string, linkClass: string, replacements: Record<string
 export default function RichText({
   text,
   className = "",
-  linkClass = "text-accent-dark underline underline-offset-2 hover:opacity-80",
+  linkClass = "",
   replacements = {},
 }: {
   text: string | null | undefined;

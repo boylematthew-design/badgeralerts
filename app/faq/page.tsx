@@ -1,7 +1,6 @@
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
-import PageHero from "@/components/PageHero";
-import CtaBand from "@/components/CtaBand";
+import Closer from "@/components/site/Closer";
+import Page from "@/components/site/Page";
+import PageHead from "@/components/site/PageHead";
 import { GUIDE_PRICES } from "@/lib/guide-pricing";
 import { BUSINESS_PHONE } from "@/lib/footer-links";
 import { BASE_URL, ORGANIZATION_ID, jsonLd } from "@/lib/business-schema";
@@ -16,7 +15,7 @@ export const metadata = {
 const faqs = [
   {
     q: "What is Compounding Wins?",
-    a: "Compounding Wins is a London-based digital marketing agency run by Matthew Boyle, who has over 20 years' experience. It helps businesses get found online and turn that visibility into leads and sales. Alongside client work, the site has free guides and tools you can use yourself.",
+    a: "It's my digital marketing agency, based in London. I'm Matthew Boyle, I have 20 years' experience, and I help businesses get found online and turn that visibility into leads and sales. Alongside client work, I write free guides and build free tools you can use yourself.",
   },
   {
     q: "What services do you offer?",
@@ -77,32 +76,25 @@ const faqSchema = {
 
 export default function FAQPage() {
   return (
-    <div className="bg-paper text-ink">
+    <Page>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(faqSchema)} />
-      <Navbar />
-      <PageHero
-        eyebrow="FAQ"
-        title={<>Frequently asked <em>questions</em></>}
-        intro={<>Everything you need to know about working with Compounding Wins.</>}
-      />
-      <main className="max-w-[760px] mx-auto px-7 md:px-12 py-14 md:py-20">
-
-        <div className="flex flex-col gap-3 mb-12">
+      <div className="wrap band">
+        <PageHead title="Frequently asked questions" intro="Everything you need to know about working with me." />
+        <div className="article qa">
           {faqs.map((faq) => (
-            <div key={faq.q} className="border border-border rounded-[14px] px-6 py-5 hover:border-border-strong transition-colors">
-              <h2 className="text-[14px] font-medium text-ink mb-2">{faq.q}</h2>
-              <p className="text-[13.5px] text-mid leading-[1.7]">{faq.a}</p>
+            <div key={faq.q}>
+              <h2>{faq.q}</h2>
+              <p>{faq.a}</p>
             </div>
           ))}
         </div>
-      </main>
-      <CtaBand
-        title={<>Still have a question?</>}
-        body={<>Book a free call or send a message, and I&apos;ll get back to you within one working day.</>}
+      </div>
+      <Closer
+        title="Still have a question?"
+        body="Book a free call or send a message, and I'll get back to you within one working day."
         href="/contact"
         label="Get in touch"
       />
-      <Footer />
-    </div>
+    </Page>
   );
 }

@@ -12,8 +12,7 @@ export default function Page() {
   return (
     <ToolLayout
       slug="question-finder"
-      wide
-      title={<>Question &amp; topic <em>finder</em></>}
+      title={<>Question &amp; topic finder</>}
       intro={<>Type a problem or product and see the questions and long, specific searches people actually type into Google and YouTube in the UK, grouped and ready to export.</>}
       privacyNote={null}
       steps={[

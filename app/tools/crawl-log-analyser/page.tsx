@@ -12,8 +12,7 @@ export default function Page() {
   return (
     <ToolLayout
       slug="crawl-log-analyser"
-      wide
-      title={<>Crawl log analyser <em>for Google &amp; AI bots</em></>}
+      title={<>Crawl log analyser for Google &amp; AI bots</>}
       intro={<>Upload your server access log to see which pages Googlebot and the AI crawlers (GPTBot, ClaudeBot, PerplexityBot and more) visit, how often, and where they hit errors or redirects.</>}
       privacyNote="Your log file is read in your browser and never uploaded. Logs contain visitors' IP addresses, so this matters."
       steps={[

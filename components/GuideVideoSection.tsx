@@ -33,15 +33,11 @@ export default function GuideVideoSection({ video }: { video: GuideVideo }) {
   };
 
   return (
-    <section className="mb-12" aria-labelledby="guide-video">
+    <section id="guide-video" className="guide-video" aria-label="Watch the video">
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(schema).replace(/</g, "\\u003c") }}
       />
-      {/* A label, not a heading: the tips below belong to the guide's own H2, not to this video. */}
-      <p id="guide-video" className="text-[11px] font-medium tracking-[0.08em] text-accent-dark uppercase mb-3">
-        Watch the video
-      </p>
       <VideoPlayer
         youtubeId={video.youtubeId}
         title={video.title}
@@ -49,14 +45,9 @@ export default function GuideVideoSection({ video }: { video: GuideVideo }) {
         durationLabel={video.durationLabel}
         chapters={chapters}
         caption={
-          <p className="text-[14px] text-mid leading-[1.6] mt-3">
-            <span className="font-semibold text-ink">{video.title}.</span>{" "}
-            <a
-              href={watchUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="text-accent-dark underline underline-offset-2 hover:opacity-80 whitespace-nowrap"
-            >
+          <p>
+            <strong>{video.title}.</strong>{" "}
+            <a href={watchUrl} target="_blank" rel="noopener noreferrer">
               Watch on YouTube<span className="sr-only"> (opens in a new tab)</span>
             </a>
           </p>

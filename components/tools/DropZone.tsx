@@ -28,11 +28,11 @@ export default function DropZone({
         const files = Array.from(e.dataTransfer.files ?? []);
         if (files.length) onFiles(multiple ? files : files.slice(0, 1));
       }}
-      className={`rounded-[16px] border-2 border-dashed px-4 py-8 sm:py-10 text-center transition-colors ${over ? "border-accent bg-accent-light" : "border-border-strong bg-white"}`}
+      className={` border-2 border-dashed px-4 py-8 sm:py-10 text-center transition-colors ${over ? "border-accent bg-accent-light" : "border-border-strong bg-white"}`}
     >
-      <p className="font-heading font-bold text-[17px] text-ink">{title}</p>
-      {hint && <p className="text-[13px] text-muted mt-1">{hint}</p>}
-      <button type="button" className="btn-light inline-flex px-4 py-2.5 text-[14px] mt-4" onClick={() => ref.current?.click()}>
+      <p className="font-semibold text-[18px] text-ink">{title}</p>
+      {hint && <p className="text-[16px] text-muted mt-1">{hint}</p>}
+      <button type="button" className="site-btn mt-4" onClick={() => ref.current?.click()}>
         Choose {multiple ? "files" : "a file"}
       </button>
       <input

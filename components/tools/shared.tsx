@@ -61,7 +61,7 @@ export function CodeOutput({ title, code, filename }: { title: string; code: str
   return (
     <div className="mt-4">
       <div className="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <p className="text-[13px] font-semibold text-ink">{title}</p>
+        <p className="text-[16px] font-semibold text-ink">{title}</p>
         <div className="flex gap-2">
           <CopyButton text={code} />
           {filename && (

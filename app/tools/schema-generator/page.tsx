@@ -12,7 +12,7 @@ export default function Page() {
   return (
     <ToolLayout
       slug="schema-generator"
-      title={<>Local business <em>schema generator</em></>}
+      title={<>Local business schema generator</>}
       intro={<>Fill in your details once and get ready-to-paste website sections (prices, services, hours, address and map, team, trust footer) with matching schema that Google and AI tools can read.</>}
       steps={[
         { title: "Fill in your details", body: "Pick your type of business and add your address, hours, services and prices. Skip anything that doesn't apply. It's saved in your browser so you can come back to it." },

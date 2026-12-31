@@ -1,111 +1,51 @@
 "use client";
 
-import { useRef, useState } from "react";
-import type { TipImage } from "@/lib/tip-image";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 
-// Swipeable, Instagram-style image carousel for tips with two or more images.
-//
-// Why CSS scroll-snap instead of a carousel library: swiping on phones is the browser's own native
-// scroll (smooth, no extra JavaScript to download), and every image + caption is real HTML in the
-// page from the start, so Google and AI tools can read all of them, not just the first slide.
-// The JavaScript here only powers the arrows, dots and "1 / 4" counter.
-export default function TipImageCarousel({ images, tipTitle }: { images: TipImage[]; tipTitle: string }) {
-  const trackRef = useRef<HTMLDivElement>(null);
-  const [active, setActive] = useState(0);
-  const total = images.length;
+// A row of images to swipe through. Swiping is the browser's own scrolling, & every image & caption
+// is in the page from the start, so Google & AI tools can read all of them. The JavaScript here only
+// runs the Previous & Next buttons, which are left out when everything already fits.
+export default function TipImageCarousel({ label, children }: { label: string; children: ReactNode }) {
+  const rowRef = useRef<HTMLDivElement>(null);
+  const [state, setState] = useState({ fits: false, start: true, end: false });
 
-  function goTo(index: number) {
-    const track = trackRef.current;
-    if (!track) return;
-    const target = Math.max(0, Math.min(total - 1, index));
-    track.scrollTo({ left: target * track.clientWidth, behavior: "smooth" });
+  function measure() {
+    const row = rowRef.current;
+    if (!row) return;
+    const furthest = row.scrollWidth - row.clientWidth;
+    setState({ fits: furthest < 2, start: row.scrollLeft < 2, end: row.scrollLeft > furthest - 2 });
   }
 
-  function handleScroll() {
-    const track = trackRef.current;
-    if (!track || track.clientWidth === 0) return;
-    setActive(Math.round(track.scrollLeft / track.clientWidth));
-  }
+  useEffect(() => {
+    const row = rowRef.current;
+    if (!row) return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(row);
+    return () => observer.disconnect();
+  }, []);
 
-  const arrowClass =
-    "absolute top-1/2 -translate-y-1/2 z-10 hidden sm:flex items-center justify-center w-9 h-9 rounded-full bg-paper text-ink border border-border-strong hover:bg-white transition";
+  // Moves to the next image that starts beyond the left edge, or back to the one before it.
+  function move(direction: 1 | -1) {
+    const row = rowRef.current;
+    if (!row) return;
+    const starts = [...row.children].map((el) => (el as HTMLElement).offsetLeft - (row.children[0] as HTMLElement).offsetLeft);
+    const target =
+      direction === 1 ? starts.find((x) => x > row.scrollLeft + 2) : starts.findLast((x) => x < row.scrollLeft - 2);
+    if (target === undefined) return;
+    const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    row.scrollTo({ left: target, behavior: still ? "auto" : "smooth" });
+  }
 
   return (
-    <div className="mt-5 max-w-[720px]" role="region" aria-roledescription="carousel" aria-label={`Images for: ${tipTitle}`}>
-      <div className="relative">
-        <div
-          ref={trackRef}
-          onScroll={handleScroll}
-          tabIndex={0}
-          aria-label="Swipe or use the arrow keys to see more images"
-          className="flex overflow-x-auto snap-x snap-mandatory rounded-[14px] border border-border bg-surface focus:outline-none focus-visible:ring-2 focus-visible:ring-accent [scrollbar-width:none] [&::-webkit-scrollbar]:hidden"
-        >
-          {images.map((img, i) => (
-            <figure
-              key={img.url}
-              role="group"
-              aria-roledescription="slide"
-              aria-label={`Image ${i + 1} of ${total}`}
-              className="w-full shrink-0 snap-center flex items-center justify-center"
-            >
-              {/* Plain <img> so animated GIFs keep playing. object-contain keeps the whole image visible;
-                  any spare space shows the flat surface colour, like Instagram's letterboxing. */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img
-                src={img.url}
-                alt={img.alt || `${tipTitle}, image ${i + 1}`}
-                loading="lazy"
-                decoding="async"
-                className="block w-auto h-auto max-w-full max-h-[560px] md:max-h-[720px] object-contain"
-              />
-            </figure>
-          ))}
+    <div role="region" aria-roledescription="carousel" aria-label={label}>
+      <div ref={rowRef} onScroll={measure} tabIndex={0} aria-label="Images. Swipe or use the arrow keys to see more." role="group" className="image-row">
+        {children}
+      </div>
+      {!state.fits && (
+        <div className="image-row-buttons">
+          <button type="button" onClick={() => move(-1)} disabled={state.start} className="plain-btn">Previous image</button>
+          <button type="button" onClick={() => move(1)} disabled={state.end} className="plain-btn">Next image</button>
         </div>
-
-        <p className="absolute top-3 right-3 z-10 rounded-full bg-ink text-paper text-xs font-medium px-2.5 py-1" aria-live="polite">
-          {active + 1} / {total}
-        </p>
-
-        {active > 0 && (
-          <button type="button" onClick={() => goTo(active - 1)} className={`${arrowClass} left-3`}>
-            <span className="sr-only">Previous image</span>
-            <svg aria-hidden="true" viewBox="0 0 20 20" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5">
-              <path d="M12.5 4.5 7 10l5.5 5.5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </button>
-        )}
-        {active < total - 1 && (
-          <button type="button" onClick={() => goTo(active + 1)} className={`${arrowClass} right-3`}>
-            <span className="sr-only">Next image</span>
-            <svg aria-hidden="true" viewBox="0 0 20 20" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="2.5">
-              <path d="M7.5 4.5 13 10l-5.5 5.5" strokeLinecap="round" strokeLinejoin="round" />
-            </svg>
-          </button>
-        )}
-      </div>
-
-      <div className="flex justify-center gap-1.5 mt-3">
-        {images.map((img, i) => (
-          <button
-            key={img.url}
-            type="button"
-            onClick={() => goTo(i)}
-            aria-current={i === active ? "true" : undefined}
-            className="p-1"
-          >
-            <span className="sr-only">Show image {i + 1} of {total}</span>
-            <span aria-hidden="true" className={`block w-2 h-2 rounded-full transition ${i === active ? "bg-accent" : "bg-border-strong"}`} />
-          </button>
-        ))}
-      </div>
-
-      {/* Every caption is in the HTML (crawlable); only the current slide's one is shown. */}
-      {images.map((img, i) =>
-        img.caption ? (
-          <p key={img.url} className={`text-[13px] text-muted italic mt-2 ${i === active ? "" : "hidden"}`}>
-            {img.caption}
-          </p>
-        ) : null
       )}
     </div>
   );

@@ -29,10 +29,10 @@ const LEVEL: Record<Level, { text: string; cls: string }> = {
 function Row({ level, title, children }: { level: Level; title: string; children?: React.ReactNode }) {
   return (
     <li className="py-3 flex gap-3">
-      <span className={`flex-shrink-0 h-fit rounded-full text-[11px] font-semibold uppercase tracking-[0.06em] px-2 py-0.5 ${LEVEL[level].cls}`}>{LEVEL[level].text}</span>
+      <span className={`flex-shrink-0 h-fit text-[15px] font-semibold px-2 py-0.5 ${LEVEL[level].cls}`}>{LEVEL[level].text}</span>
       <div className="min-w-0">
-        <p className="text-[14.5px] font-semibold text-ink">{title}</p>
-        {children && <div className="text-[13.5px] text-mid leading-[1.55] mt-0.5 [overflow-wrap:anywhere]">{children}</div>}
+        <p className="text-[17px] font-semibold text-ink">{title}</p>
+        {children && <div className="text-[16px] text-mid leading-[1.55] mt-0.5 [overflow-wrap:anywhere]">{children}</div>}
       </div>
     </li>
   );
@@ -78,10 +78,10 @@ export default function WebsiteChecker() {
         <>
           <section className={card} aria-labelledby="wc-serp">
             <h2 id="wc-serp" className={h2}>How it could look in Google</h2>
-            <div className="mt-4 rounded-[12px] border border-border p-4 max-w-[600px] bg-white">
-              <p className="text-[12px] text-mid truncate">{host}{path !== "/" ? ` › ${path.split("/").filter(Boolean).join(" › ")}` : ""}</p>
+            <div className="mt-4 border border-border p-4 max-w-[600px] bg-white">
+              <p className="text-[15px] text-mid truncate">{host}{path !== "/" ? ` › ${path.split("/").filter(Boolean).join(" › ")}` : ""}</p>
               <p className="text-[19px] leading-[1.3] text-accent-dark mt-1 line-clamp-2">{r.title || "(no title)"}</p>
-              <p className="text-[13.5px] text-mid mt-1 line-clamp-2">{r.description || r.textSample.slice(0, 155) || "(no description)"}</p>
+              <p className="text-[16px] text-mid mt-1 line-clamp-2">{r.description || r.textSample.slice(0, 155) || "(no description)"}</p>
             </div>
             <ul className="divide-y divide-border mt-3">
               <Row level={!r.title ? "bad" : r.title.length > 65 || r.title.length < 20 ? "warn" : "good"} title={`Title: ${r.title ? `${r.title.length} characters` : "missing"}`}>
@@ -115,7 +115,7 @@ export default function WebsiteChecker() {
 
           <section className={card} aria-labelledby="wc-content">
             <h2 id="wc-content" className={h2}>What crawlers can read without JavaScript</h2>
-            <p className="text-[14px] text-mid mt-2">Most AI crawlers don&apos;t run JavaScript, so anything added by scripts after the page loads is invisible to them.</p>
+            <p className="text-[17px] text-mid mt-2">Most AI crawlers don&apos;t run JavaScript, so anything added by scripts after the page loads is invisible to them.</p>
             <ul className="divide-y divide-border mt-3">
               <Row level={r.appShell ? "bad" : r.words < 150 ? "warn" : "good"} title={`${r.words.toLocaleString()} words of text in the raw HTML`}>
                 {r.appShell ? "The page looks like it's built with JavaScript and is almost empty without it. Ask your developer about server-side rendering." : r.words < 150 ? "Not much text. Pages that answer questions in detail are more likely to be used by AI tools." : "Good, the content is in the HTML."}
@@ -136,8 +136,8 @@ export default function WebsiteChecker() {
             </ul>
             {r.headings.length > 0 && (
               <details className="mt-3">
-                <summary className="cursor-pointer text-[14px] font-semibold text-accent-dark">Heading outline ({r.headings.length})</summary>
-                <ul className="mt-2 text-[13px] text-ink space-y-1">
+                <summary className="cursor-pointer text-[17px] font-semibold text-accent-dark">Heading outline ({r.headings.length})</summary>
+                <ul className="mt-2 text-[16px] text-ink space-y-1">
                   {r.headings.map((h, i) => <li key={i} style={{ paddingLeft: (h.level - 1) * 14 }}><span className="text-muted">H{h.level}</span> {h.text}</li>)}
                 </ul>
               </details>
@@ -186,15 +186,15 @@ export default function WebsiteChecker() {
                 {r.og.image ? null : <>Links shared on WhatsApp, Facebook and LinkedIn will show no picture. <a className="text-accent-dark underline" href="/tools/social-image-resizer">Make a 1200 × 630 image</a></>}
               </Row>
             </ul>
-            <div className="mt-4 max-w-[480px] rounded-[12px] border border-border overflow-hidden bg-white">
+            <div className="mt-4 max-w-[480px] border border-border overflow-hidden bg-white">
               {r.og.image && /^https:/.test(r.og.image) && (
                 // eslint-disable-next-line @next/next/no-img-element
                 <img src={r.og.image} alt="" className="w-full aspect-[1.91/1] object-cover bg-surface" referrerPolicy="no-referrer" />
               )}
               <div className="p-3 bg-surface">
-                <p className="text-[12px] text-muted uppercase">{host}</p>
-                <p className="text-[15px] font-semibold text-ink line-clamp-2">{r.og.title || r.title || "(no title)"}</p>
-                <p className="text-[13px] text-mid line-clamp-2">{r.og.description || r.description || ""}</p>
+                <p className="text-[15px] text-muted">{host}</p>
+                <p className="text-[17px] font-semibold text-ink line-clamp-2">{r.og.title || r.title || "(no title)"}</p>
+                <p className="text-[16px] text-mid line-clamp-2">{r.og.description || r.description || ""}</p>
               </div>
             </div>
           </section>
