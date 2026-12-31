@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@import "./site.css";
 
 /* Font: Sora for everything. `font-heading` is the same family, kept as its own
    token so headings can be re-pointed later without touching body text. */

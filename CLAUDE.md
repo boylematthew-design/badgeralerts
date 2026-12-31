@@ -6,13 +6,13 @@ This site is Matthew Boyle's personal digital marketing agency, blog, and tools 
 
 It started life as **BadgerAlerts**, an AI-powered digital marketing monitoring SaaS (a tool that watches a user's website and fires alerts across SEO, social, competitors, content, and paid media). That product didn't take off as a standalone SaaS, so as of August 2026 it was pivoted into Matthew's agency site. The original monitoring tool still exists and works — it now lives under **`/tools`** as one offering of the agency ("Website Monitoring Tool"), rather than being the whole site. In October 2026 the site moved to **`compoundingwins.com`** (canonical: `https://www.compoundingwins.com`) and all BadgerAlerts branding became **Compounding Wins**. `badgeralerts.live` 308-redirects to the new domain via `next.config.ts`. The database `site` key for guides is still `"badgeralerts"` (see `lib/sites.ts`) — that's intentional, don't rename it.
 
-Header nav: **Blog / Services / Case studies / Tools / Consulting**, plus a LinkedIn icon (links to `https://www.linkedin.com/in/mattboyle3/`) and a "Work with me" button (links to `/contact`) in the top right.
+Header nav: **Services / Guides / Tools** (dropdowns), **Case studies / About**, plus a "Book a call" button (`/book`) in the top right.
 
 The full original project plan is saved at `prototype/projectplan.pdf` (describes the pre-pivot SaaS build — still useful background on how `/tools`, `/admin`, and the alert-scheduling system work).
 
 ## Shared data & components
 
-- **Footer links** — stored once in `lib/footer-links.ts`. Both `components/Footer.tsx` (homepage) and `components/DashboardFooter.tsx` (dashboard) import from it. To add/change/remove a footer link, **only edit `lib/footer-links.ts`** — never edit the footer components directly for link changes.
+- **Footer links** — stored once in `lib/footer-links.ts`. `components/Footer.tsx` (public site) uses `siteFooterLinks` and `components/DashboardFooter.tsx` (dashboard) uses `footerLinks`. To add/change/remove a footer link, **only edit `lib/footer-links.ts`** — never edit the footer components directly for link changes.
 - **Sitemap lastmod dates — bump them in the same commit as the change.** Code-built pages keep their "last changed" date by hand, and the sitemap (`app/sitemap.ts`) gives it to Google. Whenever a change alters what a visitor reads or uses on one of these pages, set its date to today:
   - A tool (`app/tools/<slug>`, `components/tools/<slug>`) → that tool's `updated` in `lib/tools.ts`. A new tool gets today's date.
   - Matthew's profile (`lib/team.ts` intro, bios, experience) → `updated` on that person in `lib/team.ts`.
@@ -79,14 +79,21 @@ Every page and component must work on mobile, tablet, and desktop. This is not o
 
 ## Design system
 
-- Brand: **Compounding Wins** (agency name, header/footer, titles). Matthew Boyle is the person — bylines, bio, photo.
-- Logo: `components/Logo.tsx` — four rising bars + "compounding**wins**" wordmark. `variant="dark"` on Ink backgrounds.
-- Font: Sora via `next/font/google` (`font-sans` and `font-heading`). 800 + `tracking-[-0.04em]` for the wordmark and big headings, 700 for subheadings, 400–500 for body. No light (300) weights.
-- Colours: tokens in `app/globals.css` only — never hard-code hex. Ink `#0E1A14`, Paper `#F5F4EE`, Green `accent` `#0B7A45`, Lime `lime` `#C5F05A` (dark backgrounds ONLY, never text on light), `muted-dark` `#B9C2BC` (secondary text on dark), `muted` `#5C6660` (secondary text on light).
-- Buttons: `btn-light` (Green, white text) on light sections; `btn-dark` (Lime, Ink text) on dark sections.
-- Layout: bold, minimal, lots of whitespace. Flat colour — no gradients, no drop shadows, no emoji. Alternate dark (Ink) and light (Paper) sections; inner pages use `components/PageHero.tsx` (dark intro) and `components/CtaBand.tsx` (dark CTA).
-- Contrast: every text/background pair must pass WCAG AA (4.5:1 body, 3:1 large). Ratios are noted next to the tokens.
-- Icons/social: `app/icon.svg`, `app/apple-icon.png`, `app/favicon.ico`, `app/opengraph-image.png` (+ `twitter-image.png`).
+**Two designs live side by side.** The public site uses the December 2026 redesign; admin, dashboard, login & signup keep the older Sora design. Public styles are all scoped to `.site`, so neither can affect the other. Being rolled out on the `redesign` branch: pages not yet restyled still use the old classes in their body. The brief is in `redesign/REDESIGN.md`.
+
+Public site:
+- Styles: `app/site.css` only. Wrap pages in `siteClass` from `components/site/fonts.ts`. Shared pieces are in `components/site/`.
+- Fonts, self-hosted from `app/fonts`: Barlow Condensed 600/700 for headings, Source Sans 3 for everything else. Nothing under 15px.
+- Colours: ink `#16201B`, soft `#48544D` (secondary text), green `#0B7A45` (links, buttons), dark green `#075232` (hover), line `#CFD6D1`, tint `#EDF3EF` (alternate bands), white page. `#F0B400` is for the focus ring only.
+- Structure comes from headings, thin rules & white space. 4px corners on buttons & fields, square elsewhere. One solid button (`site-btn`) per section; a second action is a text link.
+- The four rising bars (`components/site/Bars.tsx`) appear in the logo, beside homepage section headings & next to Matthew's photo. Nowhere else.
+- Don't add: cream backgrounds, coloured words in headlines, small capitals above headings, icon cards, pill labels, outlined buttons beside filled ones, "→" on links, scroll or hover animation, gradients, shadows, emoji.
+- Header menus, short names & grouping of guides/services: `lib/site-groups.ts`. Tool short names: `lib/tools.ts`. Public footer: `siteFooterLinks` in `lib/footer-links.ts`.
+
+Admin, dashboard, login & signup:
+- Sora, `components/Logo.tsx`, tokens in `app/globals.css`, `btn-light` / `btn-dark`. Leave as they are.
+
+Both: every text/background pair must pass WCAG AA (4.5:1 body, 3:1 large). Icons: `app/icon.svg`, `app/apple-icon.png`, `app/favicon.ico`.
 
 ## How to work with this user
 

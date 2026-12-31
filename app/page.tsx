@@ -6,11 +6,15 @@ import Image from "next/image";
 import Link from "next/link";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
-import CtaBand from "@/components/CtaBand";
 import GoogleReviews from "@/components/GoogleReviews";
-import CaseStudyCards from "@/components/CaseStudyCards";
-import { CASE_STUDIES } from "@/lib/case-studies";
-import { guidePath } from "@/lib/blog-guides";
+import ContactForm from "@/components/site/ContactForm";
+import SectionHead from "@/components/site/SectionHead";
+import { siteClass } from "@/components/site/fonts";
+import { BUSINESS_PHONE } from "@/lib/footer-links";
+import { GUIDE_PRICES } from "@/lib/guide-pricing";
+import { HOMEPAGE_FEATURED_GUIDE, HOMEPAGE_GUIDES } from "@/lib/site-groups";
+import { getSiteNav } from "@/lib/site-nav";
+import { TOOLS } from "@/lib/tools";
 import { jsonLd, professionalServiceSchema } from "@/lib/business-schema";
 
 export const metadata = {
@@ -21,42 +25,10 @@ export const metadata = {
   ...shareMeta(HOMEPAGE_SHARE_IMAGE),
 };
 
-const LINKEDIN_URL = "https://www.linkedin.com/in/mattboyle3/";
+const formatDate = (date: string) =>
+  new Date(date).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "Europe/London" });
 
-// ── What I do — services teaser ─────────────────────────────────
-const services = [
-  {
-    heading: "SEO & technical audits",
-    body: "Technical fixes, content gaps, and the changes that actually move rankings.",
-    icon: (
-      <>
-        <circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" strokeWidth="2" />
-        <path fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" d="m20 20-3.5-3.5" />
-      </>
-    ),
-  },
-  {
-    heading: "Paid media",
-    body: "Campaign strategy across Google, Meta, and Reddit Ads, built around your budget.",
-    icon: (
-      <path fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" d="M16 5a4 4 0 0 0-7 3v3H6m0 0h9M6 11v4a3 3 0 0 1-2 3h13" />
-    ),
-  },
-  {
-    heading: "Content strategy",
-    body: "Content plans based on what your customers are actually searching for.",
-    icon: (
-      <path fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" d="M12 19 6.5 22l1.5-6 11-11 4 4-11 11-4-2z" />
-    ),
-  },
-  {
-    heading: "Website monitoring",
-    body: "A free tool that scans your site and emails you alerts when something needs attention.",
-    icon: (
-      <path fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" d="M13 2 3 14h9l-1 8 10-12h-9l1-8z" />
-    ),
-  },
-];
+const tipLabel = (count = 0) => `${count} tip${count === 1 ? "" : "s"}`;
 
 export default async function Home() {
   const cookieStore = await cookies();
@@ -70,200 +42,184 @@ export default async function Home() {
   } = await supabase.auth.getUser();
   if (user) redirect("/dashboard");
 
-  // All published guides are fetched (not just the 6 shown) so child guides can build their
-  // /blog/{parent}/{child} address from their parent's slug.
-  const { data: allGuides } = await supabase
-    .from("guides")
-    .select("id, title, slug, parent_id, description, tips(count)")
-    .eq("site", "badgeralerts")
-    .eq("published", true)
-    .order("created_at", { ascending: false });
-  const guides = allGuides?.slice(0, 6);
+  // Which guides show here, & every short name, is set in lib/site-groups.ts.
+  const { guideGroups, serviceGroups, guideCount } = await getSiteNav();
+  const guides = guideGroups.flatMap((group) => group.items);
+  const featured = guides.find((g) => g.slug === HOMEPAGE_FEATURED_GUIDE.slug);
+  const moreGuides = HOMEPAGE_GUIDES.flatMap((slug) => guides.find((g) => g.slug === slug) ?? []);
 
   return (
-    <div className="bg-paper text-ink">
+    <div className={siteClass}>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(professionalServiceSchema())} />
       <Navbar />
-
-      {/* ── HERO ──────────────────────────────────────────────────── */}
-      <section className="pb-16 md:pb-24">
-        <div className="max-w-[1120px] mx-auto px-7 md:px-12 pt-16 md:pt-[100px]">
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-14 lg:gap-20 items-center">
-            {/* Left: copy + CTAs */}
-            <div>
-              <div className="text-[11px] font-medium tracking-[0.08em] text-muted uppercase mb-4">
-                Digital Marketing Consultant
-              </div>
-              <h1 className="font-heading font-extrabold tracking-[-0.04em] text-[32px] sm:text-[44px] lg:text-[54px] leading-[1.06] text-ink mb-5">
-                Grow your business with{" "}
-                <em className="not-italic text-accent">marketing that works</em>
-              </h1>
-              <p className="text-[16px] md:text-[18px] text-mid leading-[1.6] mb-9 max-w-[460px]">
-                I&apos;m Matthew Boyle — over 20 years in digital marketing. SEO, paid media,
-                content strategy, and consulting, plus free guides and tools to help you do it
-                yourself.
-              </p>
-              <div className="flex flex-wrap items-center gap-3">
-                <Link
-                  href="/contact"
-                  className="btn-light text-[14px] px-6 py-3 active:translate-y-px"
-                >
-                  Work with me
-                </Link>
-                <Link
-                  href="/blog"
-                  className="text-[14px] text-ink font-semibold px-6 py-3 rounded-[8px] border border-border-strong hover:border-ink transition-colors"
-                >
-                  Read the free guides
-                </Link>
-              </div>
-            </div>
-
-            {/* Right: photo */}
-            <div className="flex flex-col items-center lg:items-end">
-              <div className="w-full max-w-[360px] border border-border rounded-[20px] p-3 bg-white">
-                <Image
-                  src="/matthew-boyle.png"
-                  alt="Matthew Boyle"
-                  width={480}
-                  height={480}
-                  priority
-                  className="w-full aspect-square object-cover rounded-[14px]"
-                />
-              </div>
-              <div className="w-full max-w-[360px] flex items-center justify-between mt-4">
-                <div>
-                  <p className="text-[14px] font-medium text-ink">Matthew Boyle</p>
-                  <p className="text-[12.5px] text-muted">London, UK</p>
-                </div>
-                <a
-                  href={LINKEDIN_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[13px] text-accent-dark font-medium hover:underline underline-offset-2"
-                >
-                  View LinkedIn →
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── WHAT I DO ─────────────────────────────────────────────── */}
-      <section className="bg-ink text-paper">
-      <div className="max-w-[1120px] mx-auto px-7 md:px-12 py-16 md:py-24">
-        <div className="flex items-end justify-between gap-4 mb-3.5 flex-wrap">
+      <main>
+        <section className="wrap hero">
           <div>
-            <div className="text-[11px] font-semibold tracking-[0.08em] text-muted-dark uppercase mb-3">
-              What I do
+            <h1>Digital marketing consultant in London</h1>
+            <p className="hero-intro">
+              I’m Matthew Boyle. I help businesses get found on Google, on Google Maps & in AI answers like
+              ChatGPT. You work with me directly, & I write up what I learn in free guides.
+            </p>
+            <div className="hero-actions">
+              <Link href="#contact" className="site-btn">Work with me</Link>
+              <Link href="/blog" className="tap">Read the guides</Link>
             </div>
-            <h2 className="font-heading font-extrabold tracking-[-0.04em] text-[32px] md:text-[40px] leading-[1.1] text-paper">
-              Everything that grows{" "}
-              <em className="not-italic text-lime">your business</em>
-            </h2>
           </div>
-          <Link
-            href="/services"
-            className="text-[14px] text-lime font-semibold hover:underline underline-offset-2 flex-shrink-0"
-          >
-            View all services →
-          </Link>
-        </div>
-        <p className="text-[15px] md:text-[16px] text-muted-dark leading-[1.6] max-w-[520px] mb-12">
-          From hands-on consulting to free tools you can use right now.
-        </p>
-
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
-          {services.map((item) => (
-            <div
-              key={item.heading}
-              className="border border-line-dark rounded-[14px] px-6 py-7 hover:border-lime transition-colors"
-            >
-              <div className="w-9 h-9 rounded-[9px] bg-lime text-ink flex items-center justify-center mb-4">
-                <svg width="16" height="16" viewBox="0 0 24 24" aria-hidden="true">
-                  {item.icon}
-                </svg>
+          <div className="hero-photo">
+            <svg viewBox="0 0 390 340" aria-hidden="true">
+              <path fill="var(--color-ink)" d="M242 262h28v78h-28zM282 206h28v134h-28zM322 124h28v216h-28z" />
+              <path fill="var(--color-accent)" d="M362 0h28v340h-28z" />
+            </svg>
+            <div className="hero-ring">
+              <div className="hero-crop">
+                <Image src="/matthew-boyle.png" alt="Matthew Boyle" width={1686} height={1244} sizes="605px" priority />
               </div>
-              <h3 className="text-[15px] font-bold text-paper tracking-[-0.02em] mb-2">
-                {item.heading}
-              </h3>
-              <p className="text-[13.5px] text-muted-dark leading-[1.6]">{item.body}</p>
             </div>
-          ))}
-        </div>
-      </div>
-      </section>
-
-      {/* ── CASE STUDIES: proof straight after the services ───────────── */}
-      <div className="max-w-[1120px] mx-auto px-7 md:px-12 pt-16 md:pt-24">
-        <CaseStudyCards studies={CASE_STUDIES} className="" />
-      </div>
-
-      {/* ── GOOGLE REVIEWS (hidden until set up, see lib/google-reviews.ts) ── */}
-      <GoogleReviews />
-
-      {/* ── FREE GUIDES ───────────────────────────────────────────── */}
-      {guides && guides.length > 0 && (
-        <section className="max-w-[1120px] mx-auto px-7 md:px-12 py-16 md:py-24">
-          <div className="flex items-end justify-between gap-4 mb-3.5 flex-wrap">
-            <div>
-              <div className="text-[11px] font-medium tracking-[0.08em] text-muted uppercase mb-3">
-                Free guides
-              </div>
-              <h2 className="font-heading font-extrabold tracking-[-0.04em] text-[32px] md:text-[40px] leading-[1.1]">
-                Practical tips,{" "}
-                <em className="not-italic text-accent">no fluff</em>
-              </h2>
-            </div>
-            <Link
-              href="/blog"
-              className="text-[14px] text-accent-dark font-semibold hover:underline underline-offset-2 flex-shrink-0"
-            >
-              View all guides →
-            </Link>
-          </div>
-          <p className="text-[15px] md:text-[16px] text-mid leading-[1.6] max-w-[520px] mb-12">
-            In-depth guides, each made up of practical tips added regularly.
-          </p>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
-            {guides.map((guide) => {
-              const tipCount = (guide.tips as unknown as { count: number }[])?.[0]?.count ?? 0;
-              return (
-                <Link
-                  key={guide.id}
-                  href={guidePath(guide, allGuides ?? [])}
-                  className="group block bg-white border border-border rounded-[16px] px-6 py-6 hover:border-accent transition-colors"
-                >
-                  <div className="flex items-center justify-between gap-4">
-                    <h3 className="font-heading font-bold tracking-[-0.03em] text-[18px] md:text-[20px] text-ink group-hover:text-accent-dark transition-colors">
-                      {guide.title}
-                    </h3>
-                    <span className="text-[12px] text-muted flex-shrink-0">
-                      {tipCount} tip{tipCount !== 1 ? "s" : ""}
-                    </span>
-                  </div>
-                  {guide.description && (
-                    <p className="text-[13.5px] text-mid leading-[1.6] mt-2">
-                      {guide.description}
-                    </p>
-                  )}
-                </Link>
-              );
-            })}
           </div>
         </section>
-      )}
 
-      {/* ── CTA ───────────────────────────────────────────────────── */}
-      <CtaBand
-        title={<>Let&apos;s grow <em>your business</em></>}
-        body={<>Tell me about your business and what you&apos;re trying to achieve.</>}
-        href="/contact"
-        label="Work with me"
-      />
+        <section className="band band-tint" aria-labelledby="guides">
+          <div className="wrap">
+            <SectionHead title="Guides" id="guides" link={{ href: "/blog", label: `All ${guideCount} guides` }} />
+            <div className="cols cols-guides">
+              {featured && (
+                <article className="lead-guide">
+                  {featured.updatedAt && (
+                    <p className="soft" style={{ margin: 0 }}>
+                      Updated <time dateTime={featured.updatedAt.slice(0, 10)}>{formatDate(featured.updatedAt)}</time>
+                    </p>
+                  )}
+                  <h3><Link href={featured.href}>{featured.name}</Link></h3>
+                  <p>{tipLabel(featured.tips)} {HOMEPAGE_FEATURED_GUIDE.blurb}</p>
+                  <Link href={featured.href} className="tap">{HOMEPAGE_FEATURED_GUIDE.linkLabel}</Link>
+                </article>
+              )}
+              <ul className="rows">
+                {moreGuides.map((guide) => (
+                  <li key={guide.slug}>
+                    <Link href={guide.href}>{guide.name}</Link>
+                    <span>{tipLabel(guide.tips)}</span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </div>
+        </section>
 
+        <section className="band" aria-labelledby="case-studies">
+          <div className="wrap">
+            <SectionHead title="Case studies" id="case-studies" link={{ href: "/case-studies", label: "All case studies" }} />
+            <div className="cols cols-cases">
+              <article className="lead-case">
+                <h3>How a new art hanging business reached the top of Google Maps</h3>
+                <p>
+                  Gallows Pole hangs art & mirrors in homes & galleries across London. It launched in October 2024. I
+                  built a page for each job people search for, published prices, matched up its directory listings &
+                  helped it ask every customer for a review.
+                </p>
+                <ul className="results">
+                  <li>Top local result for “art hanging in London”</li>
+                  <li>5.0 Google rating</li>
+                  <li>ChatGPT’s first recommendation</li>
+                </ul>
+                <Link href="/case-studies/gallows-pole" className="tap">Read the Gallows Pole case study</Link>
+              </article>
+              <div className="grid content-start gap-[26px]">
+                <article>
+                  <h3>Museum Standard</h3>
+                  <p>SEO advice for a museum installation company: keywords, page layout & building up reviews.</p>
+                  <Link href="/case-studies/museum-standard" className="tap">Read the Museum Standard case study</Link>
+                </article>
+                <article>
+                  <h3>GoingOn</h3>
+                  <p>Ongoing advice for a new events site on indexing, overlapping pages & getting events into AI answers.</p>
+                  <Link href="/case-studies/goingon" className="tap">Read the GoingOn case study</Link>
+                </article>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        {/* Hidden until set up, see lib/google-reviews.ts */}
+        <GoogleReviews />
+
+        <section className="band band-line" aria-labelledby="services">
+          <div className="wrap">
+            <SectionHead title="Services" id="services" link={{ href: "/services", label: "Services in detail" }} />
+            <div className="cols cols-services">
+              {serviceGroups.map((group) => (
+                <div key={group.heading}>
+                  <h3>{group.heading}</h3>
+                  <ul className="rows rows-stacked">
+                    {group.items.map((service) => (
+                      <li key={service.slug}>
+                        <Link href={service.href}>{service.name}</Link>
+                        <span>{service.blurb}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+              ))}
+            </div>
+            <table className="prices">
+              <caption className="sr-only">Prices</caption>
+              <tbody>
+                <tr>
+                  <th scope="row">One-off audit</th>
+                  <td className="price">{GUIDE_PRICES.audit}</td>
+                  <td>An in-depth audit, what to change & why, & a plan in priority order.</td>
+                </tr>
+                <tr>
+                  <th scope="row">Monthly service</th>
+                  <td className="price">{GUIDE_PRICES.monthly} a month</td>
+                  <td>The audit, plus a monthly report, ongoing advice & a strategy call.</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </section>
+
+        <section className="band band-tint" aria-labelledby="tools">
+          <div className="wrap">
+            <SectionHead title="Free tools" id="tools" link={{ href: "/tools", label: "All tools" }} />
+            <ul className="tool-list">
+              {TOOLS.map((tool) => (
+                <li key={tool.slug}>
+                  <Link href={`/tools/${tool.slug}`} className="tap">{tool.shortName}</Link>
+                  <p>{tool.blurb}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+
+        <div className="band">
+          <div className="wrap cols cols-about">
+            <section aria-labelledby="about">
+              <SectionHead title="About me" id="about" />
+              <p>
+                I run Compounding Wins from London. I work on SEO, paid media & AI search for small businesses, shops &
+                trades, & I mentor through Digital Boost.
+              </p>
+              <p>
+                Clients deal with me, not an account manager. I’ll look at your site, tell you what’s holding it back &
+                give you a straight answer on what will make a difference.
+              </p>
+              <p>Much of what I’d tell a client is in the free guides, so you can do it yourself if you’d rather.</p>
+              <Link href="/about" className="tap">More about me</Link>
+            </section>
+            <section aria-labelledby="contact">
+              <SectionHead title="Contact" id="contact" />
+              <p>
+                I reply within one working day. If you’d rather talk,{" "}
+                <a href="/book" target="_blank" rel="noopener noreferrer">book a free 30-minute call</a> or ring{" "}
+                <a href={BUSINESS_PHONE.href} className="whitespace-nowrap">{BUSINESS_PHONE.display}</a>.
+              </p>
+              <ContactForm />
+            </section>
+          </div>
+        </div>
+      </main>
       <Footer />
     </div>
   );

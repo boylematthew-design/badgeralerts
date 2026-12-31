@@ -20,6 +20,52 @@ export const socialLinks = [
   { label: "Trustpilot", href: "https://www.trustpilot.com/review/compoundingwins.com", icon: "trustpilot", business: true },
 ] as const;
 
+const DIGITAL_BOOST_LINK: FooterLink = {
+  label: "Digital Boost mentor",
+  href: "https://app.digitalboost.org.uk/mentor-details?id=d51acf40-b5e0-446a-a990-46825ad9d85c",
+  external: true,
+};
+
+// The public site's footer. The profile links come from socialLinks above, so they're only written once.
+export const siteFooterLinks: { heading: string; links: FooterLink[] }[] = [
+  {
+    heading: "Work with me",
+    links: [
+      { label: "Services", href: "/services" },
+      { label: "Consulting", href: "/consulting" },
+      { label: "Case studies", href: "/case-studies" },
+      { label: "Book a call", href: "/book", external: true },
+      { label: "Contact", href: "/contact" },
+    ],
+  },
+  {
+    heading: "Learn",
+    links: [
+      { label: "Guides", href: "/blog" },
+      { label: "Free tools", href: "/tools" },
+      { label: "FAQ", href: "/faq" },
+    ],
+  },
+  {
+    heading: "Elsewhere",
+    links: [
+      ...socialLinks.map(({ label, href }) => ({ label, href, external: true })),
+      DIGITAL_BOOST_LINK,
+    ],
+  },
+  {
+    heading: "Compounding Wins",
+    links: [
+      { label: BUSINESS_PHONE.display, href: BUSINESS_PHONE.href },
+      { label: "About", href: "/about" },
+      { label: "Privacy policy", href: "/privacy" },
+      { label: "Terms of service", href: "/terms" },
+      { label: "Cookie policy", href: "/cookies" },
+    ],
+  },
+];
+
+// The dashboard's footer (components/DashboardFooter.tsx).
 export const footerLinks: { heading: string; links: FooterLink[] }[] = [
   {
     heading: "Work with me",
@@ -37,11 +83,7 @@ export const footerLinks: { heading: string; links: FooterLink[] }[] = [
       { label: "About", href: "/about" },
       { label: "FAQ", href: "/faq" },
       { label: "Contact", href: "/contact" },
-      {
-        label: "Digital Boost mentor",
-        href: "https://app.digitalboost.org.uk/mentor-details?id=d51acf40-b5e0-446a-a990-46825ad9d85c",
-        external: true,
-      },
+      DIGITAL_BOOST_LINK,
     ],
   },
   {

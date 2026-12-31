@@ -2,8 +2,6 @@
 
 import { useEffect, useState } from "react";
 import Link from "next/link";
-import Navbar from "@/components/Navbar";
-import Footer from "@/components/Footer";
 import PageHero from "@/components/PageHero";
 import { trackLead } from "@/lib/analytics";
 import { BUSINESS_PHONE } from "@/lib/footer-links";
@@ -67,7 +65,6 @@ export default function ContactPage() {
 
   return (
     <div className="bg-paper text-ink">
-      <Navbar />
       <PageHero
         eyebrow="Contact"
         title={<>Get in <em>touch</em></>}
@@ -245,7 +242,6 @@ export default function ContactPage() {
           </div>
         </div>
       </main>
-      <Footer />
     </div>
   );
 }

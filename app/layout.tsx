@@ -9,6 +9,8 @@ import { DEFAULT_SHARE_IMAGE, shareMeta } from "@/lib/share-images";
 const sora = Sora({
   subsets: ["latin"],
   variable: "--font-sora",
+  // Only admin, dashboard & login pages use Sora now, so public pages shouldn't download it.
+  preload: false,
 });
 
 // Icons (app/icon.svg, apple-icon.png, favicon.ico) are picked up automatically
