@@ -145,7 +145,7 @@ function FreeTools({ links }: { links: { link: TipToolLink; tool: Tool }[] }) {
 function priceOf({ paid, pricing }: TipTool) {
   const label = paid ? "Paid" : "Free";
   if (!pricing) return label;
-  return /^(free|paid)\b/i.test(pricing) ? pricing : `${label}, ${pricing}`;
+  return /^(free|paid)\b/i.test(pricing) ? pricing : `${label}: ${pricing}`;
 }
 
 function Tools({ tools, tipTitle }: { tools: TipTool[]; tipTitle: string }) {
